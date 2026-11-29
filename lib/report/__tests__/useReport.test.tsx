@@ -63,7 +63,7 @@ describe('useCreateReport', () => {
   });
 
   it('names the shared copy so that "Alle Daten löschen" finds it in every language', () => {
-    for (const language of ['de', 'en', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr']) {
+    for (const language of ['de', 'en', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'zh']) {
       const strings = require(`@/lib/i18n/locales/${language}.json`) as { report: { fileName: string } };
       expect([language, strings.report.fileName.startsWith('daylight-')]).toEqual([language, true]);
     }

@@ -15,3 +15,4 @@ import '@formatjs/intl-pluralrules/locale-data/nl.js';
 import '@formatjs/intl-pluralrules/locale-data/pl.js';
 import '@formatjs/intl-pluralrules/locale-data/pt.js';
 import '@formatjs/intl-pluralrules/locale-data/tr.js';
+import '@formatjs/intl-pluralrules/locale-data/zh.js';

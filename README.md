@@ -31,7 +31,7 @@ A mood journal for Android that doesn't know your data. No account, no servers, 
 - 🌙 **Dark mode for the evening.** A night blue scheme that follows your phone or stays light or dark, with mood colours and the year in pixels tuned for dark backgrounds. The seasonal designs come along.
 - 🛡️ **Protected.** App lock with your device's screen lock, no screenshots while the lock is on, no Android cloud backup. The optional evening reminder reveals nothing from your journal.
 
-The app is available in English, German, Spanish, Portuguese (Brazil), French, Italian, Dutch, Polish, Turkish and Indonesian.
+The app is available in English, German, Spanish, Portuguese (Brazil), French, Italian, Dutch, Polish, Turkish, Indonesian and Simplified Chinese.
 
 ## Install
 

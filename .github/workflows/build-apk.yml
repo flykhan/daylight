@@ -1,0 +1,94 @@
+# Baut eine sideloadbare APK und legt sie als Artefakt ab. Für Forks und zum Ausprobieren: braucht
+# keine Secrets. Sind DAYLIGHT_KEYSTORE_BASE64 und DAYLIGHT_KEYSTORE_PASSWORD gesetzt, wird damit
+# signiert (dann lassen sich spätere Builds über die installierte App legen, weil der Schlüssel
+# derselbe bleibt); ohne sie signiert der Debug-Schlüssel des Runners, die APK installiert sich
+# trotzdem ganz normal.
+#
+# Start: Actions › Build APK › Run workflow, oder `gh workflow run build-apk.yml`.
+name: Build APK
+run-name: Build APK ${{ inputs.arch }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: ABIs der APK
+        type: choice
+        options: ['arm64-v8a', 'arm64-v8a,armeabi-v7a', 'x86_64']
+        default: 'arm64-v8a'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ARCH: ${{ inputs.arch || 'arm64-v8a' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      # JDK 17, nicht neuer, sonst scheitert Gradle
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+
+      - run: npm ci
+
+      - name: Typecheck und Tests
+        run: npm run typecheck && npm test
+
+      - name: Android-Projekt erzeugen
+        run: npx expo prebuild --platform android --clean --no-install
+
+      - name: Gradle einstellen
+        run: mkdir -p ~/.gradle && printf 'org.gradle.caching=true\norg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\n' >> ~/.gradle/gradle.properties
+
+      # plugins/withReleaseSigning.js trägt die Release-Signatur nur ein, wenn DAYLIGHT_KEYSTORE
+      # gesetzt ist; ohne das bleibt es beim Debug-Schlüssel der Vorlage.
+      - name: Signaturschlüssel bereitstellen
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DAYLIGHT_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.DAYLIGHT_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "Keine Secrets gesetzt, die APK bekommt den Debug-Schlüssel"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/daylight-release.jks"
+          {
+            echo "DAYLIGHT_KEYSTORE=$RUNNER_TEMP/daylight-release.jks"
+            echo "DAYLIGHT_KEY_ALIAS=daylight"
+          } >> "$GITHUB_ENV"
+
+      - name: APK bauen
+        working-directory: android
+        env:
+          DAYLIGHT_KEYSTORE_PASSWORD: ${{ secrets.DAYLIGHT_KEYSTORE_PASSWORD }}
+          DAYLIGHT_KEY_PASSWORD: ${{ secrets.DAYLIGHT_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease -PreactNativeArchitectures="$ARCH"
+
+      - name: APK umbenennen
+        run: |
+          VERSION=$(node -p "require('./app.json').expo.version")
+          cp android/app/build/outputs/apk/release/app-release.apk "daylight-$VERSION-apk-$ARCH.apk"
+          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "daylight-$VERSION-apk-$ARCH.apk" | sed -n 's/.*SHA-256 digest: //p'
+          ls -lh "daylight-$VERSION-apk-$ARCH.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daylight-apk
+          path: daylight-*.apk
+          if-no-files-found: error

@@ -2,10 +2,10 @@
  * The display language, kept apart from i18next so the pure formatters (dates, numbers) can read it
  * without pulling in React. Set by `applyLanguage` in `lib/i18n`; German until then, as in the tests.
  */
-export type Language = 'de' | 'en' | 'es' | 'pt' | 'fr' | 'it' | 'nl' | 'pl' | 'tr' | 'id';
+export type Language = 'de' | 'en' | 'es' | 'pt' | 'fr' | 'it' | 'nl' | 'pl' | 'tr' | 'id' | 'zh';
 
 /** In the order of the language picker, alphabetical by own name. `pt` is Brazilian Portuguese. */
-export const LANGUAGES: readonly Language[] = ['id', 'de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'tr'];
+export const LANGUAGES: readonly Language[] = ['id', 'de', 'en', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'tr', 'zh'];
 
 /** Each language under its own name, so the way back is readable from any of them. */
 export const LANGUAGE_NAMES: Record<Language, string> = {
@@ -19,6 +19,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   pl: 'Polski',
   pt: 'Português (Brasil)',
   tr: 'Türkçe',
+  zh: '简体中文',
 };
 
 let current: Language = 'de';
@@ -87,6 +88,7 @@ const NUMBER_STYLE: Record<Language, NumberStyle> = {
   pl: { decimal: ',', group: '\u00a0', percent: '%' },
   tr: { decimal: ',', group: '.', percent: '%', percentFirst: true },
   id: { decimal: ',', group: '.', percent: '%' },
+  zh: { decimal: '.', group: ',', percent: '%' },
 };
 
 export function numberStyle(language: Language = current): NumberStyle {

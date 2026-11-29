@@ -14,6 +14,7 @@ import nl from './locales/nl.json';
 import pl from './locales/pl.json';
 import pt from './locales/pt.json';
 import tr from './locales/tr.json';
+import zh from './locales/zh.json';
 
 export const resources = {
   de: { translation: de },
@@ -26,6 +27,7 @@ export const resources = {
   pl: { translation: pl },
   tr: { translation: tr },
   id: { translation: id },
+  zh: { translation: zh },
 } as const satisfies Record<Language, unknown>;
 
 void i18n.use(initReactI18next).init({

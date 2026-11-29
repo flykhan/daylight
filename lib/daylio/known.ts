@@ -35,6 +35,7 @@ const MOODS_BY_LANGUAGE: Record<Language, readonly DefaultMood[]> = {
   pl: moodSet(CONTENT.pl.moods),
   tr: moodSet(CONTENT.tr.moods),
   id: moodSet(CONTENT.id.moods),
+  zh: moodSet(CONTENT.zh.moods),
 };
 
 export function defaultMoods(language: Language = currentLanguage()): readonly DefaultMood[] {

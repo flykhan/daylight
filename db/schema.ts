@@ -171,7 +171,7 @@ export const settings = sqliteTable('settings', {
   app_lock_delay_seconds: integer('app_lock_delay_seconds').notNull().default(0),
   outlook_enabled: integer('outlook_enabled', { mode: 'boolean' }).notNull().default(true),
   /** A `Language` ("de", "en", ...); null follows the device. Device-local, never exported. */
-  language: text('language', { enum: ['de', 'en', 'es', 'pt', 'fr', 'it', 'nl', 'pl', 'tr', 'id'] }),
+  language: text('language', { enum: ['de', 'en', 'es', 'pt', 'fr', 'it', 'nl', 'pl', 'tr', 'id', 'zh'] }),
   /** "light" or "dark" ("Erscheinungsbild" under "Mehr"); null follows the device. Device-local like the language, never exported. */
   color_scheme: text('color_scheme', { enum: ['light', 'dark'] }),
   /** ISO timestamp of the last full JSON backup. Device-local, never part of an export. */

@@ -50,6 +50,13 @@ export const RELEASES: Release[] = [
         'Number scales with a unit and decimals, for example for weight, and a page of its own for every scale',
         'New insights on notes: words per scale and a page for every word',
       ],
+      zh: [
+        '自我实验：坚持几周，Daylight 会将实验前和实验中的记录并排显示',
+        '每天可多次记录和提醒，并可直接在提醒中点击心情',
+        '自动备份到你选择的文件夹，并生成给医生或治疗师的 PDF 报告',
+        '数字量表支持单位和小数（例如体重），每个量表都有独立页面',
+        '笔记新洞察：每个量表的词频以及每个词的专属页面',
+      ],
       es: [
         'Autoexperimentos: proponte algo unas semanas y compara tus entradas de antes y de durante',
         'Varias entradas y recordatorios al día, y el estado de ánimo se puede tocar directamente en el recordatorio',
@@ -143,6 +150,15 @@ export const RELEASES: Release[] = [
         'On tablets the tab bar labels sit neatly below their icons again',
         'Counts now use the right grammatical form in every language',
       ],
+      zh: [
+        '四个主屏幕小部件：心情、历史、连续记录和新记录，背景和颜色可调',
+        '“更多”下新增外观设置：系统、浅色或深色',
+        'Daylight 现已支持荷兰语、波兰语、土耳其语和印度尼西亚语',
+        '像素年历可全屏打开，并可保存为 PNG 或分享',
+        '“关于”页面现在链接到网站和 GitHub 上的源代码',
+        '在平板上，标签栏文字重新整齐地位于图标下方',
+        '计数现在在所有语言中都使用正确的语法形式',
+      ],
       es: [
         'Cuatro widgets para la pantalla de inicio: Estado de ánimo, Historial, Racha y Nueva entrada, con fondo y colores ajustables',
         'Nueva apariencia en «Más»: Sistema, Claro u Oscuro',
@@ -231,6 +247,11 @@ export const RELEASES: Release[] = [
         'You can rate Daylight any time under “More”',
         'You can mark the day as a turning point right in the entry',
       ],
+      zh: [
+        '记录一周后，Daylight 会在“今天”页面询问一次是否在 Play 商店评分',
+        '你可以随时在“更多”下为 Daylight 评分',
+        '你可以直接在记录中将当天标记为转折点',
+      ],
       es: [
         'Tras una semana de entradas, Daylight pide una vez en «Hoy» una valoración en Play Store',
         'En «Más» puedes valorar Daylight cuando quieras',
@@ -279,6 +300,9 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Daylight braucht keine Berechtigung mehr, Netzwerkverbindungen abzurufen'],
       en: ['Daylight no longer needs the permission to view network connections'],
+      zh: [
+        'Daylight 不再需要查看网络连接的权限',
+      ],
       es: ['Daylight ya no necesita el permiso para ver las conexiones de red'],
       pt: ['O Daylight não precisa mais da permissão para ver as conexões de rede'],
       fr: ['Daylight n’a plus besoin de l’autorisation d’afficher les connexions réseau'],
@@ -295,6 +319,9 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['In den „Einblicken“ haben die Karten mehr Abstand zu Zeitraum und Skalenauswahl im festen Kopf'],
       en: ['In “Insights” the cards keep more distance from the period and scale picker in the fixed header'],
+      zh: [
+        '在“洞察”中，卡片与固定标题栏中的周期和量表选择器保持更大距离',
+      ],
       es: ['En «Análisis» las tarjetas dejan más espacio bajo el período y la selección de escala de la cabecera fija'],
       pt: ['Em “Análises” os cartões ficam mais afastados do período e da escolha de escala no cabeçalho fixo'],
       fr: ['Dans « Aperçus », les cartes laissent plus d’espace sous la période et le choix d’échelle de l’en-tête fixe'],
@@ -326,6 +353,12 @@ export const RELEASES: Release[] = [
         'Health and group cards name in their title what they show, and averages are marked as such',
         'If the hint about a good day came in the evening, “Today” shows it in the morning as “Good prospects for today”',
         'Under “Outlook” you can get a morning notification for it that gives nothing away',
+      ],
+      zh: [
+        '在“量表”下，你可以在固定标题栏中选择量表或点击其卡片，每张卡片都会标明所选量表',
+        '健康和分组卡片的标题会说明其内容，平均值也会明确标注',
+        '如果关于好日子的提示在晚上出现，“今天”会在早上以“今日好兆头”显示',
+        '在“展望”下，你可以获得一条不透露具体内容的早晨通知',
       ],
       es: [
         'En «Escalas» eliges la escala en la cabecera fija o tocando su ficha, y cada tarjeta nombra la escala elegida',
@@ -391,6 +424,11 @@ export const RELEASES: Release[] = [
         'A small arrow in the day strip marks the day that could turn out well',
         'The hint about a good next day is worded more clearly',
       ],
+      zh: [
+        '“洞察”下新增的“趋势”卡片显示最近几周心情、量表、睡眠和步数的走向',
+        '日期条中的小箭头标记可能变好的日子',
+        '关于第二天可能更好的提示措辞更清晰',
+      ],
       es: [
         'La nueva tarjeta «Tendencias» en «Análisis» muestra hacia dónde van el ánimo, las escalas, el sueño y los pasos en las últimas semanas',
         'Una pequeña flecha en la tira de días marca el día que podría salir bien',
@@ -446,6 +484,11 @@ export const RELEASES: Release[] = [
         'Under “Connections” you can see how your scales relate to mood, to each other and to your body',
         'After your entry, “Today” now and then shows when the next day has a better chance than usual to be good',
         'The “Outlook” page explains when this hint appears and how often it held so far',
+      ],
+      zh: [
+        '在“关联”下，你可以看到量表与心情、彼此以及身体的关系',
+        '记录后，“今天”会不时显示第二天比平时更有可能变好的时机',
+        '“展望”页面解释了此提示何时出现以及迄今为止的准确频率',
       ],
       es: [
         'En «Relaciones» ves cómo se relacionan tus escalas con el ánimo, entre sí y con tu cuerpo',
@@ -506,6 +549,13 @@ export const RELEASES: Release[] = [
         'The pages for activities and moods compare your scales with all other days',
         'A new scale can record a duration in hours and minutes, for work or reading for example',
         'At the bottom of an entry, two rows lead straight to activities and scales',
+      ],
+      zh: [
+        '洞察新增“量表”部分，显示每个值随时间的变化、星期分布和心情',
+        '它还显示哪些活动对应更高或更低的值，以及好日子和艰难日子的区别',
+        '活动和心情页面会将你的量表与所有其他日子进行比较',
+        '新量表可以记录以小时和分钟为单位的时长，例如工作或阅读',
+        '在记录底部，两行链接直接通往活动和量表',
       ],
       es: [
         'Los análisis tienen una sección «Escalas» con evolución, días de la semana y ánimo por valor',
@@ -583,6 +633,13 @@ export const RELEASES: Release[] = [
         'A small note at the bottom of an entry leads to your own scales, activities and groups',
         'Awards show the way to the next star as a short fraction, like 27/30',
       ],
+      zh: [
+        '背景和应用图标会随季节以及圣诞节或新年前夜等节日变化',
+        '在“更多”下，你可以关闭“季节设计”和“节日设计”',
+        '如果你愿意，每日提醒可以每晚出现，即使当天已有记录',
+        '记录底部的小提示通往你自己的量表、活动和分组',
+        '奖项以简短分数显示通往下一颗星的进度，例如 27/30',
+      ],
       es: [
         'El fondo y el icono de la app cambian con las estaciones y en fiestas como Navidad o Nochevieja',
         'En “Más” puedes desactivar “Diseño de temporada” y “Diseños de fiestas”',
@@ -647,6 +704,9 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Das App-Symbol trägt im Herbst Laub und Herbstfarben'],
       en: ['The app icon wears autumn leaves and colours for the season'],
+      zh: [
+        '应用图标换上秋叶和当季色彩',
+      ],
       es: ['El icono de la app lleva hojas y colores de otoño'],
       pt: ['O ícone do app ganhou folhas e cores de outono'],
       fr: ['L\'icône de l\'app se pare de feuilles et de couleurs d\'automne'],
@@ -668,6 +728,10 @@ export const RELEASES: Release[] = [
       en: [
         'Under “Awards” the awards whose next star is closest now come first',
         'The trophy under “Awards” appears more calmly when the page opens',
+      ],
+      zh: [
+        '在“奖项”下，下一颗星最接近的奖项现在排在最前',
+        '打开页面时，“奖项”下的奖杯出现得更平缓',
       ],
       es: [
         'En “Logros” aparecen primero los logros cuya próxima estrella está más cerca',
@@ -716,6 +780,11 @@ export const RELEASES: Release[] = [
         'Every award shows in large numbers how much is still missing for the next star',
         'The top of “Awards” shows the next star within reach, a tap jumps to it',
         'The “Awards” page is more colourful, with a trophy, a golden progress bar and stars per section',
+      ],
+      zh: [
+        '每个奖项都用大数字显示距离下一颗星还差多少',
+        '“奖项”顶部显示即将达成的下一颗星，点击即可跳转',
+        '“奖项”页面更加多彩，配有奖杯、金色进度条和每个部分的星星',
       ],
       es: [
         'Cada logro muestra en grande cuánto falta para la próxima estrella',
@@ -772,6 +841,11 @@ export const RELEASES: Release[] = [
         'Daylight is now also available in Spanish, Portuguese, French and Italian, switch under “More” at “Language”',
         'The “Talking helps” note names the crisis line of your country instead of always the German one',
         'Short labels like weekdays are no longer cut off',
+      ],
+      zh: [
+        'Daylight 现在也支持西班牙语、葡萄牙语、法语和意大利语，可在“更多”的“语言”下切换',
+        '“倾诉有帮助”提示会列出你所在国家的危机热线，而不是总是德国的',
+        '星期几等短标签不再被截断',
       ],
       es: [
         'Daylight ya está disponible en español, portugués, francés e italiano, cámbialo en “Más”, apartado “Idioma”',

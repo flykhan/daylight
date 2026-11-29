@@ -1,0 +1,1446 @@
+{
+  "app": {
+    "name": "Daylight"
+  },
+  "tabs": {
+    "today": "今天",
+    "calendar": "日历",
+    "insights": "洞察",
+    "achievements": "成就",
+    "settings": "更多"
+  },
+  "lookback": {
+    "title": "回顾",
+    "week": "一周前",
+    "month": "一个月前",
+    "halfYear": "6个月前",
+    "year": "一年前",
+    "none": "无记录",
+    "hint": "打开这一天"
+  },
+  "today": {
+    "empty": "还没有记录",
+    "ask": "今天过得怎么样？☀️",
+    "another": "再记一条",
+    "future": "这一天还没到，期待一下吧！✨",
+    "yesterday": "昨天",
+    "tomorrow": "明天",
+    "relPast_other": "{{count}}天前",
+    "relFuture_other": "{{count}}天后",
+    "editHint": "打开记录",
+    "planned": "计划",
+    "plannedHint": "这一天的活动"
+  },
+  "settings": {
+    "title": "更多",
+    "data": "数据",
+    "import": "导入",
+    "exportJson": "分享备份",
+    "saveJson": "保存备份到文件夹",
+    "exportCsv": "导出为CSV（用于其他日记应用）",
+    "report": "导出为 PDF",
+    "deleteAll": "删除所有数据",
+    "backupHint": "只有备份能恢复所有内容。包含照片时是 ZIP 文件。CSV 不包含分组、图标、计划、转折点或照片。",
+    "backupNever": "从未",
+    "backupToday": "今天",
+    "backupAgo_other": "{{count}} 天前",
+    "saved": "已保存",
+    "changelog": "更新记录",
+    "importError": {
+      "notBackup": "Daylight 无法读取此文件。它可以读取 Daylight 备份（JSON 或 ZIP）以及其他日记应用的导出和备份。",
+      "damaged": "Daylight 无法读取此文件。文件不完整或已损坏。请尝试其他备份。",
+      "newer": "Daylight 无法读取此文件。它来自更新版本的 Daylight。请更新应用后重试。"
+    },
+    "invalidFile": "文件无法读取",
+    "deleteWord": "删除",
+    "deleteBody": "所有条目、照片、心情、活动、计划、转折点、自我实验、健康数据和设置都将从此设备删除。",
+    "deleteBackupHint": "要保留数据，请先分享备份。",
+    "deleteConfirm": "输入 {{word}} 以确认",
+    "deleted": "所有数据已删除",
+    "outlookSection": "展望",
+    "calendarSection": "日历",
+    "weekStart": "每周起始日",
+    "monday": "星期一",
+    "sunday": "星期日",
+    "outlook": "展望",
+    "privacyLabel": "隐私",
+    "reminders": "提醒",
+    "lock": "应用锁",
+    "about": "关于",
+    "rate": "评价 Daylight",
+    "rateStore": "Play 商店",
+    "protection": "保护",
+    "info": "信息",
+    "healthSection": "健康",
+    "health": "健康数据",
+    "languageSection": "语言",
+    "language": "应用语言",
+    "designSection": "设计",
+    "colorScheme": "外观",
+    "colorSchemeSystem": "跟随系统",
+    "colorSchemeLight": "浅色",
+    "colorSchemeDark": "深色",
+    "designSeasons": "季节设计",
+    "designSeasonsHint": "应用和主屏幕图标的颜色与图案会随春夏秋冬变化。应用进入后台后图标会更新。",
+    "designFestivals": "节日设计",
+    "designFestivalsHint": "复活节、万圣节、圣诞节、除夕和农历新年会有专属设计。关闭：仅显示季节。",
+    "diarySection": "日记",
+    "history": "历史",
+    "turningPoints": "转折点"
+  },
+  "import": {
+    "title": "导入",
+    "noFile": "未选择文件",
+    "entries_other": "{{count}} 条记录",
+    "moods_other": "{{count}} 种心情",
+    "activities_other": "{{count}} 项活动",
+    "summary": "{{from}} 至 {{to}} 的 {{entries}}，{{moods}}，{{activities}}（其中 {{fresh}} 项是新的）。",
+    "summaryEmpty": "文件中没有记录。",
+    "mergeInfo_other": "合并将添加 {{count}} 条记录，{{duplicates}}。",
+    "duplicates_other": "{{count}} 条已存在",
+    "photoInfo_other": "另有 {{count}} 张照片，其中 {{fresh}} 张是新的。",
+    "healthInfo_other": "另有 {{count}} 天的健康数据。",
+    "newMoods": "新心情",
+    "newActivities": "新活动",
+    "newGroups": "新分组",
+    "newList": "{{title}}：{{names}}。",
+    "level": "{{name}}（{{level}}）",
+    "mode": "模式",
+    "merge": "合并",
+    "replace": "替换",
+    "replaceWarningCsv": "替换会删除所有记录、心情、分组和活动。设置保留。",
+    "replaceWarningJson": "替换会删除所有数据并完全恢复备份。",
+    "replaceConfirm": "确定要替换所有内容吗？",
+    "errorsTitle_other": "{{count}} 行有误",
+    "skipErrors": "跳过有误的行",
+    "warningsTitle_other": "{{count}} 条提示",
+    "more": "还有 {{count}} 条",
+    "error": {
+      "columns": "第 {{line}} 行：{{value}}，应为 9 列",
+      "date": "第 {{line}} 行：日期“{{value}}”无效",
+      "time": "第 {{line}} 行：时间“{{value}}”无效",
+      "mood": "第 {{line}} 行：缺少心情",
+      "entry": "记录 {{line}}：无法读取"
+    },
+    "warning": {
+      "scales": "第 {{line}} 行：量表“{{value}}”无法读取，已跳过",
+      "duplicateActivity": "第 {{line}} 行：“{{value}}”重复，只取一次",
+      "duplicateScale": "第 {{line}} 行：量表“{{value}}”重复，取最后一个值",
+      "photoMissing": "来自 {{value}} 的记录：文件中缺少照片"
+    },
+    "run": "导入",
+    "done_other": "已导入 {{count}} 条记录",
+    "failed": "导入失败"
+  },
+  "changelog": {
+    "title": "更新历史",
+    "version": "版本 {{version}}"
+  },
+  "dev": {
+    "title": "开发",
+    "seed": "加载示例数据",
+    "wipe": "清空数据库",
+    "sampleHint": "虚构的年份，供试用。添加你自己的第一条记录后，它将从此列表中消失。"
+  },
+  "calendar": {
+    "today": "今天",
+    "entries_other": "{{count}} 条记录",
+    "noEntry": "无记录",
+    "legendSeveral": "多条记录",
+    "outlook": "展望 {{mood}}",
+    "planned": "计划：{{names}}",
+    "legendOutlook": "展望"
+  },
+  "entry": {
+    "newTitle": "新记录",
+    "editTitle": "记录",
+    "save": "保存",
+    "delete": "删除记录",
+    "deleteTitle": "删除记录？",
+    "deleteBody": "该记录及其备注和活动将一并消失。",
+    "unsavedTitle": "保存更改？",
+    "keepEditing": "继续编辑",
+    "discard": "放弃",
+    "gone": "此记录已不存在",
+    "selected_other": "已选择 {{count}} 项",
+    "noActivities": "暂无活动",
+    "addActivity": "在 {{group}} 中新建活动",
+    "note": "备注",
+    "date": "日期",
+    "time": "时间",
+    "scaleValue": "{{value}} / {{max}}",
+    "scaleLine": "{{name}} {{value}} / {{max}}",
+    "scaleEmpty": "未设置",
+    "numberInvalid": "请输入数字",
+    "numberWhole": "请输入整数",
+    "numberDecimals_other": "最多 {{count}} 位小数",
+    "manageActivities": "管理活动和分组",
+    "manageScales": "管理量表",
+    "turningLost": "这一天是转折点“{{title}}”。如果这一天没有记录，它也会被删除。",
+    "turningMoveTitle": "转折点将丢失",
+    "turningMoveConfirm": "移动并删除",
+    "draftTitle": "继续未完成的记录？",
+    "draftBody": "有一条记录未保存，例如因为应用在后台被关闭。你可以从上次中断的地方继续。",
+    "draftContinue": "继续"
+  },
+  "photo": {
+    "title": "照片",
+    "add": "添加照片",
+    "remove": "移除照片",
+    "open": "查看原图",
+    "label": "记录的照片",
+    "failed": "无法添加照片"
+  },
+  "history": {
+    "title": "历史",
+    "search": "搜索记录",
+    "placeholder": "搜索",
+    "clear": "清除搜索",
+    "filters": "筛选",
+    "filtersActive_other": "筛选，{{count}} 个已启用",
+    "activitiesAll": "所有选中的活动",
+    "period": {
+      "all": "全部",
+      "30": "30 天",
+      "90": "90 天",
+      "365": "一年"
+    },
+    "results_other": "找到 {{count}} 条记录",
+    "reset": "重置",
+    "empty": "暂无记录",
+    "noResults": "未找到内容",
+    "count_other": "{{count}} 条记录",
+    "turning_other": "转折点 · {{count}}",
+    "turningEmpty": "还没有转折点。你可以在“今天”页面当天记录下方设置一个。",
+    "turningYear": "{{count}} / {{max}}"
+  },
+  "manage": {
+    "title": "管理",
+    "moods": "心情",
+    "activities": "活动与分组",
+    "groups": "分组排序",
+    "sortGroups": "分组排序",
+    "scales": "量表",
+    "group": "分组",
+    "name": "名称",
+    "icon": "图标",
+    "iconOption": "{{section}}，第 {{index}} 个图标，共 {{count}} 个",
+    "level": "等级",
+    "add": "添加",
+    "newMood": "新建心情",
+    "newActivity": "新建活动",
+    "newGroup": "新建分组",
+    "newScale": "新建量表",
+    "newScaleRange": "新量表的类型",
+    "range": "{{min}} 到 {{max}}",
+    "duration": "时长",
+    "durationHint": "小时和分钟，例如用于工作、锻炼或阅读。",
+    "number": "数字",
+    "numberHint": "你输入的数字，例如体重、喝水量或血糖。",
+    "unit": "单位",
+    "unitPlaceholder": "例如 kg",
+    "decimals": "小数位数",
+    "scaleInsights": "查看洞察",
+    "archived": "已归档",
+    "archive": "归档",
+    "archiveMoodHint": "不再可选，旧记录保留它。",
+    "archiveActivityHint": "不再可选，旧记录保留它。",
+    "archiveGroupHint": "该组及其活动不再可选。",
+    "archiveScaleHint": "不再出现在记录中，旧值保留。",
+    "describesMood": "描述心情",
+    "describesMoodGroupHint": "适用于像“情绪”这样的组，其活动描述的是当天的感受而非发生的事。洞察会在关联中单独列出它们。",
+    "describesMoodScaleHint": "适用于评价心情本身的量表，如满足感或紧张感。洞察会在关联中单独列出它们。",
+    "usage_other": "{{count}} 条记录",
+    "levelUsage_other": "等级 {{level}}，{{count}} 条记录",
+    "activityCount_other": "{{count}} 个活动",
+    "editGroup": "编辑组 {{name}}",
+    "moveHandle": "移动 {{name}}",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "mergeWith": "合并到",
+    "mergeChoose": "选择",
+    "mergeSheet": "将 {{name}} 合并到",
+    "mergeTitle": "将“{{from}}”合并到“{{into}}”？",
+    "mergeBody_other": "{{count}} 条记录将获得“{{into}}”。“{{from}}”随后会被删除。",
+    "merge": "合并",
+    "nameTaken": "“{{name}}”已存在",
+    "nameTakenHint": "两个相同的活动可以合并。",
+    "lastMood": "至少保留一个心情",
+    "gone": "已不存在"
+  },
+  "icons": {
+    "moods": "心情",
+    "feelings": "感受",
+    "sleep": "睡眠",
+    "weather": "天气",
+    "people": "人物",
+    "work": "工作",
+    "leisure": "休闲",
+    "health": "健康",
+    "other": "其他"
+  },
+  "common": {
+    "error": "出错了",
+    "shareUnavailable": "此设备不支持分享。",
+    "folderPickerFailed": "无法打开文件夹选择器。请重试。如果仍无法解决，请完全关闭 Daylight 后重新打开。",
+    "folderWriteFailed": "无法将文件保存到所选文件夹。请选择其他文件夹，例如“下载”。",
+    "retry": "重试",
+    "back": "返回",
+    "close": "关闭",
+    "cancel": "取消",
+    "on": "开",
+    "off": "关",
+    "increase": "增加{{label}}",
+    "decrease": "减少{{label}}"
+  },
+  "insights": {
+    "empty": "有记录后即可查看洞察",
+    "emptyRange": "此时间段内没有记录",
+    "range": {
+      "label": "时间段",
+      "30": "30 天",
+      "90": "90 天",
+      "365": "一年",
+      "all": "全部"
+    },
+    "tabs": {
+      "mood": "心情",
+      "patterns": "模式",
+      "activities": "活动",
+      "scales": "量表",
+      "health": "健康",
+      "links": "关联",
+      "notes": "笔记"
+    },
+    "days_other": "{{count}} 天",
+    "tiles": {
+      "mean": "平均",
+      "meanOf": "平均 {{name}}",
+      "meanOfSpoken": "平均 {{name}}",
+      "coverage": "覆盖率",
+      "coverageHint": "{{days}} / {{span}} 天"
+    },
+    "trend": {
+      "title": "趋势",
+      "day": "日",
+      "week": "7 天平均",
+      "a11y": "心情从 {{from}} 到 {{to}}，{{count}} 天，平均 {{mean}}，最近 7 天平均 {{last}}",
+      "a11yNoMean": "心情从 {{from}} 到 {{to}}，{{count}} 天，最近 7 天平均 {{last}}"
+    },
+    "distribution": {
+      "title": "分布",
+      "before": "早于 {{share}}",
+      "a11y_other": "{{mood}}：{{share}}，{{count}} 天",
+      "a11yBefore_other": "{{mood}}：{{share}}，{{count}} 天，早于 {{before}}"
+    },
+    "pixels": {
+      "title": "年度像素",
+      "year": "年",
+      "a11yMonth": "{{month}}：{{summary}}",
+      "a11yEmpty": "{{month}}：无记录",
+      "a11yHint": "打开点击的日期",
+      "expand": "展开",
+      "save": "保存为 PNG",
+      "share": "分享",
+      "footer": "私密离线心情记录"
+    },
+    "weekdays": {
+      "title": "星期",
+      "overall": "所有日期的平均值：{{mean}}",
+      "a11y": "{{day}}：{{mean}}，{{count}} 天，与平均值相比 {{diff}}",
+      "none": "{{day}}：无记录"
+    },
+    "months": {
+      "title": "月份",
+      "empty": "暂无月份",
+      "usual": "你的常见范围：{{range}}",
+      "usualSpan": "{{from}} 至 {{to}}",
+      "usualHint": "你大约一半或更多的日子落在这个范围内。柱状图显示每个月有多少天低于和高于这个范围。",
+      "usualFew": "你的常见范围将在此显示，基于 {{days}} 天的记录。",
+      "mean": "平均 {{value}}",
+      "counts": "{{above}} 天高于，{{below}} 天低于",
+      "allUsual": "所有日子都在常见范围内"
+    },
+    "trends": {
+      "title": "趋势",
+      "hint": "基于过去几周，无论范围如何",
+      "mood": "心情",
+      "run": {
+        "up_other": "{{name}}：连续 {{count}} 周上升",
+        "down_other": "{{name}}：连续 {{count}} 周下降"
+      },
+      "shift": {
+        "up": "{{name}}：过去 4 周较高",
+        "down": "{{name}}：过去 4 周较低"
+      },
+      "runDetail": "从 {{from}} 到 {{to}} 的每周平均",
+      "shiftDetail": "过去 4 周 {{recent}}，前一个季度 {{before}}",
+      "turning": "大约从“{{title}}”开始"
+    },
+    "swings": {
+      "title": "波动",
+      "typical": "一周内，你的心情通常波动 {{value}} 个等级。",
+      "calm": "最平静的周",
+      "rough": "最不稳定的周",
+      "week": "{{date}} 当周",
+      "row": "平均 {{mean}}，波动 {{spread}}",
+      "empty": "还没有一周有至少四条记录"
+    },
+    "streaks": {
+      "title": "连续记录",
+      "longest": "最长连续 {{mood}} 或更好",
+      "current": "当前连续",
+      "none": "无",
+      "range": "{{from}} 至 {{to}}"
+    },
+    "frequency": {
+      "title": "频率",
+      "before": "在{{count}}之前",
+      "empty": "此期间没有活动"
+    },
+    "effects": {
+      "sentence": "在有{{name}}的日子里，平均{{with}}而不是{{without}}（{{count}}天）",
+      "nextSentence": "在{{name}}的第二天，平均{{with}}而不是{{without}}（{{count}}天）",
+      "more": "显示全部",
+      "less": "显示更少"
+    },
+    "links": {
+      "title": "稳定关联",
+      "window": "来自过去两年，无论范围如何",
+      "explain": "稳定意味着即使在排除星期几、周围几周的进程以及紧密相关的项目后，关联仍然成立。提示不太确定，可能是偶然。两者都显示同时发生的情况，而非因果关系。",
+      "sameDay": "在同一天",
+      "nextDay": "在第二天",
+      "stable": "稳定关联",
+      "hint": "提示",
+      "describing": "描述心情",
+      "describingHint": "这些说明当天的感受。它们与心情匹配是意料之中的，因此单独列出。",
+      "activity": {
+        "up0": "与更好的日子相关",
+        "down0": "与更差的日子相关",
+        "up1": "与更好的第二天相关",
+        "down1": "与更差的第二天相关"
+      },
+      "value": {
+        "up0": "较高的值与更好的日子相关",
+        "down0": "较高的值与更差的日子相关",
+        "up1": "较高的值与更好的第二天相关",
+        "down1": "较高的值与更差的第二天相关"
+      },
+      "row": "{{direction}}（{{days}}）",
+      "few": "从有记录的{{days}}天中，Daylight在此寻找关联。",
+      "nothing": "尚未发现可能不仅仅是偶然的关联。"
+    },
+    "pairs": {
+      "title": "经常一起出现",
+      "pair": "{{a}}和{{b}}",
+      "detail": "{{count}}天，是偶然的{{lift}}倍，平均{{mean}}",
+      "empty": "尚无一起出现频率明显较高的活动"
+    },
+    "beforeHard": {
+      "title": "艰难日子之前",
+      "row": "在{{total}}个艰难日子中的{{count}}个（{{share}}）前两天，而所有日子的{{base}}之前",
+      "few": "艰难日子太少，无法比较",
+      "nothing": "艰难日子前没有明显频繁发生的活动"
+    },
+    "groups": {
+      "title": "分组视图",
+      "none": "此分组无内容",
+      "row": "平均 {{mean}}，{{count}} 天",
+      "rowSpoken": "平均 {{mean}}，{{count}} 天",
+      "few": "{{count}} 天",
+      "empty": "此期间此分组没有条目",
+      "pick": "分组",
+      "titleOf": "分组视图：{{name}}"
+    },
+    "words": {
+      "title": "词语",
+      "good": "在{{mood}}或更好的日子更频繁",
+      "low": "在其他日子更频繁",
+      "empty": "笔记还不够",
+      "none": "没有明显差异的词语",
+      "a11y": "{{word}}，在 {{count}} 天"
+    },
+    "coverage": {
+      "title": "范围",
+      "entries": "条目",
+      "days": "有记录的天数",
+      "share": "覆盖率",
+      "time": "通常在",
+      "hours": "按时间段的条目",
+      "a11yHours": "大多数条目在 {{from}} 到 {{to}} 之间"
+    },
+    "activity": {
+      "days": "在{{total}}天中的{{count}}天（{{share}}）",
+      "levels": "有和没有时的情绪",
+      "with": "有",
+      "without": "没有",
+      "meanWith": "平均 {{with}} 而不是 {{without}}",
+      "weekdays": "工作日",
+      "companions": "同伴",
+      "companion": "其中 {{count}} 天（{{share}}）",
+      "months": "每月频率",
+      "allDays": "所有日期",
+      "showAll": "显示全部 {{count}} 天",
+      "edit": "编辑活动",
+      "insights": "洞察",
+      "noDays": "还没有任何记录",
+      "few": "天数太少，暂时无法比较"
+    },
+    "level": {
+      "days": "{{total}} 天中有 {{count}} 天（{{share}}）",
+      "typical": "这些天更频繁",
+      "rare": "这些天较少出现",
+      "row": "占 {{share}} 的天数，而非 {{other}}",
+      "none": "没有明显差异的活动",
+      "noDays": "还没有这种心情的日期"
+    },
+    "health": {
+      "title": "睡眠和运动对心情的影响",
+      "empty": "此期间没有既有记录又有健康数据的日期",
+      "sleep": "前一晚睡眠",
+      "steps": "步数",
+      "exercise": "运动",
+      "bands": {
+        "sleepUnder6": "不足 6 小时",
+        "sleep6to7": "6 到 7 小时",
+        "sleep7to8": "7 到 8 小时",
+        "sleepOver8": "8 小时或以上",
+        "stepsUnder5k": "不足 5,000",
+        "steps5to10k": "5,000 到 10,000",
+        "stepsOver10k": "10,000 或以上",
+        "exerciseWith": "有运动",
+        "exerciseWithout": "无运动",
+        "hrLow": "低于 {{low}} bpm",
+        "hrUsual": "{{low}} 至 {{high}} bpm",
+        "hrHigh": "高于 {{high}} bpm"
+      },
+      "a11y": "{{band}}：平均 {{mean}}，{{count}} 天",
+      "a11yFew": "{{band}}：{{count}} 天，数据太少无法计算平均值",
+      "hint_other": "来自 {{count}} 天有记录的数据和 Health Connect 的数据。这描述的是你的日记，而非因果关系。",
+      "restingHr": "静息心率"
+    },
+    "healthStats": {
+      "empty": "此时间段内没有健康数据",
+      "emptyRange": "此时间段内没有健康数据",
+      "metric": {
+        "sleep": "睡眠",
+        "steps": "步数",
+        "restingHr": "脉搏",
+        "exercise": "运动"
+      },
+      "metricInText": {
+        "sleep": "睡眠",
+        "steps": "步数",
+        "restingHr": "脉搏",
+        "exercise": "运动"
+      },
+      "tiles": {
+        "sleep": "睡眠",
+        "steps": "步数",
+        "restingHr": "静息心率",
+        "exercise": "每周运动",
+        "before": "之前 {{value}}",
+        "days_other": "在 {{count}} 天",
+        "exerciseDays_other": "在 {{count}} 天"
+      },
+      "trend": {
+        "title": "{{name}} 随时间变化",
+        "goal": "目标",
+        "mean": "平均值",
+        "median": "中位数",
+        "min": "最低",
+        "max": "最高",
+        "days_other": "来自 {{count}} 天",
+        "before_other": "来自 {{count}} 天，之前期间平均 {{value}}",
+        "a11y": "{{metric}} 从 {{from}} 到 {{to}}，{{count}} 天，最近 7 天平均 {{last}}"
+      },
+      "goals": {
+        "title": "目标和连续记录",
+        "sleep": "睡眠 7 小时或以上的夜晚",
+        "steps": "步数 10,000 或以上的天数",
+        "exercise": "有锻炼的天数",
+        "share": "{{hit}} / {{count}} 天有数据",
+        "perWeek": "平均每周 {{value}}",
+        "longest": "最长连续记录",
+        "current": "当前连续记录"
+      },
+      "weekdays": {
+        "title": "按星期几的 {{name}}",
+        "a11y": "{{day}}：{{value}}，{{count}} 天"
+      },
+      "records": {
+        "title": "记录",
+        "mostSteps": "最多步数",
+        "fewestSteps": "最少步数",
+        "longestSleep": "最长睡眠",
+        "shortestSleep": "最短睡眠",
+        "longestExercise": "最长锻炼",
+        "lowestHr": "最低静息心率",
+        "highestHr": "最高静息心率",
+        "mood": "心情 {{mood}} ({{mean}})",
+        "noEntry": "无记录"
+      },
+      "split": {
+        "title": "好日子和艰难日子",
+        "good": "{{mood}} 或更好",
+        "hard": "{{mood}} 或更差",
+        "diff": "在好日子里 {{diff}}",
+        "few": "天数太少",
+        "a11y": "{{metric}}：好日子 {{good}}，艰难日子 {{hard}}",
+        "empty": "还没有足够的好日子或艰难日子有健康数据",
+        "hint": "{{good}}或更好时的平均值与{{hard}}或更差时的平均值对比。睡眠指前一晚。"
+      },
+      "links": {
+        "title": "情绪与身体",
+        "empty": "需要至少{{count}}天有记录和健康数据才能建立关联",
+        "pairing": {
+          "sleep": {
+            "same": "前一晚睡眠与情绪",
+            "nightAfter": "情绪与后一晚睡眠"
+          },
+          "steps": {
+            "same": "同一天的步数与情绪",
+            "next": "步数与第二天的情绪"
+          },
+          "restingHr": {
+            "same": "同一天的静息心率与情绪",
+            "next": "静息心率与第二天的情绪"
+          },
+          "exercise": {
+            "same": "同一天的运动与情绪",
+            "next": "运动与第二天的情绪"
+          }
+        },
+        "sleep": {
+          "up": "睡眠更多，情绪更好（{{strength}}）",
+          "down": "睡眠更多，情绪更差（{{strength}}）"
+        },
+        "steps": {
+          "up": "步数更多，情绪更好（{{strength}}）",
+          "down": "步数更多，情绪更差（{{strength}}）"
+        },
+        "restingHr": {
+          "up": "静息心率更高，情绪更好（{{strength}}）",
+          "down": "静息心率更高，情绪更差（{{strength}}）"
+        },
+        "exercise": {
+          "up": "运动更多，情绪更好（{{strength}}）",
+          "down": "运动更多，情绪更差（{{strength}}）"
+        },
+        "nightAfter": {
+          "up": "情绪更好，之后睡眠更多（{{strength}}）",
+          "down": "情绪更好，之后睡眠更少（{{strength}}）"
+        },
+        "none": "几乎没有关联",
+        "strength": {
+          "weak": "弱",
+          "medium": "中等",
+          "strong": "明显"
+        },
+        "detail": "r = {{r}}，{{count}}天",
+        "hint": "相关系数从-1到1：表示两者同升同降的程度。它描述你的日记，而非因果关系。"
+      },
+      "activities": {
+        "title": "活动与{{name}}",
+        "sentence": "在这些天，平均{{with}}而非{{without}}（{{count}}天）",
+        "nightSentence": "在之后的夜晚，平均{{with}}而非{{without}}（{{count}}晚）",
+        "higher": {
+          "sleep": "更多睡眠",
+          "steps": "更多步数",
+          "restingHr": "更高的静息心率",
+          "exercise": "更多运动"
+        },
+        "lower": {
+          "sleep": "更少睡眠",
+          "steps": "更少步数",
+          "restingHr": "更低的静息心率",
+          "exercise": "更少运动"
+        },
+        "empty": "暂无差异明显的活动"
+      }
+    },
+    "scales": {
+      "emptyRange": "此时间段内没有量表有数值",
+      "trend": "{{name}}随时间变化",
+      "weekdays": "按星期查看{{name}}",
+      "mood": {
+        "title": "按{{name}}查看心情",
+        "days_other": "{{count}}天",
+        "a11y": "{{value}}：平均心情{{mood}}，{{count}}天",
+        "hint": "具有此数值的日子的平均心情。无柱状图：少于{{count}}天。"
+      },
+      "bucket": {
+        "over": "{{value}}或以上",
+        "under": "低于{{value}}",
+        "between": "{{from}}到{{to}}"
+      },
+      "links": {
+        "few": "与心情的关联需要至少{{count}}天有数值",
+        "same": {
+          "title": "同一天",
+          "up": "{{scale}}越高，心情越好（{{strength}}）",
+          "down": "{{scale}}越高，心情越差（{{strength}}）"
+        },
+        "next": {
+          "title": "第二天",
+          "up": "{{scale}}越高，第二天心情越好（{{strength}}）",
+          "down": "{{scale}}越高，第二天心情越差（{{strength}}）"
+        }
+      },
+      "activities": {
+        "title": "活动与{{name}}",
+        "higher": "{{scale}}较高时伴随",
+        "lower": "{{scale}}较低时伴随"
+      },
+      "split": {
+        "title": "好日子与艰难日子的量表对比",
+        "empty": "还没有足够的数值量表记录来区分好日子和难日子",
+        "hint": "{{good}}及以上的日子与{{hard}}及以下日子的平均值对比。"
+      },
+      "compare": {
+        "title": "这些日子的量表",
+        "row": "平均{{with}}，而其他日子为{{without}}（{{count}}天）"
+      },
+      "relations": {
+        "empty": "建立关联需要至少{{count}}天同时包含两个值",
+        "mood": {
+          "title": "量表与心情",
+          "same": "同一天的{{scale}}与心情",
+          "next": "{{scale}}与次日心情"
+        },
+        "pairs": {
+          "title": "量表之间的关联",
+          "row": "{{a}}与{{b}}",
+          "up": "{{a}}越高，{{b}}也越高（{{strength}}）",
+          "down": "{{a}}越高，{{b}}越低（{{strength}}）"
+        },
+        "body": {
+          "title": "量表与身体",
+          "row": {
+            "sleep": "{{scale}}与前一夜睡眠",
+            "steps": "{{scale}}与步数",
+            "restingHr": "{{scale}}与静息心率",
+            "exercise": "{{scale}}与训练"
+          },
+          "up": {
+            "sleep": "睡眠越多，{{scale}}越高（{{strength}}）",
+            "steps": "步数越多，{{scale}}越高（{{strength}}）",
+            "restingHr": "静息心率越高，{{scale}}越高（{{strength}}）",
+            "exercise": "训练越多，{{scale}}越高（{{strength}}）"
+          },
+          "down": {
+            "sleep": "睡眠越多，{{scale}}越低（{{strength}}）",
+            "steps": "步数越多，{{scale}}越低（{{strength}}）",
+            "restingHr": "静息心率越高，{{scale}}越低（{{strength}}）",
+            "exercise": "训练越多，{{scale}}越低（{{strength}}）"
+          }
+        }
+      },
+      "list": {
+        "title": "所有量表",
+        "row": "Ø {{mean}}，{{count}}天",
+        "rowSpoken": "平均{{mean}}，{{count}}天",
+        "changeSpoken": "较上一时期变化{{change}}"
+      },
+      "detail": {
+        "edit": "编辑量表",
+        "median": "中位数",
+        "span": "范围",
+        "spanValue": "{{min}} 到 {{max}}",
+        "days": "有记录的天数",
+        "empty": "此时间段内该量表无数据"
+      },
+      "words": {
+        "title": "词语",
+        "high": "在高于 {{value}} 时更常见",
+        "low": "在低于 {{value}} 时更常见",
+        "empty": "笔记不足，暂时无法比较"
+      }
+    },
+    "ready": {
+      "missing_other": "再记录 {{count}} 天，即可看到初步规律",
+      "progress_other": "{{days}} / {{count}} 天",
+      "body": "记录一周后，洞察会显示你的趋势、情绪和年度像素图。当有足够的天数时，会显示星期和月份。",
+      "rangeDays_other": "当此时间段有 {{count}} 天记录时显示。",
+      "weekdays_other": "当此时间段有 {{count}} 天记录且覆盖至少 {{weekdays}} 个不同星期几时显示。",
+      "months_other": "当此时间段有 {{count}} 个月有记录时显示。"
+    },
+    "notes": {
+      "title": "概览",
+      "empty": "此时间段内无笔记",
+      "days": "有笔记的天数",
+      "daysValue": "{{days}} / {{total}} ({{share}})",
+      "meanWords": "每篇笔记平均词数",
+      "words": "总词数",
+      "moodWith": "有笔记时的情绪",
+      "moodWithout": "无笔记时的情绪",
+      "byLevel": "按情绪分类的笔记",
+      "levelA11y": "{{mood}}：{{share}} 的天数有笔记，{{count}} / {{total}}",
+      "longest": "最长笔记",
+      "longestValue_other": "{{date}}，{{count}} 词",
+      "longestA11y_other": "最长笔记于 {{date}}，{{count}} 词。打开当天",
+      "top": "最常出现的词"
+    },
+    "word": {
+      "eyebrow": "来自你笔记的词语",
+      "days": "在 {{total}} 条笔记中的 {{count}} 条（{{share}}）",
+      "basis": "与其他有笔记的日子相比。",
+      "mood": "在有“{{word}}”的日子里，平均{{with}}，而非{{without}}",
+      "noDays": "这个词不在任何笔记中",
+      "open": "打开这个词的页面"
+    }
+  },
+  "outlook": {
+    "show": "显示展望",
+    "showHint": "在“今天”和日历中",
+    "notify": {
+      "label": "早晨通知",
+      "hint": "当有好日子的提示时，在早晨发送通知。锁屏只显示展望已存在，不显示具体内容。",
+      "time": "早晨时间",
+      "permissionDenied": "没有系统权限将不会收到通知。你可以在 Android 设置中允许。"
+    },
+    "computing": "计算中",
+    "between": "在 {{low}} 和 {{high}} 之间",
+    "hardChance": "可能艰难（{{percent}}）",
+    "weekdayMean": "{{weekday}}目前平均{{mean}}（{{count}}天）",
+    "weekdayNone": "尚未记录{{weekday}}",
+    "usual": "这个星期几常见：{{names}}",
+    "reasons": "原因",
+    "reasonWeekdayUp": "{{weekday}}通常更好",
+    "reasonWeekdayDown": "{{weekday}}通常更差",
+    "reasonCarryUp": "最近几天相当好",
+    "reasonCarryDown": "最近几天相当艰难",
+    "reasonPlannedUp": "计划了{{name}}，这样的日子通常更好",
+    "reasonPlannedDown": "计划了{{name}}，这样的日子通常更差",
+    "reasonRecurringUp": "通常{{name}}，这样的日子往往更好",
+    "reasonRecurringDown": "通常{{name}}，这样的日子往往更差",
+    "reasonSkippedUp": "这次没有{{name}}，否则会更差",
+    "reasonSkippedDown": "这次没有{{name}}，否则会更好",
+    "accuracy": "迄今为止的准确度",
+    "accuracyHint": "对于从第30条记录开始的每个过去日子：仅使用当时的数据进行展望，并与实际发生的情况比较。等级的平均偏差，越小越好。",
+    "accuracyEmpty": "需要有记录的 30 天。",
+    "horizon_other": "{{count}} 天后",
+    "colModel": "展望",
+    "colLongMean": "长期平均",
+    "colMode": "总是 {{mood}}",
+    "shown": "已显示",
+    "notShown": "未显示",
+    "cases": "每个距离 {{count}} 次比较",
+    "about": "展望描述的是你目前记录中经常出现的情况。它只知道记录中的信息，对你本人一无所知。",
+    "tomorrow": {
+      "title": "明天可能是美好的一天",
+      "bodyLikely": "在像今天这样的日子之后，你第二天的情绪为 {{mood}} 或更好的概率是 {{hit}}，否则平均为 {{usual}}（{{count}} 个案例）。",
+      "bodyBetter": "出现 {{mood}} 及以上日子的概率比平时更高：在像今天这样的日子之后为 {{hit}}，否则平均为 {{usual}}（{{count}} 个案例）。",
+      "bodyOpen": "今天是对你来说最有可能出现 {{mood}} 及以上日子的日子之一。随着记录增多，这种情况出现的频率会逐渐显现。",
+      "bodyAbove": "今天出现 {{mood}} 及以上日子的概率比平时略高。随着记录增多，这种情况出现的频率会逐渐显现。",
+      "reasons": "原因：{{names}}",
+      "strip": "可能是美好的一天",
+      "reasonMood": "你今天的情绪",
+      "reasonWeekday": "明天是{{weekday}}",
+      "reasonSleep": "睡眠 {{value}}",
+      "reasonSteps": "昨天 {{value}} 步",
+      "morning": {
+        "title": "今天前景良好",
+        "bodyLikely": "在像昨天这样的日子之后，你第二天的情绪为 {{mood}} 或更好的概率是 {{hit}}，否则平均为 {{usual}}（{{count}} 个案例）。",
+        "bodyBetter": "在像昨天这样的日子之后，你第二天出现 {{mood}} 或更好的概率比平时更高：为 {{hit}}，而平时为 {{usual}}（{{count}} 个案例）。",
+        "bodyOpen": "对你来说，像昨天这样的日子之后特别容易出现 {{mood}} 及以上的日子。随着记录增多，这种情况的可靠性会逐渐显现。",
+        "bodyAbove": "对你来说，像昨天这样的日子之后出现 {{mood}} 及以上日子的概率比平时略高。随着记录增多，这种情况的可靠性会逐渐显现。",
+        "reasonMood": "你昨天的情绪",
+        "reasonWeekday": "今天是{{weekday}}",
+        "reasonSteps": "前天 {{value}} 步"
+      },
+      "status": {
+        "title": "美好日子的提示",
+        "hint": "记录后，当第二天比平时更有可能至少和你的平均水平一样好时，“今天”会显示提示。大约每两周出现一到四次，绝不会作为糟糕日子的警告。",
+        "tooFew": "需要至少 {{count}} 天有记录且次日也有记录，目前有 {{have}} 天。",
+        "proof": "在这样的日子之后，次日心情为 {{mood}} 或更好的情况占 {{hit}}，否则为 {{usual}}（共 {{count}} 例）。",
+        "noProof": "对你来说，好日子是 {{mood}} 或更好。随着记录增多，提示的准确率会显现。",
+        "shown_other": "过去 14 天内有 {{count}} 条提示。",
+        "alwaysGood": "你几乎每天都是 {{mood}} 或更好。几乎没有比平常更好的空间，因此不显示提示。"
+      }
+    }
+  },
+  "lowMood": {
+    "title": "倾诉有帮助",
+    "body": "最近几天常常很难熬。有时候和人聊聊会有帮助。",
+    "lineAllDay": "全天候可用：{{name}}，{{number}}。",
+    "lineHours": "每天 {{from}}:00 至 {{to}}:00 可用：{{name}}，{{number}}。",
+    "noLine": "你所在国家的危机热线或你信任的人也能帮到你。",
+    "call": "拨打 {{number}}",
+    "callLabel": "拨打 {{name}}，{{number}}",
+    "later": "隐藏",
+    "laterHint": "隐藏此提示 14 天"
+  },
+  "review": {
+    "title": "Daylight 对你有帮助吗？",
+    "body": "在 Play 商店评分能帮助其他人发现这个应用。",
+    "rate": "评分",
+    "rateHint": "在 Play 商店打开 Daylight",
+    "later": "暂不"
+  },
+  "backup": {
+    "title": "该备份了",
+    "bodyNever": "你的记录只在这台设备上。备份文件可以在设备丢失或更换时保护它们。",
+    "bodyAgo_other": "上次备份是 {{count}} 天前。",
+    "now": "立即备份",
+    "titleFailing": "自动备份未正常工作",
+    "bodyFailing": "过去几天，Daylight 无法将备份写入你的文件夹。",
+    "autoOffer": "Daylight 也可以自动备份到你选择的文件夹。",
+    "setUp": "设置",
+    "check": "查看",
+    "later": "稍后",
+    "laterHint": "暂时隐藏此提示"
+  },
+  "autoBackup": {
+    "title": "自动备份",
+    "statusFailed": "错误",
+    "folder": "文件夹",
+    "noFolder": "尚未选择文件夹",
+    "choose": "选择文件夹",
+    "change": "选择其他文件夹",
+    "off": "关闭自动备份",
+    "offTitle": "关闭自动备份？",
+    "offBody": "文件夹中的备份会保留。Daylight 只是不再写入新的备份。",
+    "lastAt": "上次备份：{{date}} {{time}}",
+    "lastNever": "尚无自动备份",
+    "errorFolder": "上次尝试失败：无法再访问该文件夹。请重新选择它或选择其他文件夹。",
+    "errorSpace": "上次尝试失败：可用存储空间不足。",
+    "errorOther": "上次尝试失败：{{message}}",
+    "done": "已备份",
+    "failed": "备份失败",
+    "howItWorks": "当你打开 Daylight 以及发生更改后，Daylight 会将备份放入此文件夹，但仅在内容有变化时。每天一个文件；同一天的后续更改会替换该文件。保留最新的 {{keep}} 个，Daylight 会删除较旧的。文件夹中的其他文件不受影响。如果该文件夹属于同步应用，备份会从那里继续传输。",
+    "restore": "恢复方法：在“更多”›“导入”下，选择最新的文件。与手动备份一样，它未加密。",
+    "existingTitle": "此文件夹已有备份",
+    "existingBody": "此文件夹已包含来自 Daylight 的自动备份，可能来自你的旧手机。如果你想从中恢复日记，请取消，并先在“更多”›“导入”下导入最新的备份。",
+    "existingUse": "仍使用此文件夹"
+  },
+  "reminders": {
+    "title": "提醒",
+    "daily": "每日提醒",
+    "dailyHint": "当天已有记录时跳过",
+    "dailyHintAlways": "每晚在所选时间",
+    "dailyHintSeveral": "每次都会要求单独记录。一条记录会计入离它最近的时间，该时间随后会被跳过",
+    "dailyHintAlwaysSeveral": "每天在每个所选时间",
+    "always": "即使有记录也提醒我",
+    "alwaysHint": "即使已有记录也会提醒",
+    "dailyTime": "每日提醒时间",
+    "timeN": "时间 {{n}}",
+    "addTime": "添加时间",
+    "changeTime": "更改时间 {{time}}",
+    "removeTime": "移除时间 {{time}}",
+    "duplicateTime": "该时间已在列表中。",
+    "yesterdayTime": "早晨提醒时间",
+    "permissionDenied": "没有系统权限，应用不会设置提醒。你可以在 Android 设置中允许。",
+    "unavailable": "在 Expo Go 中，Android 不会设置提醒。该设置已保存，将在安装的应用中生效。",
+    "discreet": "文本最多只说明你的连续记录持续了多久，或者昨天仍缺少记录，绝不包含日记中的任何内容。",
+    "moodButtons": "展开提醒即可直接点击心情。这会打开一个带有该心情的新记录。",
+    "yesterday": "次日早晨提醒",
+    "yesterdayHint": "仅在昨天仍缺少记录时。仅随每日提醒一起出现"
+  },
+  "notify": {
+    "title": "提醒",
+    "channel": "提醒",
+    "body": "今天过得怎么样？",
+    "bodyStreak": "今天过得怎么样？你的连续记录第 {{value}} 天。",
+    "moment": "你现在感觉如何？",
+    "momentStreak": "你现在感觉如何？你的连续记录第 {{value}} 天。",
+    "yesterday": "昨天的记录仍然缺失。",
+    "yesterdayStreak_other": "昨天仍然缺失。补上以保持你的 {{value}} 天。",
+    "outlook": "你今天的展望在这里"
+  },
+  "reminderPrompt": {
+    "title": "晚上来个简短提醒？",
+    "body": "晚间提醒有助于你保持连续记录。其文本很谨慎，一切都在此设备上。",
+    "time": "晚间时间",
+    "morning": "如果某天缺失，我会在次日早晨提醒你。",
+    "remind": "提醒我",
+    "remindHint": "请求显示通知的权限",
+    "later": "稍后",
+    "laterHint": "不再询问。你可以在“更多 › 提醒”下开启提醒",
+    "denied": "你可以随时在“更多 › 提醒”下开启。",
+    "ok": "确定"
+  },
+  "lock": {
+    "title": "应用锁",
+    "prompt": "确认解锁",
+    "unlock": "解锁",
+    "failed": "未解锁。",
+    "enable": "应用锁",
+    "enableHint": "打开时需要解锁",
+    "unavailable": "未设置屏幕锁。请在设备上设置 PIN、图案或生物识别。",
+    "delay": "锁定延迟",
+    "delayImmediate": "立即",
+    "delayMinutes_other": "{{count}} 分钟",
+    "secure": "开启锁定后，应用概览中的预览将保持空白，并阻止截图。"
+  },
+  "privacy": {
+    "title": "隐私",
+    "intro": "Daylight 将所有内容仅存储在此设备上。",
+    "stored": "存储的内容包括：带有心情、活动、量表、笔记和照片的记录，你的心情、活动、分组和量表，计划活动，转折点以及你的设置。",
+    "network": "无账户、无服务器、无分析、无广告。应用不请求互联网权限，无法发送任何内容。",
+    "leave": "只有当你自己分享或保存备份或 CSV 导出时，数据才会离开设备。",
+    "noCloudBackup": "该应用被排除在 Android 自动备份和转移到新手机之外。因此你的记录既不会进入你的 Google 账户，也不会在设置新设备时被复制。代价是：如果你卸载或更换设备，除非你有自己的备份，否则它们将丢失。60 天没有备份后，Today 会提醒你。",
+    "backup": "备份是一个未加密的文件，包含所有记录、笔记和照片。请将其保存在你信任的地方。",
+    "computed": "洞察和展望是在设备上根据你的记录计算的。它们描述你的数据，不是医疗声明。",
+    "reminders": "提醒是设备的本地通知：每日提醒在你选择的时间，以及早上当昨天仍缺少记录时的一次提醒。它们的文本最多只说明你的连续记录持续了多久，或昨天缺少记录，从不包含日记中的任何内容。因此，持有设备的人可以从中看出你写作的频率和规律。",
+    "lockNote": "可选的应用锁使用设备的解锁方式。开启时，截图会被阻止。",
+    "deleteNote": "删除所有数据会从设备中移除记录、照片、活动、计划、健康数据和设置，并恢复对 Health Connect 的访问。",
+    "photos": "你通过 Android 照片选择器选择照片。Daylight 只能获取那一张图片，无法访问你的相册或相机。缩减副本保存在应用的私有存储中，而非相册。",
+    "health": "当你开启健康数据时，Daylight 从 Health Connect 读取步数、睡眠、静息心率和锻炼作为每日值。此过程在设备上进行，无需互联网。Daylight 不会向 Health Connect 写入任何内容。只有你在健康数据下开启备份时，这些值才会进入备份。你可以在 Health Connect 中管理访问权限，“断开连接并删除数据”会移除所有已接管的内容。"
+  },
+  "about": {
+    "title": "关于",
+    "tagline": "心情日记，本地，离线，无账户。",
+    "version": "版本 {{version}}",
+    "copyright": "© 2026 Paul Behla, paul-behla.de",
+    "license": "Daylight 是自由软件，遵循 GNU 通用公共许可证第 3 版或更高版本，并附加署名条款。不提供任何担保。许可证和源代码：github.com/Jurgler95/daylight",
+    "disclaimer": "Daylight 不是医疗设备，不能替代建议或治疗。洞察和展望仅描述你自己的记录。",
+    "website": "网站",
+    "github": "GitHub 上的源代码"
+  },
+  "health": {
+    "title": "健康数据",
+    "enable": "从 Health Connect 获取",
+    "enableHint": "步数、睡眠、静息心率和运动，例如来自三星健康和 Galaxy Watch。只读。",
+    "state": "状态",
+    "running": "正在同步",
+    "never": "尚未同步",
+    "lastSyncAt": "上次同步于 {{date}} {{time}}",
+    "coverage_other": "{{count}} 天有数据，最早在 {{date}}",
+    "noDays": "还没有有数据的天",
+    "lastError": "上次错误：{{message}}",
+    "syncNow": "立即同步",
+    "reread": "重新读取全部",
+    "manage": "在 Health Connect 中管理",
+    "disconnect": "断开连接并删除数据",
+    "disconnectBody": "Daylight 将归还对 Health Connect 的访问权限，并删除从此设备获取的健康数据。Health Connect 本身的所有内容保持不变。",
+    "disconnectConfirm": "断开连接",
+    "denied": "没有 Health Connect 中的权限，Daylight 无法获取任何内容。你可以随时在“在 Health Connect 中管理”下授予权限。",
+    "missing": "此设备未安装 Health Connect。从 Android 14 起内置，在此之前可在 Play 商店下载 Health Connect 应用。",
+    "needsUpdate": "需要先更新 Health Connect。",
+    "unsupported": "健康数据仅在 Android 上的已安装应用中可用，在 Expo Go 中不可用。",
+    "historyHint": "对于超过 30 天的数据，也请在 Health Connect 对话框中允许访问过去的数据。如果之后才允许，“重新读取全部”会获取更早的天数。仅会获取三星健康传递给 Health Connect 的内容。",
+    "readOnly": "Daylight 只读取，从不向 Health Connect 写入任何内容。同步在应用打开时进行，最多每 15 分钟一次。健康数据仅在你上方开启备份时才会进入备份。否则，重新安装后，新的同步会恢复 Health Connect 仍保留的内容。",
+    "inBackup": "包含在备份中",
+    "inBackupHint": "健康天数也会进入备份。这样重新安装后睡眠和步数会恢复，即使 Health Connect 不再保留旧的天数。",
+    "syncing": "正在同步健康数据",
+    "syncingMonth": "正在同步健康数据，{{month}}",
+    "day": {
+      "title": "健康",
+      "sleep": "睡眠",
+      "steps": "步数",
+      "exercise": "锻炼",
+      "restingHr": "静息心率",
+      "bpm": "{{value}} bpm"
+    }
+  },
+  "achievements": {
+    "title": "成就",
+    "intro": "星星来自坚持和记录，从不取决于某一天过得如何。",
+    "stars": "{{stars}} / {{max}} 颗星",
+    "starsShort": "{{stars}}/{{max}}",
+    "complete": "已完成 {{count}} / {{total}}",
+    "groups": {
+      "streaks": "连续",
+      "volume": "累计"
+    },
+    "best": "最佳 {{value}}",
+    "current": "当前 {{value}}",
+    "lastWeek": "近 7 天 {{value}}",
+    "total": "至今 {{value}}",
+    "next": "下一颗星：{{value}}",
+    "done": "已达成全部五颗星",
+    "doneBadge": "完成",
+    "upNext": "接下来",
+    "needsHealth": "需要来自 Health Connect 的健康数据",
+    "percent": "{{value}}%",
+    "overallLabel": "总体已完成 {{value}}%",
+    "progressLabel": "距离第五颗星已完成 {{value}}%",
+    "starLabel": "5 颗星中的 {{stars}} 颗",
+    "tiers": "等级：{{tiers}}",
+    "units": {
+      "days_other": "{{value}} 天",
+      "weeks_other": "{{value}} 周",
+      "words_other": "{{value}} 字",
+      "activities_other": "{{value}} 项活动",
+      "photos_other": "{{value}} 张照片",
+      "opens_other": "{{value}} 次",
+      "turningPoints_other": "{{value}} 个转折点"
+    },
+    "toGo": {
+      "days_other": "还差 <n>{{value}}</n> 天",
+      "weeks_other": "还差 <n>{{value}}</n> 周",
+      "words_other": "还差 <n>{{value}}</n> 个词",
+      "activities_other": "还差 <n>{{value}}</n> 个活动",
+      "photos_other": "还差 <n>{{value}}</n> 张照片",
+      "opens_other": "还差 <n>{{value}}</n> 次",
+      "turningPoints_other": "还差 <n>{{value}}</n> 个转折点"
+    },
+    "items": {
+      "days": {
+        "title": "连续记录",
+        "text": "连续有记录的天数"
+      },
+      "weeks": {
+        "title": "坚持不懈",
+        "text": "连续每周至少 5 天有记录"
+      },
+      "activityDays": {
+        "title": "活跃记录者",
+        "text": "连续有活动的天数"
+      },
+      "noteDays": {
+        "title": "写作连击",
+        "text": "连续有笔记的天数"
+      },
+      "photoDays": {
+        "title": "照片日记",
+        "text": "连续有照片的天数"
+      },
+      "sleepDays": {
+        "title": "睡眠记录",
+        "text": "连续有睡眠数据的天数"
+      },
+      "stepDays": {
+        "title": "步步为营",
+        "text": "连续有步数的天数"
+      },
+      "totalDays": {
+        "title": "日记天数",
+        "text": "总共有记录的天数"
+      },
+      "weekWords": {
+        "title": "文字大师",
+        "text": "7 天内写下的字数"
+      },
+      "chips": {
+        "title": "收藏",
+        "text": "总共记录的活动数"
+      },
+      "weekChips": {
+        "title": "忙碌一周",
+        "text": "7 天内记录的活动"
+      },
+      "variety": {
+        "title": "多样性",
+        "text": "记录的不同活动"
+      },
+      "custom": {
+        "title": "自定义",
+        "text": "你创建的活动"
+      },
+      "photos": {
+        "title": "相册",
+        "text": "条目中的照片总数"
+      },
+      "scaleDays": {
+        "title": "已测量",
+        "text": "有量表数值的天数"
+      },
+      "turningPoints": {
+        "title": "转折点",
+        "text": "改变了一些事情的日子"
+      },
+      "opens": {
+        "title": "常客",
+        "text": "打开应用的次数"
+      }
+    },
+    "toast": {
+      "welcomeEyebrow": "Daylight 新功能",
+      "welcome": "你已坚持获得 {{stars}} 颗星。来看看吧。",
+      "newStars_other": "{{count}} 颗新星",
+      "allFive": "全部五颗星",
+      "reached": "达到 {{value}}",
+      "more_other": "还有 {{count}} 个",
+      "open": "查看",
+      "close": "关闭",
+      "across_other": "{{count}} 个奖项的进展"
+    }
+  },
+  "streak": {
+    "days_other": "连续 {{value}} 天",
+    "chip": {
+      "atRisk": "连续记录有风险，昨天还缺",
+      "broken": "连续记录中断",
+      "hint": "在成就中显示连续记录"
+    },
+    "risk": {
+      "title": "昨天还缺",
+      "body_other": "今天补上以保持你的 {{value}} 天。",
+      "action": "补填昨天"
+    },
+    "rescue": {
+      "title_other": "缺少 {{count}} 天",
+      "body_other": "补上即可恢复你的 {{value}} 天连续记录。",
+      "action": "补填 {{date}}",
+      "later": "稍后",
+      "laterHint": "在下次断档前隐藏此提示"
+    },
+    "celebration": {
+      "eyebrow": "连续记录",
+      "rescued_other": "连续记录已恢复：{{value}} 天",
+      "rescuedShort": "连续记录已恢复",
+      "milestone": "这些天每天都有记录。",
+      "gapClosed": "断档已补上。",
+      "inARow_other": "天连续记录",
+      "open": "查看",
+      "openLabel": "在成就中查看连续记录",
+      "close": "关闭"
+    }
+  },
+  "turning": {
+    "eyebrow": "转折点",
+    "title": "转折点",
+    "invalid": "转折点需要选择今天或更早且有记录的一天。",
+    "discardTitle": "放弃已输入的内容？",
+    "room_other": "{{year}} 年还剩 {{count}}/{{max}} 个",
+    "full": "{{year}} 年的 {{max}} 个已全部设置",
+    "fullHint": "{{year}} 年的 {{max}} 个转折点已全部设置。如果这一天更重要，请先删除另一个。",
+    "already": "这一天已经是转折点。",
+    "titleLabel": "转折点名称",
+    "titlePlaceholder": "例如：搬到莱比锡",
+    "noteLabel": "转折点备注",
+    "notePlaceholder": "可以写几句话",
+    "before": "之前",
+    "after": "之后",
+    "beforeShort": "之前",
+    "afterShort": "之后",
+    "hold": "长按",
+    "holdA11y": "设置转折点",
+    "nameFirst": "先给它起个名字：这一天叫什么？",
+    "explain": "Daylight 随后会对比之前和之后的日子。",
+    "set": "从这天起，算作之后。",
+    "save": "保存",
+    "edit": "编辑",
+    "gone": "这个转折点已不存在",
+    "delete": "删除转折点",
+    "deleteTitle": "删除转折点？",
+    "deleteText": "将移除“{{title}}”。当天的记录会保留。",
+    "mark": "标记为转折点",
+    "markHint": "改变了某些事的一天。每年最多四个。",
+    "compare": "查看前后对比",
+    "cardA11y": "转折点：{{title}}。查看前后对比",
+    "span": {
+      "label": "每侧天数",
+      "30": "30",
+      "90": "90",
+      "180": "180",
+      "all": "全部"
+    },
+    "tooSoon": "这天之后还没有可对比的日子。之后一侧会随着每条记录逐渐填充。",
+    "few": "可对比的天数太少：之前 {{before}} 天，之后 {{after}} 天有记录。每侧至少需要 {{min}} 天。",
+    "daysWithEntries_other": "{{count}} 天有记录",
+    "sentence_other": "在之后的 {{count}} 天里，你的心情平均为 {{after}}；在之前的 {{count}} 天里，为 {{before}}。",
+    "windows": "之前：{{beforeFrom}} 至 {{beforeTo}}。之后：{{afterFrom}} 至 {{afterTo}}。",
+    "seasons": "这两个时期处于不同季节。部分差异可能源于此。",
+    "noCause": "这描述的是你的记录，并不表明因果关系。转折点常出现在艰难时期之后，所以仅凭这一点，之后一侧往往看起来更好。",
+    "trend": "转折点前后的心情",
+    "levels": "心情",
+    "activities": "活动变化",
+    "activitiesSame": "之后没有哪项活动明显更常或更少出现。",
+    "activityShift": "之前 {{before}} 天，之后 {{after}} 天",
+    "health": "健康",
+    "healthShift": "{{before}} → {{after}}",
+    "nameLabel": "给这一天起个名字",
+    "setTitle": "转折点已设置"
+  },
+  "report": {
+    "screenTitle": "导出为 PDF",
+    "intro": "给你的医生或治疗师：几页纸概述你的记录。它只展示你记录的内容，不做任何评判。PDF 在此设备上生成。",
+    "period": "时间段",
+    "periods": {
+      "28": "4 周",
+      "90": "3 个月",
+      "182": "6 个月",
+      "365": "1 年"
+    },
+    "nameLabel": "姓名（可选）",
+    "talkingPointsLabel": "我想提出的问题（可选）",
+    "talkingPointsPlaceholder": "例如：十月以来睡眠变差",
+    "content": "内容",
+    "sleepToggle": "来自 Health Connect 的睡眠",
+    "sleepNone": "此时间段内没有测量的夜晚",
+    "dayListToggle": "添加每日记录",
+    "notesToggle": "包含笔记",
+    "notesHint": "笔记中常提到其他人。仅在你愿意分享时才包含它们。",
+    "scalesLabel": "量表",
+    "chartActivitiesLabel": "图表中的活动",
+    "chartActivitiesHint": "最多 {{max}} 项，作为心情下方的条带。数字是时间段内的天数。",
+    "tableGroupsLabel": "“活动与心情”中的分组",
+    "save": "保存到文件夹",
+    "share": "分享 PDF",
+    "creating": "正在创建 …",
+    "empty": "此时间段内没有记录。",
+    "fileName": "daylight-report",
+    "title": "情绪报告",
+    "created": "创建于 {{date}}",
+    "disclaimer": "来自 Daylight 应用的自报数据，非医学评估。",
+    "talkingPoints": "我想提出的问题",
+    "overview": "概览",
+    "kpiDays": "有记录的天数",
+    "ofDays": "{{days}} / {{total}}",
+    "kpiMean": "平均情绪（1 到 5 分）",
+    "kpiHard": "“{{mood}}”或更差的天数",
+    "kpiSleep": "平均睡眠，测量夜晚：{{nights}}（Health Connect）",
+    "course": "趋势",
+    "sleep": "睡眠",
+    "measured": "已测量",
+    "scaleRange": "{{min}} 到 {{max}}",
+    "chartNote": "点 = 当天情绪，竖线 = 当天最低到最高记录，带数字的圆圈 = 自己的转折点。空白 = 无数据。",
+    "distribution": "情绪分布",
+    "months": "按月",
+    "month": "月份",
+    "meanMood": "平均情绪",
+    "meanSleep": "平均睡眠",
+    "tooFew": "数据太少",
+    "monthsNote": "睡眠和量表的月度值仅从 {{min}} 个值起计算。",
+    "turningPoints": "自己的转折点",
+    "activities": "活动与情绪",
+    "activity": "活动",
+    "days": "天数",
+    "withMean": "有活动时平均",
+    "withoutMean": "无活动时平均",
+    "spread": "有活动时的情绪",
+    "activitiesNote": "描述性：有该活动和没有该活动的日子的平均每日心情。灰色 = 少于 {{min}} 天，数据不足。模式并非因果关系。",
+    "dayList": "逐日列表",
+    "date": "日期",
+    "mood": "心情",
+    "activitiesColumn": "活动",
+    "dayListNote": "未记录的日子不会列出。",
+    "notesLeftOut": "未包含备注（有备注的天数：{{days}}）。",
+    "daysCount_other": "{{count}} 天"
+  },
+  "experiments": {
+    "title": "自我实验",
+    "one": "自我实验",
+    "new": "新建自我实验",
+    "empty": "在自我实验中，你坚持做某件事几周。Daylight 随后会将你开始前的记录与进行期间的记录并列对比。",
+    "gone": "此自我实验已不存在",
+    "section": {
+      "running": "进行中",
+      "planned": "计划中",
+      "over": "已结束"
+    },
+    "progress": "第 {{day}} 天，共 {{total}} 天",
+    "startsOn": "{{date}} 开始",
+    "ranFor_other": "持续了 {{count}} 天",
+    "form": {
+      "newTitle": "新建自我实验",
+      "editTitle": "编辑自我实验",
+      "titleLabel": "你在尝试什么？",
+      "titlePlaceholder": "例如：下午2点后不喝咖啡",
+      "noteLabel": "备注",
+      "notePlaceholder": "具体做什么以及为什么（可选）",
+      "start": "开始",
+      "length": "时长",
+      "weeks_other": "{{count}} 周",
+      "days_other": "{{count}} 天",
+      "endsOn": "{{date}} 结束",
+      "datesLocked": "已于{{date}}结束。结束后，开始日期和时长保持不变。",
+      "checkIn": "每天问我是否坚持了",
+      "checkInHint": "这个问题会显示在当天的记录中。",
+      "honest": "Daylight 只比较你的记录，不说明原因或疗法。",
+      "save": "保存",
+      "create": "创建自我实验",
+      "discardTitle": "放弃输入的内容？",
+      "baselineTitle": "暂时没有可比较的数据",
+      "baselineFew_other": "开始前只有{{count}}天有记录。",
+      "baselineNeeded_other": "Daylight 会将自我实验与之前的时间进行比较，需要大约{{count}}天有记录。",
+      "baselineLater": "改为在{{date}}开始",
+      "baselineLaterHint": "如果你每天添加记录直到那时，就会有足够的数据进行比较。你也可以按原样创建。",
+      "createAnyway": "仍然创建"
+    },
+    "problem": {
+      "title": "给自我实验起个名字（最多60个字符）。",
+      "length": "自我实验持续1到12周。",
+      "startTooEarly": "开始日期最多可以是一年前。",
+      "startTooLate": "开始日期最多可以提前60天。",
+      "endBeforeToday": "按此时长，结束日期会早于今天。要提前停止，请使用“立即结束”。",
+      "over": "这个自我实验已经结束，开始日期和时长保持不变。",
+      "duplicate": "已经有一个同名且同开始日期的自我实验。"
+    },
+    "planned": "它将于{{date}}开始。从第一天起，你之前和期间的记录会在这里并排显示。",
+    "tooShort_other": "自我实验只运行了{{count}}天。比较至少需要{{min}}天。",
+    "few": "还没有足够的天数进行比较。有记录的天数：之前{{before}}天，自我实验期间{{during}}天。每边至少需要{{min}}天。",
+    "fewOver": "没有足够的天数进行比较。有记录的天数：之前{{before}}天，自我实验期间{{during}}天。每边至少需要{{min}}天。",
+    "noBefore": "开始前没有记录可以与自我实验进行比较。",
+    "before": "之前",
+    "during": "自我实验期间",
+    "daysWithEntries_other": "{{count}}天有记录",
+    "sentence_other": "在自我实验期间，你的平均心情为{{during}}，而在之前的{{count}}天里为{{before}}。",
+    "sentenceRunning": "{{total}}天中已过{{elapsed}}天的中期结果：在自我实验期间，你的平均心情为{{during}}，而在之前的日子里为{{before}}。",
+    "interim": "临时结果。Daylight 会在最后显示差异是否超出你平常的起伏范围。",
+    "noise": {
+      "unjudgeable": "自我实验前的时间不够长，无法与你平常的起伏进行比较。",
+      "larger": "在你的历史记录中，像这样前后两段时期的差异达到这种程度的情况仅占 {{share}}。",
+      "usual": "在你的历史记录中，像这样前后两段时期的差异达到这种程度的情况占 {{share}}。这在你平常的起伏范围内。",
+      "preliminary": "初步结果：你的历史记录还比较短。",
+      "many": "比较的数值越多，其中一个偶然突出的可能性就越大。"
+    },
+    "short": {
+      "larger": "大于平常，{{share}}",
+      "usual": "在平常范围内，{{share}}",
+      "unjudgeable": "无法判断",
+      "preliminary": "{{verdict}}，初步"
+    },
+    "windows": "之前：{{beforeFrom}} 至 {{beforeTo}}。自我实验期间：{{duringFrom}} 至 {{duringTo}}。",
+    "overlapDuring": "同时进行：{{titles}}。",
+    "overlapBefore": "之前期间进行：{{titles}}。",
+    "seasons": "这两段时期处于不同季节。部分差异可能也源于此。",
+    "regression": "之前期间低于你的平均水平，部分差异可能是回归平常。",
+    "noCause": "这描述的是你的记录，并不表明因果关系。",
+    "trend": "情绪随时间变化",
+    "levels": "情绪",
+    "scales": "量表",
+    "health": "健康",
+    "activities": "活动",
+    "activitiesSame": "在自我实验期间，没有活动明显更频繁或更少出现。",
+    "activitiesNoVerdict": "对于活动，Daylight 不检查差异是否超出你平常的起伏范围。",
+    "activityShift": "之前 {{before}} 天，自我实验期间 {{during}} 天",
+    "shift": "{{before}} → {{during}}",
+    "edit": "编辑",
+    "end": "立即结束",
+    "endTitle": "立即结束自我实验？",
+    "endText": "“{{title}}”将于 {{date}} 结束。比较仅使用截至该日的天数。",
+    "endTextAnswers": "“{{title}}”将于 {{date}} 结束。比较仅使用截至该日的天数，该日之后的回答将被移除。",
+    "endConfirm": "结束",
+    "datesAnswersTitle": "移除回答？",
+    "datesAnswersText": "“{{title}}”随后从 {{start}} 到 {{end}} 运行。保存时，这些日期之外的回答将被移除。",
+    "delete": "删除自我实验",
+    "deleteTitle": "删除自我实验？",
+    "deleteText": "“{{title}}”及其回答将被移除。你的记录会保留。",
+    "card": {
+      "all": "全部",
+      "invite": "坚持几周做某件事，看看那段时间你的记录是否有所不同。"
+    },
+    "import": {
+      "inFile_other": "该文件包含 {{count}} 个自我实验。",
+      "lost_other": "{{count}} 个自我实验将丢失。"
+    },
+    "checkIn": {
+      "title": "坚持了",
+      "question": "{{title}}：坚持了吗？",
+      "yes": "是",
+      "no": "否",
+      "noTitle": "结束自我实验？",
+      "noText": "“{{title}}”随后在 {{date}} 结束。你的“否”会被保留，之后的回答将被移除。这会在你保存记录后发生。",
+      "noConfirm": "结束",
+      "endsOnSave": "保存后，自我实验将在 {{date}} 结束。",
+      "count_other": "在 {{count}} 天有回答的日子里，坚持了 {{kept}} 天。",
+      "none": "还没有回答。问题会显示在当天的记录中。",
+      "noneOver": "此自我实验没有回答。",
+      "endedByNo": "因 {{date}} 的“否”而结束。"
+    },
+    "done": {
+      "title": "“{{title}}”已结束",
+      "open": "查看对比"
+    },
+    "today": {
+      "open": "查看中期结果",
+      "a11y": "自我实验 {{title}}，第 {{day}} 天，共 {{total}} 天，查看中期结果",
+      "start": "开始自我实验",
+      "startHint": "坚持几周做某件事，并排查看之前和期间的记录"
+    }
+  }
+}

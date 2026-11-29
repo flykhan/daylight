@@ -18,6 +18,7 @@ const FORBIDDEN: Record<Language, readonly string[]> = {
   pl: ['efekt', 'działa', 'popraw', 'lecz', 'polec', 'zalec', 'kuracj'],
   pt: ['efeito', 'funciona', 'melhor', 'curar', 'tratamento', 'recomend'],
   tr: ['etkis', 'etkil', 'işe yar', 'iyileş', 'tedavi', 'öner', 'tavsiye'],
+  zh: ['效果', '有效', '作用', '改善', '好转', '治愈', '治疗', '推荐', '建议'],
 };
 
 type Tree = { [key: string]: string | Tree };

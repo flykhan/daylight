@@ -49,7 +49,7 @@ const PLAY_LIMIT = 500;
  * Dazu die Store-Sprachen ohne eigene Bilder aus store/locales.mjs in der Sprache ihrer Bilder, etwa en-GB auf
  * Englisch, sonst stünde dort die Standardsprache des Eintrags.
  */
-const PLAY_LOCALES = { de: ['de-DE'], en: ['en-US'], es: ['es-ES', 'es-419'], pt: ['pt-BR'], fr: ['fr-FR'], it: ['it-IT'], nl: ['nl-NL'], pl: ['pl-PL'], tr: ['tr-TR'], id: ['id'] };
+const PLAY_LOCALES = { de: ['de-DE'], en: ['en-US'], es: ['es-ES', 'es-419'], pt: ['pt-BR'], fr: ['fr-FR'], it: ['it-IT'], nl: ['nl-NL'], pl: ['pl-PL'], tr: ['tr-TR'], id: ['id'], zh: ['zh-CN'] };
 for (const [locale, source] of Object.entries(BORROWED_IMAGES)) {
   // Übersetzte Sprachen, die nur noch die Bilder leihen (nl-NL …), bekommen den Text in ihrer eigenen Sprache.
   if (Object.values(PLAY_LOCALES).some((locales) => locales.includes(locale))) continue;

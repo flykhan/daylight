@@ -1,5 +1,5 @@
 import { addDays, addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isMatch, isValid, parseISO, startOfMonth, startOfWeek } from 'date-fns';
-import { de, enUS, es, fr, id, it, nl, pl, ptBR, tr, type Locale } from 'date-fns/locale';
+import { de, enUS, es, fr, id, it, nl, pl, ptBR, tr, zhCN, type Locale } from 'date-fns/locale';
 
 import { currentLanguage, type Language } from '@/lib/i18n/language';
 
@@ -26,9 +26,10 @@ const PATTERNS = {
   pl: { long: 'EEEE, d MMMM', short: 'd MMM', shortWithYear: 'd MMM yyyy', numeric: 'dd.MM.yyyy', dayMonth: 'd MMMM', dayOnly: 'd', monthYear: 'LLLL yyyy', to: 'do' },
   tr: { long: 'd MMMM EEEE', short: 'd MMM', shortWithYear: 'd MMM yyyy', numeric: 'dd.MM.yyyy', dayMonth: 'd MMMM', dayOnly: 'd', monthYear: 'MMMM yyyy', to: 'ile', toEnd: 'arası' },
   id: { long: 'EEEE, d MMMM', short: 'd MMM', shortWithYear: 'd MMM yyyy', numeric: 'dd/MM/yyyy', dayMonth: 'd MMMM', dayOnly: 'd', monthYear: 'MMMM yyyy', to: 'sampai' },
+  zh: { long: 'M月d日 EEEE', short: 'M月d日', shortWithYear: 'yyyy年M月d日', numeric: 'yyyy年M月d日', dayMonth: 'M月d日', dayOnly: 'd日', monthYear: 'yyyy年M月', to: '至' },
 } as const satisfies Record<Language, Record<string, string>>;
 
-const LOCALES: Record<Language, Locale> = { de, en: enUS, es, pt: ptBR, fr, it, nl, pl, tr, id };
+const LOCALES: Record<Language, Locale> = { de, en: enUS, es, pt: ptBR, fr, it, nl, pl, tr, id, zh: zhCN };
 
 function locale(language: Language = currentLanguage()) {
   return LOCALES[language];
@@ -114,10 +115,10 @@ export function formatRange(from: DateString, to: DateString): string {
   const end = 'toEnd' in style ? ` ${style.toEnd}` : '';
   if (a.getFullYear() !== b.getFullYear()) return `${formatShortWithYear(from)} ${word} ${formatShortWithYear(to)}${end}`;
   if (a.getMonth() === b.getMonth()) {
-    // "14. bis 17. März", but "Mar 14 to 17": English names the month first.
-    return currentLanguage() === 'en'
-      ? `${format(a, short, { locale: enUS })} ${word} ${format(b, dayOnly)}`
-      : `${format(a, dayOnly)} ${word} ${format(b, short, { locale: locale() })}${end}`;
+    // "14. bis 17. März", but "Mar 14 to 17": English and Chinese name the month on the first end.
+    if (currentLanguage() === 'en') return `${format(a, short, { locale: enUS })} ${word} ${format(b, dayOnly)}`;
+    if (currentLanguage() === 'zh') return `${formatShort(from)} ${word} ${format(b, dayOnly)}${end}`;
+    return `${format(a, dayOnly)} ${word} ${format(b, short, { locale: locale() })}${end}`;
   }
   return `${formatShort(from)} ${word} ${formatShort(to)}${end}`;
 }

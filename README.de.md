@@ -31,7 +31,7 @@ Ein Stimmungstagebuch für Android, das deine Daten nicht kennt. Keine Konten, k
 - 🌙 **Dunkles Design für den Abend.** Ein nachtblaues Farbschema, das dem Handy folgt oder fest hell oder dunkel bleibt, mit Stimmungsfarben und Jahr in Pixeln, die auf dunklem Grund gut lesbar sind. Die Designs zur Jahreszeit kommen mit.
 - 🛡️ **Geschützt.** App-Sperre über die Displaysperre des Geräts, keine Screenshots bei aktiver Sperre, kein Android-Cloud-Backup. Eine Erinnerung am Abend verrät im Text nichts aus dem Tagebuch.
 
-Die Oberfläche gibt es auf Deutsch, Englisch, Spanisch, Portugiesisch (Brasilien), Französisch, Italienisch, Niederländisch, Polnisch, Türkisch und Indonesisch.
+Die Oberfläche gibt es auf Deutsch, Englisch, Spanisch, Portugiesisch (Brasilien), Französisch, Italienisch, Niederländisch, Polnisch, Türkisch, Indonesisch und vereinfachtem Chinesisch.
 
 ## Installieren
 
