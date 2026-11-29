@@ -1,16 +1,19 @@
-# Baut eine sideloadbare APK und legt sie als Artefakt ab. Für Forks und zum Ausprobieren: braucht
-# keine Secrets. Sind DAYLIGHT_KEYSTORE_BASE64 und DAYLIGHT_KEYSTORE_PASSWORD gesetzt, wird damit
-# signiert (dann lassen sich spätere Builds über die installierte App legen, weil der Schlüssel
-# derselbe bleibt); ohne sie signiert der Debug-Schlüssel des Runners, die APK installiert sich
-# trotzdem ganz normal.
+# Baut eine sideloadbare APK: bei jedem Push auf main und von Hand über Actions › Build APK.
 #
-# Start: Actions › Build APK › Run workflow, oder `gh workflow run build-apk.yml`.
+# Signatur: sind DAYLIGHT_KEYSTORE_BASE64 und DAYLIGHT_KEYSTORE_PASSWORD gesetzt, signiert der
+# eigene Schlüssel (plugins/withReleaseSigning.js), und der Schritt „Signatur prüfen" bricht ab,
+# wenn die APK stattdessen mit dem Debug-Schlüssel des Runners signiert wurde. Ohne die Secrets
+# bleibt es beim Debug-Schlüssel, die APK installiert sich trotzdem.
+#
+# versionCode: aus der Laufnummer abgeleitet (Basis + Lauf), damit jede neue APK über die alte
+# gelegt werden kann, ohne sie vorher zu deinstallieren. Die Zahl steht nur im Build, nicht im Repo.
+#
+# Release: jede gebaute APK hängt danach am rollierenden Release-Tag `latest-apk`. Von dort lässt
+# sie sich ohne GitHub-Konto aufs Handy laden; Artifacts verlangen eine Anmeldung.
 name: Build APK
-run-name: Build APK ${{ inputs.arch }}
+run-name: Build APK ${{ inputs.arch || 'arm64-v8a' }} #${{ github.run_number }}
 
 on:
-  # Jeder Push auf main baut eine frische APK, damit ein Fork ohne weiteres Zutun ein installierbares
-  # Paket bekommt. Für einzelne Läufe von Hand: Actions › Build APK › Run workflow.
   push:
     branches: [main]
   workflow_dispatch:
@@ -22,10 +25,11 @@ on:
         default: 'arm64-v8a'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-apk
+  cancel-in-progress: true
 
 jobs:
   apk:
@@ -33,6 +37,10 @@ jobs:
     timeout-minutes: 60
     env:
       ARCH: ${{ inputs.arch || 'arm64-v8a' }}
+      # 43 ist der versionCode von 1.1.0; jede Laufnummer zählt weiter nach oben
+      VERSION_CODE_BASE: 43
+      # Name im Debug-Zertifikat, mit dem Gradle ohne eigenen Schlüssel signiert
+      DEBUG_DN: 'CN=Android Debug'
     steps:
       - uses: actions/checkout@v5
 
@@ -54,14 +62,26 @@ jobs:
       - name: Typecheck und Tests
         run: npm run typecheck && npm test
 
+      # Nur im Runner, nicht im Repo: versionCode hochzählen, damit ein Update das alte Paket ersetzt.
+      - name: versionCode setzen
+        run: |
+          CODE=$((VERSION_CODE_BASE + GITHUB_RUN_NUMBER))
+          node -e "
+            const fs = require('fs');
+            const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+            app.expo.android.versionCode = $CODE;
+            fs.writeFileSync('app.json', JSON.stringify(app, null, 2) + '\n');
+          "
+          echo "versionCode $CODE"
+          echo "VERSION_CODE=$CODE" >> "$GITHUB_ENV"
+
       - name: Android-Projekt erzeugen
         run: npx expo prebuild --platform android --clean --no-install
 
       - name: Gradle einstellen
         run: mkdir -p ~/.gradle && printf 'org.gradle.caching=true\norg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g\n' >> ~/.gradle/gradle.properties
 
-      # plugins/withReleaseSigning.js trägt die Release-Signatur nur ein, wenn DAYLIGHT_KEYSTORE
-      # gesetzt ist; ohne das bleibt es beim Debug-Schlüssel der Vorlage.
+      # withReleaseSigning.js trägt die Release-Signatur nur ein, wenn DAYLIGHT_KEYSTORE gesetzt ist.
       - name: Signaturschlüssel bereitstellen
         env:
           KEYSTORE_BASE64: ${{ secrets.DAYLIGHT_KEYSTORE_BASE64 }}
@@ -69,6 +89,7 @@ jobs:
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
             echo "Keine Secrets gesetzt, die APK bekommt den Debug-Schlüssel"
+            echo "SIGNED_WITH_KEYSTORE=0" >> "$GITHUB_ENV"
             exit 0
           fi
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/daylight-release.jks"
@@ -76,6 +97,7 @@ jobs:
             echo "DAYLIGHT_KEYSTORE=$RUNNER_TEMP/daylight-release.jks"
             echo "DAYLIGHT_KEY_ALIAS=daylight"
           } >> "$GITHUB_ENV"
+          echo "SIGNED_WITH_KEYSTORE=1" >> "$GITHUB_ENV"
 
       - name: APK bauen
         working-directory: android
@@ -84,15 +106,55 @@ jobs:
           DAYLIGHT_KEY_PASSWORD: ${{ secrets.DAYLIGHT_KEYSTORE_PASSWORD }}
         run: ./gradlew assembleRelease -PreactNativeArchitectures="$ARCH"
 
+      # Der Gradle-Daemon kennt das Passwort noch, danach braucht es niemand mehr.
+      - name: Signaturschlüssel löschen
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/daylight-release.jks"
+          if [ -x android/gradlew ]; then (cd android && ./gradlew --stop) || true; fi
+
+      - name: Signatur prüfen
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          ACTUAL=$("$APKSIGNER" verify --print-certs "$APK" \
+            | sed -n 's/.*certificate SHA-256 digest: //p' | sort -u | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')
+          SUBJECT=$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/.*certificate DN: //p' | sort -u | head -1)
+          echo "Signatur: $ACTUAL"
+          echo "Aussteller: $SUBJECT"
+          if [ "$SIGNED_WITH_KEYSTORE" = "1" ] && [ "$SUBJECT" = "$DEBUG_DN" ]; then
+            echo "::error::Die Secrets sind gesetzt, die APK wurde aber mit dem Debug-Schlüssel signiert"
+            exit 1
+          fi
+          if [ "$SIGNED_WITH_KEYSTORE" = "0" ]; then
+            echo "::warning::Ohne DAYLIGHT_KEYSTORE_BASE64 signiert mit dem Debug-Schlüssel, Updates brauchen eine Neuinstallation"
+          fi
+          echo "FINGERPRINT=$ACTUAL" >> "$GITHUB_ENV"
+
       - name: APK umbenennen
         run: |
-          VERSION=$(node -p "require('./app.json').expo.version")
-          cp android/app/build/outputs/apk/release/app-release.apk "daylight-$VERSION-apk-$ARCH.apk"
-          "$ANDROID_HOME"/build-tools/*/apksigner verify --print-certs "daylight-$VERSION-apk-$ARCH.apk" | sed -n 's/.*SHA-256 digest: //p'
-          ls -lh "daylight-$VERSION-apk-$ARCH.apk"
+          NAME="daylight-$VERSION_CODE-apk-$ARCH.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$NAME"
+          cp "$NAME" daylight.apk
+          ls -lh "$NAME"
 
       - uses: actions/upload-artifact@v4
         with:
           name: daylight-apk
           path: daylight-*.apk
           if-no-files-found: error
+
+      # Rollierendes Release: immer derselbe Tag, damit der Download-Link gleich bleibt.
+      - name: Release aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=latest-apk
+          NOTES=$(printf 'versionCode %s, gebaut aus `%s` am %s.\n\nSignatur (SHA-256): %s\n\nABIs: %s\n' \
+            "$VERSION_CODE" "${GITHUB_SHA:0:7}" "$(date -u +%Y-%m-%d)" "$FINGERPRINT" "$ARCH")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES" --target "$GITHUB_SHA"
+          else
+            gh release create "$TAG" --prerelease --title "APK (aktueller Stand)" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
+          gh release upload "$TAG" daylight.apk "daylight-$VERSION_CODE-apk-$ARCH.apk" --clobber
