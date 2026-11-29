@@ -155,6 +155,6 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes "$NOTES" --target "$GITHUB_SHA"
           else
-            gh release create "$TAG" --prerelease --title "APK (aktueller Stand)" --notes "$NOTES" --target "$GITHUB_SHA"
+            gh release create "$TAG" --title "APK (aktueller Stand aus main)" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
           gh release upload "$TAG" daylight.apk "daylight-$VERSION_CODE-apk-$ARCH.apk" --clobber
