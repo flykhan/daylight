@@ -9,6 +9,10 @@ name: Build APK
 run-name: Build APK ${{ inputs.arch }}
 
 on:
+  # Jeder Push auf main baut eine frische APK, damit ein Fork ohne weiteres Zutun ein installierbares
+  # Paket bekommt. Für einzelne Läufe von Hand: Actions › Build APK › Run workflow.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       arch:
