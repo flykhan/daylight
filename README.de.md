@@ -1,6 +1,6 @@
 # Daylight
 
-[English](README.md) | **Deutsch**
+[English](README.en.md) | [中文](README.md) | **Deutsch**
 
 Ein Stimmungstagebuch für Android, das deine Daten nicht kennt. Keine Konten, keine Server, keine Analytics, keine Werbung und keine Internet-Berechtigung. Alles bleibt auf deinem Gerät.
 

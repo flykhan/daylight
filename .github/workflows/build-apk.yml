@@ -16,6 +16,10 @@ run-name: Build APK ${{ inputs.arch || 'arm64-v8a' }} #${{ github.run_number }}
 on:
   push:
     branches: [main]
+    # README/文档改动不会触发构建：只改说明就别再出一个 APK 了
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
     inputs:
       arch:

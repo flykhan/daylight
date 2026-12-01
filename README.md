@@ -1,66 +1,62 @@
 # Daylight
 
-**English** | [Deutsch](README.de.md)
+**中文** | [English](README.en.md) | [Deutsch](README.de.md)
 
-A mood journal for Android that doesn't know your data. No account, no servers, no analytics, no ads and no internet permission. Everything stays on your device.
+一个不了解你数据的安卓心情日记。没有账号、没有服务器、没有统计、没有广告，也没有联网权限。一切都留在你的设备上。
 
 <p align="center">
-  <img src="docs/screenshots/en/heute.png" width="30%" alt="Today: pick a mood and look back at earlier days">
-  <img src="docs/screenshots/en/editor.png" width="30%" alt="Entry: mood and activities in groups">
-  <img src="docs/screenshots/en/kalender.png" width="30%" alt="Calendar with one mood per day">
+  <img src="docs/screenshots/en/heute.png" width="30%" alt="今天：选一个心情，回看以前的日子">
+  <img src="docs/screenshots/en/editor.png" width="30%" alt="记录：分组的心情与活动">
+  <img src="docs/screenshots/en/kalender.png" width="30%" alt="日历：一天一个心情">
 </p>
 <p align="center">
-  <img src="docs/screenshots/en/einblicke.png" width="30%" alt="Insights: average, trend and distribution of your mood">
-  <img src="docs/screenshots/en/pixel.png" width="30%" alt="Insights: year in pixels">
-  <img src="docs/screenshots/en/verlauf.png" width="30%" alt="History with search across all entries">
+  <img src="docs/screenshots/en/einblicke.png" width="30%" alt="洞察：平均值、趋势与心情分布">
+  <img src="docs/screenshots/en/pixel.png" width="30%" alt="洞察：一年一像素">
+  <img src="docs/screenshots/en/verlauf.png" width="30%" alt="历史：可搜索全部记录">
 </p>
 
-<sub>All screenshots show the built-in sample data.</sub>
+<sub>所有截图使用的都是内置示例数据。</sub>
 
-## Highlights
+## 亮点
 
-- 🔒 **Completely offline.** Daylight has no internet permission. Your entries live in a database on your device and only leave it when you share a backup yourself. The [Exodus Privacy report](https://reports.exodus-privacy.eu.org/en/reports/de.behla.daylight/latest/) finds no trackers in the Play version.
-- ⚡ **Logged in seconds.** Tap a mood, pick what you did, done. A note, your own scales (numbers like your weight too) and a photo per day are optional.
-- 📦 **Easy to switch.** Daylight imports an existing mood journal from another app completely, as a CSV export or as a backup with photos. You can export to CSV as well, and for your doctor or therapist there is a PDF report with mood, sleep, scales and activities, made on the device.
-- 📊 **Insights into your patterns.** Trend, weekdays, months measured against your own usual range, year in pixels, tested connections of activities, scales, sleep and steps with better or worse days, also on the next day, frequent words in your notes. Always a description of your entries, never a diagnosis.
-- 🌅 **Turning points.** Mark days that changed something, like a new job or a move, and compare the time before with the time after.
-- 🧪 **Self-experiments.** Take something on for a few weeks, like no coffee after 2 pm, and see your entries before and during side by side. Daylight says honestly when there are too few days or the difference is within your usual ups and downs.
-- 🏆 **Awards for keeping at it.** Stars for days and weeks in a row, for notes, photos, activities, sleep and steps. Only the journaling is rewarded, never how a day went.
-- 🔭 **An honest outlook.** Daylight estimates the next seven days, but only where that measurably works better on your own data than simple guessing. Otherwise the outlook steps back and says so.
-- ❤️ **Health data, if you want.** Steps, sleep, resting heart rate and exercise from Health Connect, for example from a smartwatch. Read only, and only after you agree.
-- 🌙 **Dark mode for the evening.** A night blue scheme that follows your phone or stays light or dark, with mood colours and the year in pixels tuned for dark backgrounds. The seasonal designs come along.
-- 🛡️ **Protected.** App lock with your device's screen lock, no screenshots while the lock is on, no Android cloud backup. The optional evening reminder reveals nothing from your journal.
+- 🔒 **完全离线。** Daylight 没有联网权限。你的记录存在本机数据库里，只有你自己分享备份时才会离开设备。[Exodus Privacy 报告](https://reports.exodus-privacy.eu.org/en/reports/de.behla.daylight/latest/)在 Play 版本中没有发现任何追踪器。
+- ⚡ **几秒钟就能记完。** 点一个心情，勾上做了什么，结束。备注、自定义数值（比如体重）和每天一张照片都是可选的。
+- 📦 **换 App 不费劲。** Daylight 可以完整导入其它 App 的心情日记，无论是 CSV 导出还是带照片的备份。它也支持导出 CSV；给医生或心理咨询师的话，可以在设备上直接生成包含心情、睡眠、数值和活动的 PDF 报告。
+- 📊 **看见自己的规律。** 趋势、按星期、按月份与你本人的常态区间对照，一年一像素，活动／数值／睡眠／步数与好日子坏日子的关联检验（也包括对第二天的影响），以及备注里的高频词。始终是对你记录的描述，从不下诊断。
+- 🌅 **转折点。** 标记改变了什么的日子，比如换工作或搬家，然后对比之前和之后。
+- 🧪 **自我实验。** 连着几周做一件事，比如下午两点后不喝咖啡，然后把自己的记录前后并排对比。样本太少、或者差异还在你日常波动范围内时，Daylight 会如实告诉你。
+- 🏆 **坚持有奖。** 连续记录的天数和周数、备注、照片、活动、睡眠、步数都能拿星章。只奖励记录行为本身，从不奖励某天过得好不好。
+- 🔭 **诚实的展望。** Daylight 会估计未来七天，但只在你自己的数据上确实比瞎猜更准的地方才给。达不到时，它会退回去并如实说明。
+- ❤️ **需要的话，接入健康数据。** 可以从 Health Connect（比如智能手表）读取步数、睡眠、静息心率和运动。只读，而且只在你同意之后。
+- 🌙 **夜晚的深色模式。** 一套跟随系统、也可以固定浅色或深色的夜蓝配色，心情色和一年一像素都针对深色背景调过。季节主题也跟着来。
+- 🛡️ **有保护。** 可以用设备锁屏给 App 上锁，上锁时不截屏，也不上安卓云备份。可选的晚间提醒不会透露日记里的任何内容。
 
-The app is available in English, German, Spanish, Portuguese (Brazil), French, Italian, Dutch, Polish, Turkish, Indonesian and Simplified Chinese.
+应用支持英语、德语、西班牙语、葡萄牙语（巴西）、法语、意大利语、荷兰语、波兰语、土耳其语、印尼语和简体中文。
 
-## Install
+## 安装
 
-The easiest way is [Google Play](https://play.google.com/store/apps/details?id=de.behla.daylight).
+最省事的是从 [Google Play](https://play.google.com/store/apps/details?id=de.behla.daylight) 装。
 
-Without a Google account, use the APK attached to every [release](https://github.com/Jurgler95/daylight/releases/latest). Download it on your phone and open it; Android asks once whether your browser may install apps. The Play version and the APK are signed with the same key, so you can install one over the other.
+没有 Google 账号的话，用本仓库每个 [Release](https://github.com/flykhan/daylight/releases/latest) 里附的 APK。在手机上下载后打开，安卓会问一次是否允许浏览器安装应用。
 
-To keep the APK up to date automatically, get it straight from the releases with [Obtainium](https://github.com/ImranR98/Obtainium):
+> 本仓库的 APK 由 fork 自行签名，和 Play 版、上游版都不是同一个密钥，覆盖安装会冲突，装之前先把旧的卸载掉。
 
-[<img src="docs/badges/obtainium.png" alt="Get it on Obtainium" height="48">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22de.behla.daylight%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FJurgler95%2Fdaylight%22%2C%22author%22%3A%22Paul%20Behla%22%2C%22name%22%3A%22Daylight%22%7D)
+想让 APK 自动保持最新，可以用 [Obtainium](https://github.com/ImranR98/Obtainium) 直接从 releases 抓：
 
-Every APK is signed with the same key. To check it, compare the SHA-256 fingerprint of the certificate (`apksigner verify --print-certs daylight-X.Y.Z.apk`):
+[<img src="docs/badges/obtainium.png" alt="从 Obtainium 获取" height="48">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22de.behla.daylight%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fflykhan%2Fdaylight%22%2C%22author%22%3A%22Paul%20Behla%22%2C%22name%22%3A%22Daylight%22%7D)
+
+本仓库的 APK 都用同一把密钥签名。要验证，比对证书的 SHA-256 指纹（`apksigner verify --print-certs daylight-X.Y.Z.apk`）：
 
 ```
 2D:44:A0:F8:89:85:36:BF:57:1E:1B:36:FB:0A:8F:7D:DB:6F:9F:BA:38:3B:B7:F1:54:E7:4E:B5:6D:80:41:39
 ```
 
-Daylight is not a medical device and does not replace advice or treatment. If you have been feeling low for a while, please reach out to someone you trust or a local support line; [findahelpline.com](https://findahelpline.com/) lists free helplines by country.
+Daylight 不是医疗器械，也不能替代建议或治疗。如果你已经低落了一段时间，找个信任的人聊聊，或者拨打当地的心理支持热线；[findahelpline.com](https://findahelpline.com/) 按国家列出了免费热线。
 
-## How it was built
+## 它是怎么来的
 
-Most of the code was written with an AI coding agent (Claude Code) under my direction. I decide what gets built, review and test every change and maintain the app.
+大部分代码是在我的指导下由 AI 编程助手（Claude Code）写的。做什么由我决定，每一处改动我都审查和测试，应用也由我维护。
 
-## Development
+## 开发
 
-Setup, architecture and the release process are described in [`docs/development.md`](docs/development.md) (German). I usually don't accept pull requests, but bug reports as issues are welcome, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
-
-## License
-
-Copyright © 2026 Paul Behla, [paul-behla.de](https://paul-behla.de).
-
-Daylight is free software under the [GNU General Public License, version 3 or later](LICENSE), with an additional term under section 7(b): anyone who distributes the app or a version based on it must keep the notice "Based on Daylight by Paul Behla (paul-behla.de)" visible in the app, for example on the About screen. The exact wording is in [`NOTICE`](NOTICE).
+安装、架构和发布流程写在 [`docs/development.md`](docs/development.md)（德语）。我一般不接受 pull request，但欢迎以 issue 的形式报告 bug，见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
