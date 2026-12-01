@@ -162,20 +162,3 @@ jobs:
             gh release create "$TAG" --title "APK (aktueller Stand aus main)" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
           gh release upload "$TAG" daylight.apk "daylight-$VERSION_CODE-apk-$ARCH.apk" --clobber
-
-      - name: Notify via ntfy
-        if: always()
-        env:
-          TOKEN: ${{ secrets.NTFY_TOKEN }}
-        run: |
-          if [ "${{ job.status }}" = "success" ]; then
-            TITLE="Daylight 构建完成"
-            BODY="APK 已更新到 latest-apk（versionCode 见 release 说明）。"
-            PRIO=default
-          else
-            TITLE="Daylight 构建失败"
-            BODY="查看日志: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            PRIO=high
-          fi
-          curl -s -H "Authorization: Bearer $TOKEN" -H "Title: $TITLE" -H "Priority: $PRIO" \
-            -d "$BODY" https://ntfy.flykhan.com/flykhan-ci
