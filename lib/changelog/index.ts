@@ -46,6 +46,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Kleinere Korrekturen im Hintergrund'],
       en: ['Minor fixes in the background'],
+      zh: ['后台的一些小修正'],
       es: ['Pequeñas correcciones internas'],
       pt: ['Pequenas correções internas'],
       fr: ['Petites corrections en arrière-plan'],
@@ -75,6 +76,7 @@ export const RELEASES: Release[] = [
         'Automatic backup to a folder of your choice and a PDF report for your doctor or therapist',
         'Insights and turning points show what goes beyond your usual ups and downs',
       ],
+      zh: ['自我实验：连续几周坚持一件事，对比之前、期间和之后', '每个月结束后和年末都有回顾，还能把卡片单独分享成图片', '一天可以有多条记录和多次提醒，还能直接在提醒里点心情', '自动备份到你选的文件夹，并给医生或心理咨询师生成 PDF 报告', '洞察和转折点会显示哪些变化超出了你平时的起伏'],
       es: [
         'Autoexperimentos: proponte algo durante unas semanas y compara antes, durante y después',
         'Resúmenes después de cada mes y al final del año, con tarjetas sueltas para compartir como imagen',
@@ -275,6 +277,7 @@ export const RELEASES: Release[] = [
         'Press and hold an activity in an entry to archive it',
         'The self-experiment question now sits right below the moods in an entry',
       ],
+      zh: ['在记录里输入新活动时，点键盘旁边或点保存也会把它存下来', '在记录里长按一个活动可以归档', '自我实验的问题现在就在记录的心情下面'],
       es: [
         'Una actividad nueva en la entrada también se guarda al tocar fuera del teclado o en Guardar',
         'Mantén pulsada una actividad en la entrada para archivarla',
@@ -333,6 +336,7 @@ export const RELEASES: Release[] = [
         'Tap a chart to see the values at that spot',
         'Line charts open large and sideways',
       ],
+      zh: ['一条记录最多可以放十张照片，也能一次选几张', '历史现在叫“历史与搜索”', '点图表可以看到那个位置的具体数值', '折线图打开时会放大并横屏显示'],
       es: [
         'Una entrada puede tener ahora hasta diez fotos y puedes elegir varias a la vez',
         'El historial ahora se llama «Historial y búsqueda»',
