@@ -141,6 +141,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Für die Überblick-Karte stehen deine besten Tage zur Wahl, auch Tage ohne Foto'],
       en: ['For the overview card you can pick from your best days, including days without a photo'],
+      zh: ['概览卡片的日期可以从你最好的日子里挑，包括没有照片的日子'],
       es: ['Para la tarjeta de resumen puedes elegir entre tus mejores días, también días sin foto'],
       pt: ['Para o cartão de visão geral, você escolhe entre seus melhores dias, também dias sem foto'],
       fr: ['Pour la carte d’aperçu, tu choisis parmi tes meilleurs jours, même sans photo'],
@@ -157,6 +158,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Die Überblick-Karte zeigt deinen besten Tag mit Foto, und du kannst einen anderen Tag auswählen'],
       en: ['The overview card shows your best day with a photo, and you can pick another day'],
+      zh: ['概览卡片显示你最好的、带照片的一天，也可以另外挑一天'],
       es: ['La tarjeta de resumen muestra tu mejor día con foto y puedes elegir otro día'],
       pt: ['O cartão de visão geral mostra seu melhor dia com foto, e você pode escolher outro dia'],
       fr: ['La carte d’aperçu montre ton meilleur jour avec photo, et tu peux choisir un autre jour'],
@@ -173,6 +175,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Beim Teilen einer Karte sind Notiz, Wörter, Aktivitäten und Foto gleich eingeschaltet, du kannst sie einzeln ausschalten', 'Der Farbverlauf im Überblick der Zusammenfassung füllt die ganze Fläche'],
       en: ['When you share a card, note, words, activities and photo are switched on right away, and you can turn each one off', 'The colour gradient in the summary overview fills the whole area'],
+      zh: ['分享卡片时，备注、词语、活动和照片会直接打开，每一项都能单独关掉', '回顾概览里的颜色渐变铺满整个区域'],
       es: ['Al compartir una tarjeta, la nota, las palabras, las actividades y la foto ya están activadas y puedes desactivarlas una a una', 'El degradado de color del resumen ocupa toda la superficie'],
       pt: ['Ao compartilhar um cartão, nota, palavras, atividades e foto já vêm ativados, e você pode desativar cada um', 'O degradê de cores na visão geral do resumo preenche toda a área'],
       fr: ['Quand tu partages une carte, la note, les mots, les activités et la photo sont activés d’emblée, tu peux les désactiver un par un', 'Le dégradé de couleurs de l’aperçu du bilan remplit toute la surface'],
@@ -189,6 +192,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Zusammenfassungen beginnen mit einem Überblick: große Zahlen, Tage über und unter deinem üblichen Bereich und der Vergleich mit dem Vormonat', 'Neuer Abschnitt mit deinen drei häufigsten Aktivitäten und Wörtern des Monats', 'Neue Überblick-Karte zum Teilen, die auch ohne Notizen, Namen und Fotos voll wirkt'],
       en: ['Summaries start with an overview: big numbers, days above and below your usual range and the comparison with the previous month', 'New section with your top three activities and words of the month', 'New overview card to share that looks full even without notes, names and photos'],
+      zh: ['回顾从概览开始：大数字、高于和低于常态区间的天数，以及和上个月的对比', '新板块：这个月最常出现的三个活动和词语', '新的分享概览卡片，即使没有备注、标题和照片也显得充实'],
       es: ['Los resúmenes empiezan con una vista general: cifras grandes, días por encima y por debajo de tu rango habitual y la comparación con el mes anterior', 'Nueva sección con tus tres actividades y palabras más frecuentes del mes', 'Nueva tarjeta de vista general para compartir, completa incluso sin notas, nombres ni fotos'],
       pt: ['Os resumos começam com uma visão geral: números grandes, dias acima e abaixo da sua faixa habitual e a comparação com o mês anterior', 'Nova seção com suas três atividades e palavras mais frequentes do mês', 'Novo cartão de visão geral para compartilhar, completo mesmo sem notas, nomes e fotos'],
       fr: ['Les bilans commencent par une vue d’ensemble : grands chiffres, jours au-dessus et en dessous de ta plage habituelle et la comparaison avec le mois précédent', 'Nouvelle section avec tes trois activités et mots les plus fréquents du mois', 'Nouvelle carte de vue d’ensemble à partager, bien remplie même sans notes, noms ni photos'],
@@ -205,6 +209,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Vergleiche zeigen neben dem Schnitt auch die Tage über und unter deinem üblichen Bereich, in Zusammenfassungen, Trends, Wendepunkten, Selbstversuchen und im PDF-Bericht', 'Trends erscheinen auch, wenn der Schnitt gleich bleibt, aber sich die Tage außerhalb deines üblichen Bereichs verschieben'],
       en: ['Comparisons show the days above and below your usual range next to the average, in summaries, trends, turning points, self-experiments and the PDF report', 'Trends also appear when the average stays the same but the days outside your usual range shift'],
+      zh: ['在回顾、趋势、转折点、自我实验和 PDF 报告里，对比会在平均值旁边显示高于和低于常态区间的天数', '平均持平、但落在常态区间之外的天数有变化时，趋势也会显示出来'],
       es: ['Las comparaciones muestran, además de la media, los días por encima y por debajo de tu rango habitual, en resúmenes, tendencias, puntos de inflexión, experimentos y el informe PDF', 'Las tendencias también aparecen cuando la media no cambia pero sí los días fuera de tu rango habitual'],
       pt: ['As comparações mostram, além da média, os dias acima e abaixo da sua faixa habitual, em resumos, tendências, pontos de virada, experimentos e no relatório em PDF', 'As tendências também aparecem quando a média fica igual, mas os dias fora da sua faixa habitual mudam'],
       fr: ['Les comparaisons montrent, en plus de la moyenne, les jours au-dessus et en dessous de ta plage habituelle, dans les bilans, tendances, tournants, expériences et le rapport PDF', 'Les tendances apparaissent aussi quand la moyenne ne bouge pas mais que les jours hors de ta plage habituelle changent'],
@@ -221,6 +226,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Neu: Zusammenfassungen nach jedem Monat und zum Jahresende, mit deinen wichtigsten Tagen, unter „Mehr“ › „Tagebuch“', 'Einzelne Karten daraus lassen sich als Bild teilen, Notiz, Foto und Aktivitäten nur, wenn du sie einschaltest', 'Die Symbole sind beim Öffnen der App sofort da', 'Kürzere Hinweistexte in der ganzen App'],
       en: ['New: summaries after every month and at the end of the year, with your most important days, under “More” › “Diary”', 'You can share single cards from them as an image, with note, photo and activities only if you turn them on', 'Icons show up right away when you open the app', 'Shorter hint texts throughout the app'],
+      zh: ['新功能：每个月结束后和年末的回顾，包含你最重要的日子，在“更多”›“日记”里', '可以把其中的单张卡片分享成图片，备注、照片和活动只有你打开才会出现', '打开应用时图标立刻显示', '全应用的提示文字更短'],
       es: ['Nuevo: resúmenes después de cada mes y al final del año, con tus días más importantes, en «Más» › «Diario»', 'Puedes compartir tarjetas sueltas como imagen, con nota, foto y actividades solo si las activas', 'Los iconos aparecen al instante al abrir la app', 'Textos de ayuda más cortos en toda la app'],
       pt: ['Novo: resumos depois de cada mês e no fim do ano, com seus dias mais importantes, em “Mais” › “Diário”', 'Você pode compartilhar cartões avulsos como imagem, com nota, foto e atividades só se você ativar', 'Os ícones aparecem na hora ao abrir o app', 'Textos de ajuda mais curtos em todo o app'],
       fr: ['Nouveau : des bilans après chaque mois et en fin d’année, avec tes jours les plus marquants, dans « Plus » › « Journal »', 'Tu peux partager des cartes en image, avec note, photo et activités seulement si tu les actives', 'Les icônes s’affichent tout de suite à l’ouverture de l’app', 'Des textes d’aide plus courts dans toute l’app'],
@@ -237,6 +243,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Serie und Erfolge lassen sich in den Einstellungen ganz ausschalten', 'Nach einem Update zeigt die App kurz die wichtigsten Neuerungen'],
       en: ['Streak and awards can be turned off completely in the settings', 'After an update the app briefly shows the most important changes'],
+      zh: ['连续记录和星章可以在设置里完全关闭', '更新后应用会简短显示最重要的变化'],
       es: ['La racha y los logros se pueden desactivar por completo en los ajustes', 'Tras una actualización, la app muestra brevemente las novedades más importantes'],
       pt: ['Sequência e conquistas podem ser desativadas por completo nas configurações', 'Depois de uma atualização, o app mostra rapidamente as novidades mais importantes'],
       fr: ['La série et les succès peuvent être entièrement désactivés dans les réglages', 'Après une mise à jour, l’app montre brièvement les principales nouveautés'],
@@ -253,6 +260,7 @@ export const RELEASES: Release[] = [
     changes: {
       de: ['Hat ein Eintrag mehrere Fotos, wischst du in der Vollbildansicht nach links und rechts durch alle'],
       en: ['When an entry has several photos, swipe left and right in the full screen view to go through them all'],
+      zh: ['一条记录有多张照片时，全屏查看里左右滑动可以看完整组'],
       es: ['Si una entrada tiene varias fotos, desliza a izquierda y derecha en la vista a pantalla completa para verlas todas'],
       pt: ['Quando um registro tem várias fotos, deslize para a esquerda e a direita na tela cheia para ver todas'],
       fr: ['Quand une entrée contient plusieurs photos, balaie vers la gauche ou la droite en plein écran pour toutes les voir'],
