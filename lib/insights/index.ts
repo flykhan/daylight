@@ -4,7 +4,7 @@ export { daysIn, inWindow, INSIGHT_RANGES, previousWindow, rangeWindow, windowLe
 export { monthMeans, moodDistribution, moodSeries, overallMean, ROLLING_DAYS, type LevelShare, type MonthMean, type MoodPoint } from './mood';
 export { orderWeekdays, weekdayProfile, type WeekdayProfile, type WeekdayStat } from './weekdays';
 export { goodStreaks, MIN_WEEK_DAYS, STREAK_MIN_LEVEL, SWING_WEEKS_SHOWN, weekStart, weeklySwings, type Streak, type Streaks, type Swings, type WeekSwing } from './swings';
-export { pixelYears, yearPixels, type PixelMonth } from './pixels';
+export { daysPerLevel, levelsSpoken, pixelsSpoken, pixelYears, yearPixels, type PixelMonth } from './pixels';
 export { activityEffects, effectMap, MIN_SHOWN_EFFECT, MIN_SIDE_DAYS, splitEffects, type ActivityEffect, type EffectOptions, type SplitEffects } from './effects';
 export {
   activityCounts,
@@ -48,7 +48,7 @@ export {
 } from './detail';
 export { formatCount, formatDecimal, formatPercent, formatRatio, formatSigned } from './format';
 export { buildInsights, type Insights, type InsightsInput } from './overview';
-export { USUAL_MIN_DAYS, usualPosition, usualRanges, usualView, type UsualMonth, type UsualPosition, type UsualRange, type UsualView } from './usual';
+export { USUAL_MIN_DAYS, usualCounts, usualPosition, usualRanges, usualView, type UsualCounts, type UsualMonth, type UsualPosition, type UsualRange, type UsualView } from './usual';
 export {
   analyzeLinks,
   buildLinks,
@@ -131,10 +131,15 @@ export {
   seriesTrend,
   TREND_BLOCKS,
   TREND_METRICS,
+  trendUsual,
+  USUAL_SHARE_MIN_CHANGE,
+  usualShift,
   type Trend,
   type TrendDirection,
   type TrendItem,
   type TrendRun,
   type TrendShift,
   type TrendSubject,
+  type TrendUsual,
+  type UsualShift,
 } from './trends';

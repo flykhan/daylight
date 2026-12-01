@@ -42,7 +42,7 @@
     "exportCsv": "CSV olarak dışa aktar (diğer günlük uygulamaları için)",
     "report": "PDF rapor",
     "deleteAll": "Tüm verileri sil",
-    "backupHint": "Her şeyi yalnızca yedek geri yükler. Fotoğraflarla birlikte bir ZIP dosyasıdır. CSV'de gruplar, simgeler, planlar, dönüm noktaları ve fotoğraflar yoktur.",
+    "backupHint": "Her şeyi yalnızca yedek geri yükler, fotoğraflarla ZIP olarak. CSV'de gruplar, planlar ve fotoğraflar gibi şeyler yok.",
     "backupNever": "Hiç",
     "backupToday": "Bugün",
     "backupAgo_one": "{{count}} gün önce",
@@ -84,11 +84,15 @@
     "colorSchemeLight": "Açık",
     "colorSchemeDark": "Koyu",
     "designSeasons": "Mevsim tasarımı",
-    "designSeasonsHint": "Uygulamadaki renkler ve motifler ile ana ekrandaki simge ilkbahar, yaz, sonbahar ve kışa uyum sağlar. Simge, uygulama arka plana geçince değişir.",
+    "designSeasonsHint": "Renkler, motifler ve simge mevsimlere uyar. Simge, uygulama arka plana geçince değişir.",
     "designFestivals": "Özel gün tasarımları",
-    "designFestivalsHint": "Paskalya, Cadılar Bayramı, Noel, yılbaşı gecesi ve Ay Yeni Yılı için ayrı bir tasarım var. Kapalıyken: yalnızca mevsim.",
+    "designFestivalsHint": "Paskalya, Cadılar Bayramı, Noel, yılbaşı gecesi ve Ay Yeni Yılı için ayrı tasarım.",
+    "streaks": "Seri ve ödüller",
+    "streaksHint": "Seri, Ödüller, kutlamalar ve yıldızlar. Kapalı: hepsi gizlenir, hatırlatıcılarda da. Hiçbir şey silinmez.",
+    "summaries": "Özetler",
+    "summariesHint": "Her ayın ardından ve yıl sonunda bir geriye bakış, “Bugün”de bir notla. Kapalı: ne not ne de “Diğer” altında bir satır. Hiçbir şey silinmez.",
     "diarySection": "Günlük",
-    "history": "Geçmiş",
+    "history": "Geçmiş ve arama",
     "turningPoints": "Dönüm noktaları"
   },
   "import": {
@@ -147,7 +151,16 @@
   },
   "changelog": {
     "title": "Güncelleme geçmişi",
-    "version": "Sürüm {{version}}"
+    "version": "Sürüm {{version}}",
+    "includesRange": "{{from}} ile {{to}} arasındaki sürümleri özetler",
+    "includesOne": "{{version}} sürümünü de kapsar",
+    "showIncluded": "Tek tek sürümleri göster",
+    "hideIncluded": "Tek tek sürümleri gizle"
+  },
+  "whatsNew": {
+    "title": "{{version}} sürümünde yenilikler",
+    "all": "Tüm değişiklikler",
+    "ok": "Tamam"
   },
   "dev": {
     "title": "Geliştirme",
@@ -180,6 +193,8 @@
     "selected_other": "{{count}} seçildi",
     "noActivities": "Henüz aktivite yok",
     "addActivity": "Yeni aktivite, grup: {{group}}",
+    "archiveActivity": "“{{name}}” arşivlensin mi?",
+    "archiveActivityRestore": "“{{more}}”, “{{activities}}” altından geri alabilirsin.",
     "note": "Not",
     "date": "Gün",
     "time": "Saat",
@@ -196,19 +211,20 @@
     "turningMoveTitle": "Dönüm noktası kaybolacak",
     "turningMoveConfirm": "Taşı ve sil",
     "draftTitle": "Yarım kalan kayda devam edilsin mi?",
-    "draftBody": "Bir kayıt kaydedilmedi, örneğin uygulama arka planda kapatıldığı için. Kaldığın yerden devam edebilirsin.",
+    "draftBody": "Bir kayıt kaydedilmedi. Kaldığın yerden devam edebilirsin.",
     "draftContinue": "Devam et"
   },
   "photo": {
-    "title": "Fotoğraf",
+    "title": "Fotoğraflar",
     "add": "Fotoğraf ekle",
     "remove": "Fotoğrafı kaldır",
     "open": "Fotoğrafı tam boyutta göster",
     "label": "Kaydın fotoğrafı",
+    "position": "Fotoğraf {{index}} / {{count}}",
     "failed": "Fotoğraf eklenemedi"
   },
   "history": {
-    "title": "Geçmiş",
+    "title": "Geçmiş ve arama",
     "search": "Kayıtlarda ara",
     "placeholder": "Ara",
     "clear": "Aramayı temizle",
@@ -268,8 +284,8 @@
     "archiveGroupHint": "Grup ve aktiviteleri artık seçilemez.",
     "archiveScaleHint": "Artık kayıtta görünmez, eski değerler kalır.",
     "describesMood": "Ruh halini anlatır",
-    "describesMoodGroupHint": "“Duygular” gibi, aktiviteleri ne olduğunu değil günün nasıl geçtiğini söyleyen gruplar için. İçgörüler bunları bağlantılarda ayrı gösterir.",
-    "describesMoodScaleHint": "Memnuniyet ya da gerginlik gibi, ruh halinin kendisini değerlendiren ölçekler için. İçgörüler bunları bağlantılarda ayrı gösterir.",
+    "describesMoodGroupHint": "“Duygular” gibi, günün nasıl geçtiğini anlatan gruplar için. İçgörüler bunları ayrı gösterir.",
+    "describesMoodScaleHint": "Memnuniyet gibi, ruh halinin kendisini değerlendiren ölçekler için. İçgörüler bunları ayrı gösterir.",
     "usage_one": "{{count}} kayıt",
     "usage_other": "{{count}} kayıt",
     "levelUsage_one": "Seviye {{level}}, {{count}} kayıt",
@@ -306,8 +322,8 @@
   "common": {
     "error": "Bir şeyler ters gitti",
     "shareUnavailable": "Bu cihazda paylaşım kullanılamıyor.",
-    "folderPickerFailed": "Klasör seçici açılamadı. Lütfen tekrar dene. İşe yaramazsa Daylight'ı tamamen kapatıp yeniden aç.",
-    "folderWriteFailed": "Dosya seçilen klasöre kaydedilemedi. Lütfen başka bir klasör seç, örneğin \"İndirilenler\".",
+    "folderPickerFailed": "Klasör seçici açılamadı. Tekrar dene ya da Daylight'ı yeniden başlat.",
+    "folderWriteFailed": "Seçilen klasöre kaydedilemedi. Başka bir klasör seç, örneğin \"İndirilenler\".",
     "retry": "Tekrar dene",
     "back": "Geri",
     "close": "Kapat",
@@ -352,6 +368,11 @@
       "a11y": "{{from}} ile {{to}} arası ruh hali, {{count}} gün, ortalama {{mean}}, son 7 günlük ortalama {{last}}",
       "a11yNoMean": "{{from}} ile {{to}} arası ruh hali, {{count}} gün, son 7 günlük ortalama {{last}}"
     },
+    "chart": {
+      "expand": "Büyük göster",
+      "hour_one": "{{from}}.00 ile {{to}}.00 arası: {{count}} kayıt",
+      "hour_other": "{{from}}.00 ile {{to}}.00 arası: {{count}} kayıt"
+    },
     "distribution": {
       "title": "Dağılım",
       "before": "önceki: {{share}}",
@@ -377,12 +398,17 @@
       "a11y": "{{day}}: {{mean}}, {{count}} gün, ortalamaya göre {{diff}}",
       "none": "{{day}}: kayıt yok"
     },
+    "usual": {
+      "above": "Olağan aralığının üstünde",
+      "below": "Olağan aralığının altında",
+      "share": "{{days}} ({{percent}})"
+    },
     "months": {
       "title": "Aylar",
       "empty": "Henüz ay yok",
       "usual": "Olağan aralığın: {{range}}",
       "usualSpan": "{{from}} ile {{to}} arası",
-      "usualHint": "Günlerinin yaklaşık yarısı veya daha fazlası bu aralıkta kalıyor. Çubuklar her ay kaç günün bunun altında ve üstünde kaldığını gösterir.",
+      "usualHint": "Günlerinin yaklaşık yarısı burada. Çubuklar her ay için altında ve üstünde kalan günleri gösterir.",
       "usualFew": "Kaydı olan {{days}} günden itibaren olağan aralığın burada görünür.",
       "mean": "Ortalama {{value}}",
       "counts": "{{above}} üstünde, {{below}} altında",
@@ -404,6 +430,12 @@
       },
       "runDetail": "{{from}} ile {{to}} arası haftalık ortalama",
       "shiftDetail": "Son 4 hafta {{recent}}, önceki çeyrek {{before}}",
+      "usualDetail": "Olağan aralığının üstünde {{aboveRecent}} (önce {{aboveBefore}}), altında {{belowRecent}} (önce {{belowBefore}})",
+      "usualShift": {
+        "more": "{{name}}: ortalama aynı, ama daha sık olağan aralığının dışında",
+        "less": "{{name}}: ortalama aynı, ama daha seyrek olağan aralığının dışında",
+        "mixed": "{{name}}: ortalama aynı, ama dağılım farklı"
+      },
       "turning": "Başlangıç: “{{title}}” civarı"
     },
     "swings": {
@@ -436,13 +468,13 @@
     "links": {
       "title": "İstikrarlı bağlantılar",
       "window": "Son iki yıldan, seçili dönemden bağımsız",
-      "explain": "İstikrarlı demek, haftanın günü, çevredeki haftaların seyri ve yakından bağlantılı veriler hesaptan düşüldüğünde de bağlantının sürmesi demektir. İpucu daha az kesindir ve tesadüf olabilir. İkisi de neyin birlikte görüldüğünü gösterir, neyin neden olduğunu değil.",
+      "explain": "İstikrarlı: bağlantı, haftanın günü ve gidişat olmadan da sürer. İpucu tesadüf olabilir. İkisi de bir neden göstermez.",
       "sameDay": "Aynı gün",
       "nextDay": "Ertesi gün",
       "stable": "İstikrarlı bağlantı",
       "hint": "İpucu",
       "describing": "Ruh halini anlatır",
-      "describingHint": "Bu veriler günün nasıl geçtiğini söyler. Ruh haliyle uyuşmaları beklenir, bu yüzden ayrı durur.",
+      "describingHint": "Günün nasıl geçtiğini anlatırlar, bu yüzden ruh halinle örtüşmeleri beklenir.",
       "activity": {
         "up0": "Daha iyi günlerle birlikte görülüyor",
         "down0": "Daha kötü günlerle birlikte görülüyor",
@@ -545,8 +577,8 @@
       },
       "a11y": "{{band}}: ortalama {{mean}}, {{count}} gün",
       "a11yFew": "{{band}}: {{count}} gün, ortalama için çok az",
-      "hint_one": "Kaydı ve Health Connect verisi olan {{count}} günden. Bu, günlüğünü betimler, neden ve sonuç ilişkisini değil.",
-      "hint_other": "Kaydı ve Health Connect verisi olan {{count}} günden. Bu, günlüğünü betimler, neden ve sonuç ilişkisini değil.",
+      "hint_one": "Kaydı ve Health Connect verisi olan {{count}} günden. Neden göstermez.",
+      "hint_other": "Kaydı ve Health Connect verisi olan {{count}} günden. Neden göstermez.",
       "restingHr": "Dinlenme nabzı"
     },
     "healthStats": {
@@ -672,7 +704,7 @@
           "strong": "belirgin"
         },
         "detail": "r = {{r}}, {{count}} gün",
-        "hint": "-1 ile 1 arasında korelasyon: ikisinin ne kadar birlikte yükselip düştüğü. Günlüğünü betimler, neden ve sonuç ilişkisini değil."
+        "hint": "-1 ile 1 arası: ikisinin ne kadar birlikte artıp azaldığı. Bir neden göstermez."
       },
       "activities": {
         "title": "Aktiviteler ve {{name}}",
@@ -797,11 +829,11 @@
       "missing_other": "Kaydı olan {{count}} gün daha, sonra ilk örüntüler görünür",
       "progress_one": "{{count}} günün {{days}} günü",
       "progress_other": "{{count}} günün {{days}} günü",
-      "body": "Bir haftalık kayıttan sonra İçgörüler seyrini, ruh hallerini ve piksellerle yılı gösterir. Haftanın günleri ve aylar, yeterli gün olunca eklenir.",
+      "body": "Bir haftalık kayıttan sonra burada gidişatı, ruh hallerini ve piksellerle yılı görürsün.",
       "rangeDays_one": "Bu dönemde kaydı olan {{count}} gün olunca görünür.",
       "rangeDays_other": "Bu dönemde kaydı olan {{count}} gün olunca görünür.",
-      "weekdays_one": "Bu dönemde haftanın en az {{weekdays}} farklı gününe yayılmış, kaydı olan {{count}} gün olunca görünür.",
-      "weekdays_other": "Bu dönemde haftanın en az {{weekdays}} farklı gününe yayılmış, kaydı olan {{count}} gün olunca görünür.",
+      "weekdays_one": "Haftanın en az {{weekdays}} farklı gününe yayılmış {{count}} kayıtlı gün olunca görünür.",
+      "weekdays_other": "Haftanın en az {{weekdays}} farklı gününe yayılmış {{count}} kayıtlı gün olunca görünür.",
       "months_one": "Bu dönemde {{count}} ayda kayıt olunca görünür.",
       "months_other": "Bu dönemde {{count}} ayda kayıt olunca görünür."
     },
@@ -837,7 +869,7 @@
     "showHint": "“Bugün” ekranında ve takvimde",
     "notify": {
       "label": "Sabah bildirimi",
-      "hint": "İyi bir güne dair bir ipucu olduğunda sabah bir bildirim. Kilit ekranında yalnızca öngörünün hazır olduğu görünür, içeriği değil.",
+      "hint": "İyi bir güne dair ipucu olduğunda sabah bir bildirim, kilit ekranında içerik olmadan.",
       "time": "Sabah saati",
       "permissionDenied": "Sistem izni olmadan bildirim gelmez. Android ayarlarından izin verebilirsin."
     },
@@ -859,7 +891,7 @@
     "reasonSkippedUp": "Bu sefer {{name}} yok, olduğu günler genelde daha kötü",
     "reasonSkippedDown": "Bu sefer {{name}} yok, olduğu günler genelde daha iyi",
     "accuracy": "Şimdiye kadarki isabet",
-    "accuracyHint": "30. kayıttan itibaren geçmiş her gün için: yalnızca o güne kadarki verilerle yapılan öngörü, gerçekte olanla karşılaştırılır. Seviye cinsinden ortalama sapma, küçük olan daha iyi.",
+    "accuracyHint": "30. kayıttan itibaren her gün için, yalnızca önceki verilerle denendi. Seviye cinsinden sapma, küçük olan daha iyi.",
     "accuracyEmpty": "Kaydı olan 30 gün gerekir.",
     "horizon_one": "{{count}} gün sonra",
     "horizon_other": "{{count}} gün sonra",
@@ -869,13 +901,13 @@
     "shown": "gösteriliyor",
     "notShown": "gösterilmiyor",
     "cases": "Uzaklık başına {{count}} karşılaştırma",
-    "about": "Öngörü, şimdiye kadarki kayıtlarında sık görüleni betimler. Kayıtlarında olmayan hiçbir şeyi senin hakkında bilmez.",
+    "about": "Öngörü, kayıtlarında sık görüleni betimler. Senin hakkında başka bir şey bilmez.",
     "tomorrow": {
       "title": "Yarın iyi bir gün olabilir",
       "bodyLikely": "Bugünkü gibi günlerden sonra ertesi gün {{hit}} oranında {{mood}} veya daha iyiydi, normalde ortalama {{usual}} ({{count}} durum).",
-      "bodyBetter": "{{mood}} ve üstü bir gün olma ihtimali normalden yüksek: bugünkü gibi günlerden sonra {{hit}}, normalde ortalama {{usual}} ({{count}} durum).",
-      "bodyOpen": "Bugün, ardından en sık {{mood}} ve üstü bir günün geldiği günlerden biri. Bunun ne kadar tuttuğunu daha fazla kayıt gösterecek.",
-      "bodyAbove": "Yarının {{mood}} ve üstü bir gün olma şansı bugün normalden biraz daha iyi. Bunun ne kadar tuttuğunu daha fazla kayıt gösterecek.",
+      "bodyBetter": "Bugünkü gibi günlerden sonra ertesi gün normalden sık {{mood}} veya daha iyiydi: {{usual}} yerine {{hit}} ({{count}} durum).",
+      "bodyOpen": "Bugünkü gibi günlerin ardından özellikle sık {{mood}} ve üstü bir gün geldi. Ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
+      "bodyAbove": "Bugünkü gibi günlerin ardından normalden biraz daha sık {{mood}} ve üstü bir gün geldi. Ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
       "reasons": "Nedenler: {{names}}",
       "strip": "iyi bir gün olabilir",
       "reasonMood": "bugünkü ruh halin",
@@ -885,18 +917,18 @@
       "morning": {
         "title": "Bugün için iyi beklentiler",
         "bodyLikely": "Dünkü gibi günlerden sonra ertesi gün {{hit}} oranında {{mood}} veya daha iyiydi, normalde ortalama {{usual}} ({{count}} durum).",
-        "bodyBetter": "Dünkü gibi günlerden sonra ertesi gün normalden daha sık {{mood}} veya daha iyiydi: {{usual}} yerine {{hit}} ({{count}} durum).",
-        "bodyOpen": "Dünkü gibi günlerin ardından sende özellikle sık {{mood}} ve üstü bir gün geldi. Bunun ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
-        "bodyAbove": "Dünkü gibi günlerin ardından sende normalden biraz daha sık {{mood}} ve üstü bir gün geldi. Bunun ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
+        "bodyBetter": "Dünkü gibi günlerden sonra ertesi gün normalden sık {{mood}} veya daha iyiydi: {{usual}} yerine {{hit}} ({{count}} durum).",
+        "bodyOpen": "Dünkü gibi günlerin ardından özellikle sık {{mood}} ve üstü bir gün geldi. Ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
+        "bodyAbove": "Dünkü gibi günlerin ardından normalden biraz daha sık {{mood}} ve üstü bir gün geldi. Ne kadar güvenilir olduğunu daha fazla kayıt gösterecek.",
         "reasonMood": "dünkü ruh halin",
         "reasonWeekday": "bugün {{weekday}}",
         "reasonSteps": "önceki gün {{value}} adım"
       },
       "status": {
         "title": "İyi günler için ipucu",
-        "hint": "Kaydından sonra, ertesi günün en az ortalaman kadar iyi olma şansı normalden yüksekse “Bugün” bir ipucu gösterir. İki haftada yaklaşık bir ila dört kez, asla kötü bir güne dair uyarı olarak değil.",
+        "hint": "Ortalaman kadar ya da daha iyi bir gün normalden olasıysa “Bugün”de bir ipucu çıkar. İki haftada bir ila dört kez, asla uyarı olarak değil.",
         "tooFew": "Kaydı olan ve ardından bir kayıt daha gelen en az {{count}} gün gerekir, şu ana kadar: {{have}}.",
-        "proof": "Böyle günlerden sonra ertesi gün şimdiye kadar {{hit}} oranında {{mood}} veya daha iyiydi, normalde {{usual}} ({{count}} durum).",
+        "proof": "Böyle günlerden sonra ertesi gün {{hit}} oranında {{mood}} veya daha iyiydi, normalde {{usual}} ({{count}} durum).",
         "noProof": "Senin için iyi bir gün: {{mood}} veya daha iyisi. İpucunun ne kadar tuttuğunu daha fazla kayıt gösterecek.",
         "shown_one": "Son 14 günde {{count}} ipucu.",
         "shown_other": "Son 14 günde {{count}} ipucu.",
@@ -924,7 +956,7 @@
   },
   "backup": {
     "title": "Yedekleme zamanı",
-    "bodyNever": "Kayıtların yalnızca bu cihazda. Cihaz kaybolursa ya da değişirse bir yedek dosyası onları korur.",
+    "bodyNever": "Kayıtların yalnızca bu cihazda. Cihaz kaybolursa ya da değişirse bir yedek onları korur.",
     "bodyAgo_one": "Son yedek {{count}} gün önceydi.",
     "bodyAgo_other": "Son yedek {{count}} gün önceydi.",
     "now": "Şimdi yedekle",
@@ -953,10 +985,10 @@
     "errorOther": "Son deneme başarısız: {{message}}",
     "done": "Yedeklendi",
     "failed": "Yedekleme başarısız",
-    "howItWorks": "Daylight uygulama açıldığında ve değişikliklerden sonra bu klasöre bir yedek koyar; yalnızca bir şey değiştiyse. Her gün için tek bir dosya olur, aynı gün sonradan yapılan değişiklikler onun yerine geçer. En yeni {{keep}} yedek kalır, eskilerini Daylight siler. Klasördeki diğer dosyalara dokunulmaz. Klasör bir eşitleme uygulamasına aitse yedek oradan devam eder.",
-    "restore": "Geri yüklemek için: “Diğer” › “İçe aktar” altında en yeni dosyayı seç. Elle alınan yedek gibi şifrelenmemiştir.",
+    "howItWorks": "Daylight açılışta ve değişikliklerden sonra buraya yedek alır, günde bir dosya, ve en yeni {{keep}} yedeği tutar. Diğer dosyalara dokunulmaz. Klasör bir eşitleme uygulamasına aitse yedek oradan devam eder.",
+    "restore": "Geri yüklemek için: “Diğer” › “İçe aktar”, en yeni dosyayı seç. Elle alınan yedek gibi şifrelenmemiştir.",
     "existingTitle": "Bu klasörde zaten yedekler var",
-    "existingBody": "Bu klasörde Daylight'ın otomatik yedekleri zaten var, belki eski telefonundan. Günlüğünü bunlardan geri almak istiyorsan iptal et ve önce en yenisini “Diğer” › “İçe aktar” altından içe aktar.",
+    "existingBody": "Burada zaten Daylight yedekleri var, belki eski telefonundan. Geri almak için iptal et ve en yenisini “Diğer” › “İçe aktar” altından içe aktar.",
     "existingUse": "Klasörü yine de kullan"
   },
   "reminders": {
@@ -976,9 +1008,9 @@
     "duplicateTime": "Bu saat zaten listede.",
     "yesterdayTime": "Sabah hatırlatıcısı saati",
     "permissionDenied": "Sistem izni olmadan uygulama hatırlatıcı kuramaz. Android ayarlarından izin verebilirsin.",
-    "unavailable": "Expo Go'da Android hatırlatıcı kurmaz. Ayar kaydedilir ve yüklü uygulamada geçerli olur.",
-    "discreet": "Metin en fazla serinin ne kadar sürdüğünü ya da dünün kaydının hâlâ eksik olduğunu söyler, günlükten asla bir şey göstermez.",
-    "moodButtons": "Bir ruh haline hemen dokunmak için hatırlatıcıyı genişlet. Bu, o ruh haliyle yeni bir kayıt açar.",
+    "unavailable": "Expo Go'da hatırlatıcı yok. Ayar, yüklü uygulamada geçerli olur.",
+    "discreet": "Metin en fazla serini ya da dünün eksik kaydını söyler, günlükten asla bir şey göstermez.",
+    "moodButtons": "Hatırlatıcıyı genişlet ve bir ruh haline dokunarak o ruh haliyle hemen bir kayıt aç.",
     "yesterday": "Ertesi sabah hatırlatıcı",
     "yesterdayHint": "Yalnızca dün eksikse. Yalnızca günlük hatırlatıcıyla birlikte gelir"
   },
@@ -996,7 +1028,7 @@
   },
   "reminderPrompt": {
     "title": "Akşamları kısa bir hatırlatıcı?",
-    "body": "Akşam hatırlatıcısı serini sürdürmene yardımcı olur. Metni hiçbir şey ele vermez ve her şey bu cihazda kalır.",
+    "body": "Akşam hatırlatıcısı serini sürdürmene yardımcı olur. Hiçbir şey ele vermez ve her şey bu cihazda kalır.",
     "time": "Akşam saati",
     "morning": "Bir gün eksikse ertesi sabah sana hatırlatırım.",
     "remind": "Hatırlat",
@@ -1061,16 +1093,16 @@
     "reread": "Her şeyi yeniden oku",
     "manage": "Health Connect'te yönet",
     "disconnect": "Bağlantıyı kes ve verileri sil",
-    "disconnectBody": "Daylight, Health Connect erişimini geri verir ve aktarılan sağlık verilerini bu cihazdan siler. Health Connect'in kendisindeki her şey olduğu gibi kalır.",
+    "disconnectBody": "Daylight erişimi geri verir ve aktarılan sağlık verilerini bu cihazdan siler. Health Connect olduğu gibi kalır.",
     "disconnectConfirm": "Bağlantıyı kes",
-    "denied": "Health Connect'te izin olmadan Daylight hiçbir şey alamaz. İzni istediğin zaman “Health Connect'te yönet” altından verebilirsin.",
-    "missing": "Health Connect bu cihazda yüklü değil. Android 14'ten itibaren yerleşik gelir, daha önceki sürümler için Play Store'da Health Connect uygulaması var.",
+    "denied": "İzin olmadan Daylight hiçbir şey alamaz. İzni “Health Connect'te yönet” altından ver.",
+    "missing": "Health Connect yüklü değil. Android 14'ten itibaren yerleşik gelir, öncesinde Play Store'da uygulaması var.",
     "needsUpdate": "Önce Health Connect'in güncellenmesi gerekiyor.",
     "unsupported": "Sağlık verileri yalnızca Android'de yüklü uygulamada kullanılabilir, Expo Go'da değil.",
-    "historyHint": "30 günden eski günler için Health Connect penceresinde geçmiş verilere erişime de izin ver. Buna sonradan izin verildiyse “Her şeyi yeniden oku” eski günleri getirir. Yalnızca Samsung Health'in Health Connect'e aktardıkları alınır.",
-    "readOnly": "Daylight yalnızca okur ve Health Connect'e asla bir şey yazmaz. Eşitleme uygulama açıldığında, en fazla 15 dakikada bir yapılır. Sağlık verileri yalnızca yukarıda bunu açarsan yedeğe girer. Aksi halde yeniden yüklemeden sonra yeni bir eşitleme, Health Connect'te hâlâ olanları geri getirir.",
+    "historyHint": "30 günden eski günler için pencerede geçmiş verilere de izin ver. Sonradan mı izin verdin? O zaman “Her şeyi yeniden oku”. Yalnızca Samsung Health'in Health Connect'e aktardıkları alınır.",
+    "readOnly": "Daylight yalnızca okur, Health Connect'e asla yazmaz. Eşitleme açılışta, en fazla 15 dakikada bir. Veriler yalnızca yukarıda açarsan yedeğe girer. Aksi halde yeniden kurulumdan sonra yeni bir eşitleme, Health Connect'te hâlâ olanları geri getirir.",
     "inBackup": "Yedeğe dahil et",
-    "inBackupHint": "Sağlık günleri de yedeğe girer. Böylece uyku ve adımlar, Health Connect eski günleri artık tutmasa bile yeniden yüklemeden sonra geri gelir.",
+    "inBackupHint": "Sağlık günleri de yedeğe girer ve yeniden yüklemeden sonra geri gelir.",
     "syncing": "Sağlık verileri eşitleniyor",
     "syncingMonth": "Sağlık verileri eşitleniyor, {{month}}",
     "day": {
@@ -1268,7 +1300,7 @@
     "room_one": "{{year}} için kalan: {{count}} / {{max}}",
     "room_other": "{{year}} için kalan: {{count}} / {{max}}",
     "full": "{{year}} için {{max}} hakkın hepsi kullanıldı",
-    "fullHint": "{{year}} için {{max}} dönüm noktasının hepsi belirlendi. Bu gün daha önemliyse önce başka birini sil.",
+    "fullHint": "{{year}} için {{max}} dönüm noktasının hepsi belirlendi. Önce başka birini sil.",
     "already": "Bu gün zaten bir dönüm noktası.",
     "titleLabel": "Dönüm noktasının adı",
     "titlePlaceholder": "örn. İzmir'e taşınma",
@@ -1301,14 +1333,14 @@
       "all": "Tümü"
     },
     "tooSoon": "Karşılaştırılacak sonraki gün henüz yok. “Sonra” tarafı her kayıtla dolar.",
-    "few": "Karşılaştırma için henüz çok az gün var: kaydı olan {{before}} gün önce, {{after}} gün sonra. Her taraf için en az {{min}} gerekir.",
+    "few": "Henüz kaydı olan gün az: {{before}} gün önce, {{after}} gün sonra. Her taraf için en az {{min}} gerekir.",
     "daysWithEntries_one": "Kaydı olan {{count}} gün",
     "daysWithEntries_other": "Kaydı olan {{count}} gün",
     "sentence_one": "Sonraki gün ruh halin {{after}}, önceki gün {{before}} idi.",
-    "sentence_other": "Sonraki {{count}} günde ruh halin ortalama {{after}}, önceki {{count}} günde {{before}} idi.",
+    "sentence_other": "Sonraki {{count}} günde ruh halin ortalama {{after}}, öncesinde {{before}} idi.",
     "windows": "Önce: {{beforeFrom}} ile {{beforeTo}} arası. Sonra: {{afterFrom}} ile {{afterTo}} arası.",
     "seasons": "İki dönem farklı mevsimlere denk geliyor. Farkın bir kısmı bundan kaynaklanıyor olabilir.",
-    "noCause": "Bu, kayıtlarını betimler, bir neden göstermez. Dönüm noktaları çoğu zaman zor bir dönemin ardından gelir, bu yüzden sonrası sırf bu nedenle daha iyi görünebilir.",
+    "noCause": "Neden göstermez. Dönüm noktaları çoğu zaman zor bir dönemden sonra gelir, sonrası sırf bu yüzden daha iyi görünebilir.",
     "trend": "Dönüm noktası çevresinde ruh hali",
     "levels": "Ruh halleri",
     "activities": "Aktiviteler nasıl değişti",
@@ -1317,11 +1349,19 @@
     "health": "Sağlık",
     "healthShift": "{{before}} → {{after}}",
     "nameLabel": "Bu güne bir ad ver",
-    "setTitle": "Dönüm noktası belirlendi"
+    "setTitle": "Dönüm noktası belirlendi",
+    "noise": {
+      "unjudgeable": "Dönüm noktasından önceki süre, olağan iniş çıkışlarınla karşılaştırmak için yetmiyor."
+    },
+    "interim": "Ara durum: Sonrası hâlâ uzuyor. {{date}} tarihinden itibaren seçilen aralığı dolduruyor, o zaman Daylight farkın olağan iniş çıkışlarının ötesine geçip geçmediğini gösterir.",
+    "allNoVerdict": "“Tümü” seçiliyken olağan iniş çıkışlarına göre bir değerlendirme yok, çünkü önceki dönemden önce karşılaştırılacak gün yok. Bunun için daha kısa bir aralık seç.",
+    "regression": "Önceki dönem ortalamanın altındaydı, farkın bir kısmı alışılmış düzeye dönüş olabilir.",
+    "noCauseShort": "Bu, kayıtlarını betimler, bir neden göstermez.",
+    "scales": "Ölçekler"
   },
   "report": {
     "screenTitle": "PDF rapor",
-    "intro": "Doktorun veya terapistin için: kayıtlarına birkaç sayfalık bir bakış. Yalnızca kaydettiklerini gösterir ve hiçbir şeyi değerlendirmez. PDF bu cihazda oluşturulur.",
+    "intro": "Doktorun veya terapistin için: kayıtların birkaç sayfada, değerlendirme olmadan. PDF bu cihazda oluşturulur.",
     "period": "Dönem",
     "periods": {
       "28": "4 hafta",
@@ -1361,14 +1401,16 @@
     "sleep": "Uyku",
     "measured": "ölçülen",
     "scaleRange": "{{min}} ile {{max}} arası",
-    "chartNote": "Nokta = günün ruh hali, dikey çizgi = günün en düşük ve en yüksek kaydı, numaralı daire = kendi dönüm noktası. Boş = veri yok.",
+    "chartNote": "Nokta = günün ruh hali, çizgi = en düşük ve en yüksek kayıt, numaralı daire = dönüm noktası, boş = veri yok.",
     "distribution": "Ruh hali dağılımı",
     "months": "Aylara göre",
     "month": "Ay",
     "meanMood": "Ort. ruh hali",
+    "usualColumn": "Üstünde / altında",
     "meanSleep": "Ort. uyku",
     "tooFew": "çok az",
     "monthsNote": "Uyku ve ölçeklerin aylık değerleri ancak {{min}} değerden itibaren.",
+    "usualNote": "Üstünde / altında: olağan aralığın dışındaki günler; günlerin yaklaşık yarısı bu aralıkta.",
     "turningPoints": "Kendi dönüm noktaları",
     "activities": "Etkinlikler ve ruh hali",
     "activity": "Etkinlik",
@@ -1376,7 +1418,7 @@
     "withMean": "Ort. olan",
     "withoutMean": "Ort. olmayan",
     "spread": "Etkinlikli günlerde ruh hali",
-    "activitiesNote": "Betimleyici: etkinliğin olduğu ve olmadığı günlerde ortalama günlük ruh hali. Gri = {{min}} günden az, pek anlamlı değil. Bağlantılar neden değildir.",
+    "activitiesNote": "Etkinliğin olduğu ve olmadığı günlerde ortalama ruh hali. Gri = {{min}} günden az. Neden göstermez.",
     "dayList": "Gün gün",
     "date": "Tarih",
     "mood": "Ruh hali",
@@ -1390,7 +1432,7 @@
     "title": "Kişisel deneyler",
     "one": "Kişisel deney",
     "new": "Yeni kişisel deney",
-    "empty": "Kişisel bir deneyde birkaç hafta boyunca bir şeyi denersin. Daylight da öncesindeki kayıtlarını kişisel deney sırasındakilerle yan yana gösterir.",
+    "empty": "Birkaç hafta boyunca bir şey dene. Daylight öncesindeki ve deney sırasındaki kayıtlarını yan yana gösterir.",
     "gone": "Bu kişisel deney artık yok",
     "section": {
       "running": "Sürüyor",
@@ -1428,8 +1470,11 @@
       "baselineNeeded_one": "Daylight kişisel deneyi önceki dönemle karşılaştırır ve bunun için kaydı olan yaklaşık {{count}} güne ihtiyaç duyar.",
       "baselineNeeded_other": "Daylight kişisel deneyi önceki dönemle karşılaştırır ve bunun için kaydı olan yaklaşık {{count}} güne ihtiyaç duyar.",
       "baselineLater": "{{date}} tarihinde başla",
-      "baselineLaterHint": "O zamana kadar her gün bir kayıt eklersen karşılaştırmak için yeterli veri olur. İstersen yine de böyle oluşturabilirsin.",
-      "createAnyway": "Yine de oluştur"
+      "baselineLaterHint": "O zamana kadar her gün kayıt eklersen karşılaştırmaya yeter. İstersen yine de oluşturabilirsin.",
+      "createAnyway": "Yine de oluştur",
+      "repeatTitle": "Bir daha yap",
+      "repeatHint": "Son tur {{date}} tarihinde bitti. Her tur kendi önceki dönemiyle ayrı karşılaştırılır.",
+      "beforeIsRun": "Önceki dönem daha önceki bir tura denk geliyor. Böylece alışık olduğun günlerle değil, o turla karşılaştırırsın."
     },
     "problem": {
       "title": "Kişisel deneye bir ad ver (en fazla 60 karakter).",
@@ -1438,13 +1483,14 @@
       "startTooLate": "Başlangıç en fazla 60 gün sonra olabilir.",
       "endBeforeToday": "Bu süreyle bitiş bugünden önceye düşer. Erken bitirmek için “Şimdi bitir” seçeneğini kullan.",
       "over": "Bu kişisel deney zaten bitti, başlangıç ve süre olduğu gibi kalır.",
-      "duplicate": "Bu ad ve başlangıçla kişisel bir deney zaten var."
+      "duplicate": "Bu ad ve başlangıçla kişisel bir deney zaten var.",
+      "runOverlap": "Bu adla bir tur zaten bu zamana denk geliyor. Daha geç bir başlangıç seç."
     },
     "planned": "{{date}} tarihinde başlıyor. İlk günden itibaren önceki kayıtların ve kişisel deney sırasındaki kayıtların burada yan yana görünür.",
     "tooShort_one": "Kişisel deney yalnızca {{count}} gün sürdü. Karşılaştırma için en az {{min}} gün gerekir.",
     "tooShort_other": "Kişisel deney yalnızca {{count}} gün sürdü. Karşılaştırma için en az {{min}} gün gerekir.",
-    "few": "Karşılaştırmak için henüz gün az. Kayıtlı günler: öncesinde {{before}}, kişisel deneyde {{during}}. Her iki tarafta da en az {{min}} gerekir.",
-    "fewOver": "Karşılaştırmak için gün az. Kayıtlı günler: öncesinde {{before}}, kişisel deneyde {{during}}. Her iki tarafta da en az {{min}} gerekir.",
+    "few": "Henüz kayıtlı gün az: öncesinde {{before}}, deney sırasında {{during}}. Her iki tarafta en az {{min}} gerekir.",
+    "fewOver": "Kayıtlı gün az: öncesinde {{before}}, deney sırasında {{during}}. Her iki tarafta en az {{min}} gerekir.",
     "noBefore": "Başlangıçtan önce kişisel deneyle karşılaştırılacak kayıt yok.",
     "before": "Önce",
     "during": "Kişisel deneyde",
@@ -1452,12 +1498,12 @@
     "daysWithEntries_other": "Kaydı olan {{count}} gün",
     "sentence_one": "Kişisel deneyde ruh halin ortalama {{during}}, önceki gün {{before}} idi.",
     "sentence_other": "Kişisel deneyde ruh halin ortalama {{during}}, önceki {{count}} günde {{before}} idi.",
-    "sentenceRunning": "{{total}} günün {{elapsed}} günü sonunda ara durum: kişisel deneyde ruh halin ortalama {{during}}, önceki günlerde {{before}} idi.",
+    "sentenceRunning": "{{total}} günün {{elapsed}} günü sonunda ruh halin ortalama {{during}}, öncesinde {{before}} idi.",
     "interim": "Ara durum. Farkın olağan iniş çıkışlarının ötesine geçip geçmediğini Daylight sonunda gösterir.",
     "noise": {
       "unjudgeable": "Kişisel deneyden önceki süre, olağan iniş çıkışlarınla karşılaştırmak için yetmiyor.",
-      "larger": "Geçmişinde bunlar gibi art arda iki dönem arasında bu kadar büyük bir fark, durumların yalnızca {{share}} kadarında görüldü.",
-      "usual": "Geçmişinde bunlar gibi art arda iki dönem arasında bu kadar büyük bir fark, durumların {{share}} kadarında görüldü. Olağan iniş çıkışlarının içinde kalıyor.",
+      "larger": "Geçmişinde bunlar gibi iki dönem arasında bu kadar büyük fark, durumların yalnızca {{share}} kadarında görüldü.",
+      "usual": "Geçmişinde bunlar gibi iki dönem arasında bu kadar büyük fark, durumların {{share}} kadarında görüldü. Olağan iniş çıkışlarının içinde.",
       "preliminary": "Ön sonuç: Geçmişin bunun için henüz oldukça kısa.",
       "many": "Ne kadar çok değer karşılaştırılırsa, birinin tesadüfen göze çarpması o kadar olasıdır."
     },
@@ -1486,7 +1532,7 @@
     "end": "Şimdi bitir",
     "endTitle": "Kişisel deney şimdi bitirilsin mi?",
     "endText": "“{{title}}” o zaman {{date}} tarihinde biter. Karşılaştırma yalnızca o güne kadarki günleri kullanır.",
-    "endTextAnswers": "“{{title}}” o zaman {{date}} tarihinde biter. Karşılaştırma yalnızca o güne kadarki günleri kullanır, sonraki cevaplar silinir.",
+    "endTextAnswers": "“{{title}}” o zaman {{date}} tarihinde biter. Sonraki cevaplar silinir.",
     "endConfirm": "Bitir",
     "datesAnswersTitle": "Yanıtlar kaldırılsın mı?",
     "datesAnswersText": "“{{title}}” o zaman {{start}} ile {{end}} arasında sürer. Bu günlerin dışındaki yanıtlar kaydederken kaldırılır.",
@@ -1509,7 +1555,7 @@
       "yes": "Evet",
       "no": "Hayır",
       "noTitle": "Kişisel deney bitirilsin mi?",
-      "noText": "“{{title}}” o zaman {{date}} tarihinde biter. Hayır cevabın kayıtlı kalır, sonraki cevaplar silinir. Bu, kaydı kaydettiğinde olur.",
+      "noText": "“{{title}}” o zaman {{date}} tarihinde biter. Hayır cevabın kalır, sonraki cevaplar kaydedince silinir.",
       "noConfirm": "Bitir",
       "endsOnSave": "Kaydedince kişisel deney {{date}} tarihinde biter.",
       "count_one": "Cevap verilen {{count}} günün {{kept}} gününde uyuldu.",
@@ -1527,6 +1573,167 @@
       "a11y": "Kişisel deney {{title}}, {{total}} günün {{day}}. günü, ara durumu gör",
       "start": "Kişisel deney başlat",
       "startHint": "Birkaç hafta boyunca bir şey dene ve öncesindeki kayıtlarınla o süredeki kayıtlarını yan yana gör"
+    },
+    "repeat": "Bir daha yap",
+    "afterwards": {
+      "title": "Sonrası",
+      "waiting": "{{date}} tarihinden itibaren burada, bitişten sonra nasıl devam ettiğini kişisel deneyin sürdüğü kadar gün boyunca görürsün.",
+      "few": "Bitişten sonra kayıtlı gün çok az: {{days}}, en az {{min}} gerekir.",
+      "sentence_one": "Bitişten sonraki gün ruh hâlin {{after}} idi.",
+      "sentence_other": "Bitişten sonraki {{count}} günde ruh hâlin ortalama {{after}} idi.",
+      "closer": {
+        "before": "Bu, önceki döneme ({{before}}), kişisel deneyden ({{during}}) daha yakın.",
+        "during": "Bu, kişisel deneye ({{during}}), önceki dönemden ({{before}}) daha yakın.",
+        "between": "Bu, önceki dönem ({{before}}) ile kişisel deney ({{during}}) arasında tam ortada."
+      },
+      "window": "Sonrası: {{from}} ile {{to}} arası.",
+      "legend": "Aşağıdaki değerler: önce → kişisel deneyde → sonrası.",
+      "three": "{{before}} → {{during}} → {{after}}",
+      "activityShift": "önce günlerin {{before}} kadarında, kişisel deneyde {{during}}, sonrasında {{after}} kadarında",
+      "overlap": "Sonraki dönemde süren: {{titles}}.",
+      "fixed": "Yukarıdaki sonuç bitişteki hâliyle kalır. Sonrası yalnızca nasıl devam ettiğini betimler ve bir neden göstermez."
+    },
+    "runs": {
+      "title": "Diğer turlar",
+      "hint": "Her tur kendi önceki dönemiyle ayrı karşılaştırılır. Daylight bunları toplamaz.",
+      "none": "Karşılaştırma yok: kayıtlı gün çok az.",
+      "mood": "Ruh hâli önce {{before}}, kişisel deneyde {{during}}",
+      "usual": "Olağan aralığının üstündeki ve altındaki günler: önce {{beforeAbove}} ve {{beforeBelow}}, kişisel deneyde {{duringAbove}} ve {{duringBelow}}"
+    }
+  },
+  "summary": {
+    "eyebrow": "Özet",
+    "monthTitle": "Senin {{month}} ayın",
+    "yearTitle": "Senin {{year}} yılın",
+    "yearTitleSoFar": "Senin {{year}} yılın, şimdiye kadar",
+    "missing": "Bu özet yok. Yeterli kayıtlı gün gerekir ve ancak dönem bittikten sonra gelir.",
+    "overview": {
+      "mean": "Ortalama",
+      "above": "Üstünde",
+      "below": "Altında",
+      "usualHint": "Üstünde ve altında: olağan aralığının dışındaki günler",
+      "entries_one": "{{count}} kayıt",
+      "entries_other": "{{count}} kayıt",
+      "photos_one": "{{count}} fotoğraf",
+      "photos_other": "{{count}} fotoğraf",
+      "moods": "Ruh haline göre günler"
+    },
+    "shaped": {
+      "month": "Ayına eşlik edenler",
+      "year": "Yılına eşlik edenler",
+      "words": "Notlarından kelimeler"
+    },
+    "timeline": {
+      "title": "Öne çıkan günler",
+      "hint": "Açmak için bir güne dokun."
+    },
+    "day": {
+      "recovered": "Sonrasında yeniden olağan aralığında",
+      "turning": "Dönüm noktası: {{title}}",
+      "experimentStarted": "Kişisel deney başlıyor: {{title}}",
+      "experimentEnded": "Kişisel deney bitiyor: {{title}}",
+      "more": "+{{more}}",
+      "menu": "{{date}} için seçenekler",
+      "hide": "Özetlerde gösterme",
+      "hideText": "Bu gün artık hiçbir özette, ne ayda ne yılda görünmez. Diğer › Özetler bölümünden geri getirebilirsin."
+    },
+    "comparison": {
+      "similar": "Ortalama olarak {{month}} ayına benzer",
+      "slightlyHigher": "Ortalama olarak {{month}} ayından biraz daha yüksek",
+      "slightlyLower": "Ortalama olarak {{month}} ayından biraz daha düşük",
+      "higher": "Ortalama olarak {{month}} ayından daha yüksek",
+      "lower": "Ortalama olarak {{month}} ayından daha düşük",
+      "detail": "Ortalama ruh hâli {{mean}}, {{month}} ayında {{previous}}",
+      "year": {
+        "similar": "Ortalama olarak {{year}} yılına benzer",
+        "slightlyHigher": "Ortalama olarak {{year}} yılından biraz daha yüksek",
+        "slightlyLower": "Ortalama olarak {{year}} yılından biraz daha düşük",
+        "higher": "Ortalama olarak {{year}} yılından daha yüksek",
+        "lower": "Ortalama olarak {{year}} yılından daha düşük",
+        "detail": "Ortalama ruh hâli {{mean}}, {{year}} yılında {{previous}}"
+      }
+    },
+    "activities": {
+      "title": "Aktiviteler",
+      "top_one": "En sık, {{count}} günde",
+      "top_other": "En sık, {{count}} günde",
+      "good": "İyi günlerde daha sık: iyi günlerin {{good}} kadarında, diğerlerinin {{other}} kadarında",
+      "days_one": "{{count}} günde",
+      "days_other": "{{count}} günde"
+    },
+    "photos": {
+      "title": "Ayın fotoğrafları"
+    },
+    "milestones": {
+      "title": "Dönüm noktaları ve kişisel deneyler"
+    },
+    "chapter": "{{days}}, ortalama {{mood}}",
+    "usual": {
+      "title": "Olağan aralığının dışında",
+      "detailPrevious": "{{days}} üstünde, {{below}} altında, {{month}} ayında {{previousAbove}} ve {{previousBelow}}",
+      "detailPreviousYear": "{{days}} üstünde, {{below}} altında, {{year}} yılında {{previousAbove}} ve {{previousBelow}}",
+      "detailPreviousShare": "Günlerin {{above}} kadarı üstünde, {{below}} kadarı altında, {{month}} ayında {{previousAbove}} ve {{previousBelow}}",
+      "detailPreviousYearShare": "Günlerin {{above}} kadarı üstünde, {{below}} kadarı altında, {{year}} yılında {{previousAbove}} ve {{previousBelow}}"
+    },
+    "phases": {
+      "title": "Dönemler ve aylar",
+      "streak": "En uzun iyi gün serisi",
+      "phase": "En uzun iyi dönem",
+      "phaseDetail": "{{days}}, {{range}}",
+      "bestMonth": "En yüksek aylık ortalama",
+      "bestMonthDetail": "{{month}}, ortalama {{mean}}",
+      "mostAbove": "Olağan aralığının üstünde en çok gün",
+      "mostBelow": "Olağan aralığının altında en çok gün",
+      "usualDetail": "{{month}}, {{days}}"
+    },
+    "links": {
+      "title": "İyi günlere neler eşlik ediyor",
+      "hint": "Son iki yıldaki kayıtlarından. Neyin birlikte görüldüğünü gösterir, nedenin ne olduğunu değil."
+    },
+    "health": {
+      "title": "Sağlık",
+      "mean": "Ortalama {{value}}",
+      "range": "En çok {{most}} ayında, en az {{least}} ayında"
+    },
+    "closing": {
+      "monthTitle": "İşte {{month}} ayın böyleydi",
+      "yearTitle": "İşte {{year}} yılın böyleydi",
+      "yearTitleSoFar": "İşte {{year}} yılın bugüne kadar böyleydi",
+      "days_one": "Kayıtlı {{count}} gün",
+      "days_other": "Kayıtlı {{count}} gün"
+    },
+    "card": {
+      "month": "{{month}} özetin hazır",
+      "year": "{{year}} yıl özetin hazır",
+      "body": "Günlerine bir bakış, sakin sakin kaydırmak için.",
+      "open": "Gör",
+      "dismiss": "Gizle",
+      "dismissHint": "Bu özet için kart tekrar gelmez. Onu Diğer bölümünde bulursun."
+    },
+    "list": {
+      "years": "Yıllar",
+      "months": "Aylar",
+      "yearSoFar": "{{year}}, şimdiye kadar",
+      "empty": "En az {{days}} kayıtlı günü olan her aydan sonra burada bir özet bulursun.",
+      "hidden": "Gizlenen günler",
+      "hiddenHint": "Özetler bu günleri göstermez.",
+      "show": "Yeniden göster",
+      "showLabel": "{{date}} gününü yeniden göster"
+    },
+    "share": {
+      "button": "Kart olarak paylaş",
+      "title": "Kartı paylaş",
+      "pickDay": "Karttaki gün",
+      "preview": "Kart önizlemesi",
+      "showNote": "Notu göster",
+      "showWords": "Kelimeleri göster",
+      "showTitles": "Başlıkları göster",
+      "showPhoto": "Fotoğrafı göster",
+      "showPhotos": "Fotoğrafları göster",
+      "showActivities": "Aktiviteleri göster",
+      "privacy": "Günlüğündeki metinler, aktiviteler ve fotoğraflar yalnızca burada açarsan karta girer.",
+      "turningPoint": "Dönüm noktası",
+      "experiment": "Kişisel deney"
     }
   }
 }

@@ -6,7 +6,8 @@ import type { Language } from '@/lib/i18n/language';
  * Neue Einträge kommen immer oben dazu. Jeder Punkt beschreibt eine Änderung, die in der App
  * sichtbar oder spürbar ist: keine Umbauten im Code, keine Abhängigkeiten, keine Tests.
  * Kurz halten, ein Satz pro Punkt. Jeder Eintrag steht in allen Sprachen der App, mit gleich vielen
- * Punkten in derselben Reihenfolge; die App zeigt die Sprache, die gerade eingestellt ist. Einträge
+ * Punkten in derselben Reihenfolge, das Wichtigste zuerst: die ersten Punkte zeigt die App nach
+ * einem Update im Blatt „Neu in dieser Version"; die App zeigt die Sprache, die gerade eingestellt ist. Einträge
  * von vor Version 1.0.29 gibt es nur auf Deutsch und Englisch, die übrigen Sprachen zeigen dort das
  * Englische.
  */
@@ -24,6 +25,13 @@ export interface Release {
   storeIntro?: Partial<Record<Language, string>>;
   /** Optional: nur so viele Punkte im Play Store, wenn alle zusammen über die 500 Zeichen dort kämen. */
   storePoints?: number;
+  /**
+   * Gesetzt bei einer Version, die in den Play Store geht. Ihre Punkte fassen dann alles seit dem
+   * vorigen Store-Release zusammen, auch die Versionen dazwischen, die nur als APK auf GitHub kamen.
+   * Die Updatehistorie klappt diese Zwischenversionen unter ihr zusammen, und das Blatt „Neu in
+   * dieser Version" nimmt ihre Punkte statt der älteren. Ohne das Feld ist es eine reine GitHub-Version.
+   */
+  store?: true;
 }
 
 /** The points of `release` in `language`, English where an older entry lacks that language. */
@@ -32,6 +40,349 @@ export function changesIn(release: Release, language: Language): string[] {
 }
 
 export const RELEASES: Release[] = [
+  {
+    version: '1.2.1',
+    date: '2026-12-01',
+    changes: {
+      de: ['Kleinere Korrekturen im Hintergrund'],
+      en: ['Minor fixes in the background'],
+      es: ['Pequeñas correcciones internas'],
+      pt: ['Pequenas correções internas'],
+      fr: ['Petites corrections en arrière-plan'],
+      it: ['Piccole correzioni dietro le quinte'],
+      nl: ['Kleine verbeteringen op de achtergrond'],
+      pl: ['Drobne poprawki w tle'],
+      tr: ['Arka planda küçük düzeltmeler'],
+      id: ['Perbaikan kecil di latar belakang'],
+    },
+  },
+  {
+    version: '1.2.0',
+    store: true,
+    date: '2026-11-30',
+    changes: {
+      de: [
+        'Selbstversuche: Nimm dir ein paar Wochen etwas vor und vergleiche davor, währenddessen und danach',
+        'Zusammenfassungen nach jedem Monat und zum Jahresende, einzelne Karten lassen sich als Bild teilen',
+        'Mehrere Einträge und Erinnerungen pro Tag, die Stimmung tippst du direkt in der Erinnerung an',
+        'Automatische Sicherung in einen Ordner deiner Wahl und ein Bericht als PDF für Arzt oder Therapie',
+        'Einblicke und Wendepunkte zeigen, was über deine üblichen Schwankungen hinausgeht',
+      ],
+      en: [
+        'Self-experiments: commit to something for a few weeks and compare before, during and after',
+        'Summaries after every month and at the end of the year, with single cards to share as an image',
+        'Several entries and reminders per day, and you can tap your mood right in the reminder',
+        'Automatic backup to a folder of your choice and a PDF report for your doctor or therapist',
+        'Insights and turning points show what goes beyond your usual ups and downs',
+      ],
+      es: [
+        'Autoexperimentos: proponte algo durante unas semanas y compara antes, durante y después',
+        'Resúmenes después de cada mes y al final del año, con tarjetas sueltas para compartir como imagen',
+        'Varias entradas y recordatorios al día, y puedes marcar tu ánimo directamente en el recordatorio',
+        'Copia de seguridad automática en una carpeta que elijas y un informe PDF para tu médico o terapeuta',
+        'Análisis y puntos de inflexión muestran lo que va más allá de tus altibajos habituales',
+      ],
+      pt: [
+        'Autoexperimentos: proponha-se algo por algumas semanas e compare antes, durante e depois',
+        'Resumos depois de cada mês e no fim do ano, com cartões avulsos para compartilhar como imagem',
+        'Vários registros e lembretes por dia, e você marca seu humor direto no lembrete',
+        'Backup automático em uma pasta à sua escolha e um relatório em PDF para seu médico ou terapeuta',
+        'Análises e pontos de virada mostram o que vai além dos seus altos e baixos habituais',
+      ],
+      fr: [
+        'Auto-expériences : engage-toi quelques semaines et compare avant, pendant et après',
+        'Des bilans après chaque mois et en fin d’année, avec des cartes à partager en image',
+        'Plusieurs entrées et rappels par jour, et tu indiques ton humeur directement dans le rappel',
+        'Sauvegarde automatique dans un dossier de ton choix et un rapport PDF pour ton médecin ou thérapeute',
+        'Les aperçus et les tournants montrent ce qui dépasse tes hauts et bas habituels',
+      ],
+      it: [
+        'Autoesperimenti: prenditi un impegno per qualche settimana e confronta prima, durante e dopo',
+        'Riepiloghi dopo ogni mese e a fine anno, con singole schede da condividere come immagine',
+        'Più voci e promemoria al giorno, e puoi toccare il tuo umore direttamente nel promemoria',
+        'Backup automatico in una cartella a tua scelta e un report PDF per il medico o il terapeuta',
+        'Analisi e svolte mostrano cosa va oltre i tuoi soliti alti e bassi',
+      ],
+      nl: [
+        'Zelfexperimenten: neem je een paar weken iets voor en vergelijk ervoor, tijdens en erna',
+        'Overzichten na elke maand en aan het eind van het jaar, met losse kaarten om als afbeelding te delen',
+        'Meerdere registraties en herinneringen per dag, en je tikt je stemming direct in de herinnering aan',
+        'Automatische back-up naar een map naar keuze en een pdf-rapport voor je arts of therapeut',
+        'Inzichten en keerpunten laten zien wat buiten je gebruikelijke schommelingen valt',
+      ],
+      pl: [
+        'Eksperymenty na sobie: postanów coś na kilka tygodni i porównaj czas przed, w trakcie i po',
+        'Podsumowania po każdym miesiącu i na koniec roku, z kartami do udostępnienia jako obraz',
+        'Kilka wpisów i przypomnień dziennie, a nastrój zaznaczysz od razu w przypomnieniu',
+        'Automatyczna kopia zapasowa w wybranym folderze i raport PDF dla lekarza lub terapeuty',
+        'Wgląd i punkty zwrotne pokazują, co wykracza poza twoje zwykłe wahania',
+      ],
+      tr: [
+        'Kişisel deneyler: Birkaç haftalığına bir şey dene ve öncesini, sırasını ve sonrasını karşılaştır',
+        'Her aydan sonra ve yıl sonunda özetler, tek tek kartları görsel olarak paylaşabilirsin',
+        'Günde birden fazla kayıt ve hatırlatıcı, ruh halini doğrudan hatırlatıcıda seçebilirsin',
+        'Seçtiğin bir klasöre otomatik yedekleme ve doktorun ya da terapistin için PDF rapor',
+        'İçgörüler ve dönüm noktaları, olağan iniş çıkışlarının ötesine geçeni gösterir',
+      ],
+      id: [
+        'Eksperimen pribadi: tetapkan sesuatu selama beberapa minggu dan bandingkan sebelum, selama, dan sesudahnya',
+        'Ringkasan setelah setiap bulan dan di akhir tahun, dengan kartu yang bisa dibagikan sebagai gambar',
+        'Beberapa catatan dan pengingat per hari, dan kamu bisa memilih suasana hati langsung di pengingat',
+        'Cadangan otomatis ke folder pilihanmu dan laporan PDF untuk dokter atau terapis',
+        'Wawasan dan titik balik menunjukkan apa yang melampaui naik turunmu yang biasa',
+      ],
+    },
+  },
+  {
+    version: '1.1.10',
+    date: '2026-11-29',
+    changes: {
+      de: ['Für die Überblick-Karte stehen deine besten Tage zur Wahl, auch Tage ohne Foto'],
+      en: ['For the overview card you can pick from your best days, including days without a photo'],
+      es: ['Para la tarjeta de resumen puedes elegir entre tus mejores días, también días sin foto'],
+      pt: ['Para o cartão de visão geral, você escolhe entre seus melhores dias, também dias sem foto'],
+      fr: ['Pour la carte d’aperçu, tu choisis parmi tes meilleurs jours, même sans photo'],
+      it: ['Per la scheda panoramica puoi scegliere tra i tuoi giorni migliori, anche senza foto'],
+      nl: ['Voor de overzichtskaart kies je uit je beste dagen, ook dagen zonder foto'],
+      pl: ['Na kartę przeglądu możesz wybrać spośród najlepszych dni, także bez zdjęcia'],
+      tr: ['Genel bakış kartı için en iyi günlerin arasından seçebilirsin, fotoğrafsız günler de dahil'],
+      id: ['Untuk kartu ikhtisar, kamu bisa memilih dari hari-hari terbaikmu, juga hari tanpa foto'],
+    },
+  },
+  {
+    version: '1.1.9',
+    date: '2026-11-29',
+    changes: {
+      de: ['Die Überblick-Karte zeigt deinen besten Tag mit Foto, und du kannst einen anderen Tag auswählen'],
+      en: ['The overview card shows your best day with a photo, and you can pick another day'],
+      es: ['La tarjeta de resumen muestra tu mejor día con foto y puedes elegir otro día'],
+      pt: ['O cartão de visão geral mostra seu melhor dia com foto, e você pode escolher outro dia'],
+      fr: ['La carte d’aperçu montre ton meilleur jour avec photo, et tu peux choisir un autre jour'],
+      it: ['La scheda panoramica mostra il tuo giorno migliore con foto e puoi sceglierne un altro'],
+      nl: ['De overzichtskaart toont je beste dag met foto, en je kunt een andere dag kiezen'],
+      pl: ['Karta przeglądu pokazuje twój najlepszy dzień ze zdjęciem, a możesz wybrać inny dzień'],
+      tr: ['Genel bakış kartı fotoğraflı en iyi gününü gösterir, başka bir gün de seçebilirsin'],
+      id: ['Kartu ikhtisar menampilkan hari terbaikmu dengan foto, dan kamu bisa memilih hari lain'],
+    },
+  },
+  {
+    version: '1.1.8',
+    date: '2026-11-29',
+    changes: {
+      de: ['Beim Teilen einer Karte sind Notiz, Wörter, Aktivitäten und Foto gleich eingeschaltet, du kannst sie einzeln ausschalten', 'Der Farbverlauf im Überblick der Zusammenfassung füllt die ganze Fläche'],
+      en: ['When you share a card, note, words, activities and photo are switched on right away, and you can turn each one off', 'The colour gradient in the summary overview fills the whole area'],
+      es: ['Al compartir una tarjeta, la nota, las palabras, las actividades y la foto ya están activadas y puedes desactivarlas una a una', 'El degradado de color del resumen ocupa toda la superficie'],
+      pt: ['Ao compartilhar um cartão, nota, palavras, atividades e foto já vêm ativados, e você pode desativar cada um', 'O degradê de cores na visão geral do resumo preenche toda a área'],
+      fr: ['Quand tu partages une carte, la note, les mots, les activités et la photo sont activés d’emblée, tu peux les désactiver un par un', 'Le dégradé de couleurs de l’aperçu du bilan remplit toute la surface'],
+      it: ['Quando condividi una scheda, nota, parole, attività e foto sono già attive e puoi disattivarle una per una', 'La sfumatura di colore nella panoramica del riepilogo riempie tutta l’area'],
+      nl: ['Als je een kaart deelt, staan notitie, woorden, activiteiten en foto meteen aan en kun je ze een voor een uitzetten', 'Het kleurverloop in het overzicht vult het hele vlak'],
+      pl: ['Przy udostępnianiu karty notatka, słowa, aktywności i zdjęcie są od razu włączone, każde możesz wyłączyć', 'Gradient kolorów w przeglądzie podsumowania wypełnia całą powierzchnię'],
+      tr: ['Bir kartı paylaşırken not, kelimeler, etkinlikler ve fotoğraf baştan açıktır, her birini tek tek kapatabilirsin', 'Özetin genel bakışındaki renk geçişi tüm alanı doldurur'],
+      id: ['Saat membagikan kartu, catatan, kata, aktivitas, dan foto langsung aktif, dan kamu bisa mematikannya satu per satu', 'Gradasi warna di ikhtisar ringkasan mengisi seluruh area'],
+    },
+  },
+  {
+    version: '1.1.7',
+    date: '2026-11-29',
+    changes: {
+      de: ['Zusammenfassungen beginnen mit einem Überblick: große Zahlen, Tage über und unter deinem üblichen Bereich und der Vergleich mit dem Vormonat', 'Neuer Abschnitt mit deinen drei häufigsten Aktivitäten und Wörtern des Monats', 'Neue Überblick-Karte zum Teilen, die auch ohne Notizen, Namen und Fotos voll wirkt'],
+      en: ['Summaries start with an overview: big numbers, days above and below your usual range and the comparison with the previous month', 'New section with your top three activities and words of the month', 'New overview card to share that looks full even without notes, names and photos'],
+      es: ['Los resúmenes empiezan con una vista general: cifras grandes, días por encima y por debajo de tu rango habitual y la comparación con el mes anterior', 'Nueva sección con tus tres actividades y palabras más frecuentes del mes', 'Nueva tarjeta de vista general para compartir, completa incluso sin notas, nombres ni fotos'],
+      pt: ['Os resumos começam com uma visão geral: números grandes, dias acima e abaixo da sua faixa habitual e a comparação com o mês anterior', 'Nova seção com suas três atividades e palavras mais frequentes do mês', 'Novo cartão de visão geral para compartilhar, completo mesmo sem notas, nomes e fotos'],
+      fr: ['Les bilans commencent par une vue d’ensemble : grands chiffres, jours au-dessus et en dessous de ta plage habituelle et la comparaison avec le mois précédent', 'Nouvelle section avec tes trois activités et mots les plus fréquents du mois', 'Nouvelle carte de vue d’ensemble à partager, bien remplie même sans notes, noms ni photos'],
+      it: ['I riepiloghi iniziano con una panoramica: numeri grandi, giorni sopra e sotto il tuo intervallo abituale e il confronto con il mese precedente', 'Nuova sezione con le tue tre attività e parole più frequenti del mese', 'Nuova scheda panoramica da condividere, piena anche senza note, nomi e foto'],
+      nl: ['Overzichten beginnen met een samenvatting: grote cijfers, dagen boven en onder je gebruikelijke bereik en de vergelijking met de vorige maand', 'Nieuw onderdeel met je drie meest voorkomende activiteiten en woorden van de maand', 'Nieuwe overzichtskaart om te delen, ook vol zonder notities, namen en foto’s'],
+      pl: ['Podsumowania zaczynają się od przeglądu: duże liczby, dni powyżej i poniżej Twojego zwykłego zakresu i porównanie z poprzednim miesiącem', 'Nowa sekcja z Twoimi trzema najczęstszymi aktywnościami i słowami miesiąca', 'Nowa karta przeglądu do udostępniania, pełna nawet bez notatek, nazw i zdjęć'],
+      tr: ['Özetler bir genel bakışla başlar: büyük sayılar, olağan aralığının üstündeki ve altındaki günler ve önceki ayla karşılaştırma', 'Ayın en sık üç etkinliği ve kelimesiyle yeni bölüm', 'Notlar, adlar ve fotoğraflar olmadan da dolu görünen, paylaşılabilir yeni genel bakış kartı'],
+      id: ['Ringkasan dimulai dengan ikhtisar: angka besar, hari di atas dan di bawah rentang biasamu, dan perbandingan dengan bulan sebelumnya', 'Bagian baru dengan tiga aktivitas dan kata tersering bulan ini', 'Kartu ikhtisar baru untuk dibagikan, tetap penuh tanpa catatan, nama, dan foto'],
+    },
+  },
+  {
+    version: '1.1.6',
+    date: '2026-11-29',
+    changes: {
+      de: ['Vergleiche zeigen neben dem Schnitt auch die Tage über und unter deinem üblichen Bereich, in Zusammenfassungen, Trends, Wendepunkten, Selbstversuchen und im PDF-Bericht', 'Trends erscheinen auch, wenn der Schnitt gleich bleibt, aber sich die Tage außerhalb deines üblichen Bereichs verschieben'],
+      en: ['Comparisons show the days above and below your usual range next to the average, in summaries, trends, turning points, self-experiments and the PDF report', 'Trends also appear when the average stays the same but the days outside your usual range shift'],
+      es: ['Las comparaciones muestran, además de la media, los días por encima y por debajo de tu rango habitual, en resúmenes, tendencias, puntos de inflexión, experimentos y el informe PDF', 'Las tendencias también aparecen cuando la media no cambia pero sí los días fuera de tu rango habitual'],
+      pt: ['As comparações mostram, além da média, os dias acima e abaixo da sua faixa habitual, em resumos, tendências, pontos de virada, experimentos e no relatório em PDF', 'As tendências também aparecem quando a média fica igual, mas os dias fora da sua faixa habitual mudam'],
+      fr: ['Les comparaisons montrent, en plus de la moyenne, les jours au-dessus et en dessous de ta plage habituelle, dans les bilans, tendances, tournants, expériences et le rapport PDF', 'Les tendances apparaissent aussi quand la moyenne ne bouge pas mais que les jours hors de ta plage habituelle changent'],
+      it: ['I confronti mostrano, oltre alla media, i giorni sopra e sotto il tuo intervallo abituale, in riepiloghi, tendenze, svolte, esperimenti e nel report PDF', 'Le tendenze compaiono anche quando la media resta uguale ma cambiano i giorni fuori dal tuo intervallo abituale'],
+      nl: ['Vergelijkingen tonen naast het gemiddelde ook de dagen boven en onder je gebruikelijke bereik, in overzichten, trends, keerpunten, experimenten en het pdf-rapport', 'Trends verschijnen ook als het gemiddelde gelijk blijft maar de dagen buiten je gebruikelijke bereik verschuiven'],
+      pl: ['Porównania pokazują obok średniej także dni powyżej i poniżej Twojego zwykłego zakresu, w podsumowaniach, trendach, punktach zwrotnych, eksperymentach i raporcie PDF', 'Trendy pojawiają się też wtedy, gdy średnia się nie zmienia, ale przesuwają się dni poza Twoim zwykłym zakresem'],
+      tr: ['Karşılaştırmalar ortalamanın yanında olağan aralığının üstündeki ve altındaki günleri de gösterir: özetlerde, eğilimlerde, dönüm noktalarında, deneylerde ve PDF raporunda', 'Ortalama aynı kalsa da olağan aralığının dışındaki günler değişirse eğilimler yine görünür'],
+      id: ['Perbandingan menampilkan hari di atas dan di bawah rentang biasamu di samping rata-rata, di ringkasan, tren, titik balik, eksperimen, dan laporan PDF', 'Tren juga muncul saat rata-rata tetap, tetapi hari di luar rentang biasamu bergeser'],
+    },
+  },
+  {
+    version: '1.1.5',
+    date: '2026-11-29',
+    changes: {
+      de: ['Neu: Zusammenfassungen nach jedem Monat und zum Jahresende, mit deinen wichtigsten Tagen, unter „Mehr“ › „Tagebuch“', 'Einzelne Karten daraus lassen sich als Bild teilen, Notiz, Foto und Aktivitäten nur, wenn du sie einschaltest', 'Die Symbole sind beim Öffnen der App sofort da', 'Kürzere Hinweistexte in der ganzen App'],
+      en: ['New: summaries after every month and at the end of the year, with your most important days, under “More” › “Diary”', 'You can share single cards from them as an image, with note, photo and activities only if you turn them on', 'Icons show up right away when you open the app', 'Shorter hint texts throughout the app'],
+      es: ['Nuevo: resúmenes después de cada mes y al final del año, con tus días más importantes, en «Más» › «Diario»', 'Puedes compartir tarjetas sueltas como imagen, con nota, foto y actividades solo si las activas', 'Los iconos aparecen al instante al abrir la app', 'Textos de ayuda más cortos en toda la app'],
+      pt: ['Novo: resumos depois de cada mês e no fim do ano, com seus dias mais importantes, em “Mais” › “Diário”', 'Você pode compartilhar cartões avulsos como imagem, com nota, foto e atividades só se você ativar', 'Os ícones aparecem na hora ao abrir o app', 'Textos de ajuda mais curtos em todo o app'],
+      fr: ['Nouveau : des bilans après chaque mois et en fin d’année, avec tes jours les plus marquants, dans « Plus » › « Journal »', 'Tu peux partager des cartes en image, avec note, photo et activités seulement si tu les actives', 'Les icônes s’affichent tout de suite à l’ouverture de l’app', 'Des textes d’aide plus courts dans toute l’app'],
+      it: ['Novità: riepiloghi dopo ogni mese e a fine anno, con i tuoi giorni più importanti, in «Altro» › «Diario»', 'Puoi condividere singole schede come immagine, con nota, foto e attività solo se le attivi', 'Le icone compaiono subito all’apertura dell’app', 'Testi di aiuto più brevi in tutta l’app'],
+      nl: ['Nieuw: overzichten na elke maand en aan het eind van het jaar, met je belangrijkste dagen, onder ‘Meer’ › ‘Dagboek’', 'Losse kaarten kun je als afbeelding delen, met notitie, foto en activiteiten alleen als je ze aanzet', 'Pictogrammen staan er meteen als je de app opent', 'Kortere hulpteksten in de hele app'],
+      pl: ['Nowość: podsumowania po każdym miesiącu i na koniec roku, z twoimi najważniejszymi dniami, w „Więcej” › „Dziennik”', 'Pojedyncze karty możesz udostępnić jako obraz, z notatką, zdjęciem i aktywnościami tylko po ich włączeniu', 'Ikony są widoczne od razu po otwarciu aplikacji', 'Krótsze teksty pomocy w całej aplikacji'],
+      tr: ['Yeni: Her ayın ardından ve yıl sonunda en önemli günlerinle özetler, “Diğer” › “Günlük” altında', 'Tek tek kartları resim olarak paylaşabilirsin, not, fotoğraf ve etkinlikler yalnızca açarsan görünür', 'Uygulamayı açınca simgeler hemen görünür', 'Uygulamanın her yerinde daha kısa yardım metinleri'],
+      id: ['Baru: ringkasan setelah setiap bulan dan di akhir tahun, dengan hari-hari terpentingmu, di “Lainnya” › “Buku harian”', 'Kartu satu per satu bisa dibagikan sebagai gambar, catatan, foto, dan aktivitas hanya jika kamu menyalakannya', 'Ikon langsung muncul saat aplikasi dibuka', 'Teks petunjuk lebih pendek di seluruh aplikasi'],
+    },
+  },
+  {
+    version: '1.1.4',
+    date: '2026-11-29',
+    changes: {
+      de: ['Serie und Erfolge lassen sich in den Einstellungen ganz ausschalten', 'Nach einem Update zeigt die App kurz die wichtigsten Neuerungen'],
+      en: ['Streak and awards can be turned off completely in the settings', 'After an update the app briefly shows the most important changes'],
+      es: ['La racha y los logros se pueden desactivar por completo en los ajustes', 'Tras una actualización, la app muestra brevemente las novedades más importantes'],
+      pt: ['Sequência e conquistas podem ser desativadas por completo nas configurações', 'Depois de uma atualização, o app mostra rapidamente as novidades mais importantes'],
+      fr: ['La série et les succès peuvent être entièrement désactivés dans les réglages', 'Après une mise à jour, l’app montre brièvement les principales nouveautés'],
+      it: ['Serie e traguardi si possono disattivare del tutto nelle impostazioni', 'Dopo un aggiornamento l’app mostra brevemente le novità più importanti'],
+      nl: ['Reeks en beloningen kun je in de instellingen helemaal uitzetten', 'Na een update laat de app kort de belangrijkste wijzigingen zien'],
+      pl: ['Serię i nagrody można całkowicie wyłączyć w ustawieniach', 'Po aktualizacji aplikacja krótko pokazuje najważniejsze nowości'],
+      tr: ['Seri ve ödüller ayarlardan tamamen kapatılabilir', 'Bir güncellemeden sonra uygulama en önemli yenilikleri kısaca gösterir'],
+      id: ['Beruntun dan penghargaan bisa dimatikan sepenuhnya di pengaturan', 'Setelah pembaruan, aplikasi menampilkan sebentar perubahan terpenting'],
+    },
+  },
+  {
+    version: '1.1.3',
+    date: '2026-11-29',
+    changes: {
+      de: ['Hat ein Eintrag mehrere Fotos, wischst du in der Vollbildansicht nach links und rechts durch alle'],
+      en: ['When an entry has several photos, swipe left and right in the full screen view to go through them all'],
+      es: ['Si una entrada tiene varias fotos, desliza a izquierda y derecha en la vista a pantalla completa para verlas todas'],
+      pt: ['Quando um registro tem várias fotos, deslize para a esquerda e a direita na tela cheia para ver todas'],
+      fr: ['Quand une entrée contient plusieurs photos, balaie vers la gauche ou la droite en plein écran pour toutes les voir'],
+      it: ['Se una voce ha più foto, scorri a sinistra e a destra a schermo intero per vederle tutte'],
+      nl: ['Heeft een registratie meerdere foto’s, veeg dan in de volledige weergave naar links en rechts om ze allemaal te zien'],
+      pl: ['Gdy wpis ma kilka zdjęć, przesuwaj w lewo i w prawo na pełnym ekranie, aby obejrzeć wszystkie'],
+      tr: ['Bir kayıtta birden fazla fotoğraf varsa tam ekranda sola ve sağa kaydırarak hepsine bak'],
+      id: ['Jika entri punya beberapa foto, geser ke kiri dan kanan di layar penuh untuk melihat semuanya'],
+    },
+  },
+  {
+    version: '1.1.2',
+    date: '2026-11-28',
+    changes: {
+      de: [
+        'Eine neue Aktivität im Eintrag wird auch gespeichert, wenn du neben die Tastatur oder auf Speichern tippst',
+        'Langes Drücken auf eine Aktivität im Eintrag archiviert sie',
+        'Die Frage zum Selbstversuch steht im Eintrag direkt unter den Stimmungen',
+      ],
+      en: [
+        'A new activity in an entry is also saved when you tap beside the keyboard or on Save',
+        'Press and hold an activity in an entry to archive it',
+        'The self-experiment question now sits right below the moods in an entry',
+      ],
+      es: [
+        'Una actividad nueva en la entrada también se guarda al tocar fuera del teclado o en Guardar',
+        'Mantén pulsada una actividad en la entrada para archivarla',
+        'La pregunta del autoexperimento aparece en la entrada justo debajo de los estados de ánimo',
+      ],
+      pt: [
+        'Uma atividade nova no registro também é salva ao tocar fora do teclado ou em Salvar',
+        'Toque e segure uma atividade no registro para arquivá-la',
+        'A pergunta do autoexperimento aparece no registro logo abaixo dos humores',
+      ],
+      fr: [
+        'Une nouvelle activité dans l’entrée est aussi enregistrée en touchant à côté du clavier ou sur Enregistrer',
+        'Un appui long sur une activité dans l’entrée l’archive',
+        'La question de l’auto-expérience apparaît dans l’entrée juste sous les humeurs',
+      ],
+      it: [
+        'Una nuova attività nella voce viene salvata anche toccando fuori dalla tastiera o su Salva',
+        'Tieni premuta un’attività nella voce per archiviarla',
+        'La domanda dell’autoesperimento compare nella voce subito sotto gli umori',
+      ],
+      nl: [
+        'Een nieuwe activiteit in een registratie wordt ook bewaard als je naast het toetsenbord of op Opslaan tikt',
+        'Houd een activiteit in een registratie ingedrukt om hem te archiveren',
+        'De vraag van het zelfexperiment staat in een registratie direct onder de stemmingen',
+      ],
+      pl: [
+        'Nowa aktywność we wpisie zapisuje się też po dotknięciu obok klawiatury lub przycisku Zapisz',
+        'Przytrzymaj aktywność we wpisie, aby ją zarchiwizować',
+        'Pytanie eksperymentu na sobie jest we wpisie tuż pod nastrojami',
+      ],
+      tr: [
+        'Kayıttaki yeni bir aktivite, klavyenin dışına veya Kaydet’e dokunduğunda da kaydedilir',
+        'Kayıttaki bir aktiviteye basılı tutarak onu arşivle',
+        'Kişisel deney sorusu kayıtta doğrudan ruh hallerinin altında',
+      ],
+      id: [
+        'Aktivitas baru di entri juga tersimpan saat kamu mengetuk di luar keyboard atau Simpan',
+        'Tekan lama aktivitas di entri untuk mengarsipkannya',
+        'Pertanyaan eksperimen pribadi kini ada tepat di bawah suasana hati pada entri',
+      ],
+    },
+  },
+  {
+    version: '1.1.1',
+    date: '2026-11-28',
+    changes: {
+      de: [
+        'Ein Eintrag kann jetzt bis zu zehn Fotos haben, mehrere lassen sich auf einmal auswählen',
+        'Der Verlauf heißt jetzt „Verlauf und Suche“',
+        'Diagramme zeigen beim Antippen die Werte an dieser Stelle',
+        'Liniendiagramme lassen sich groß und quer anzeigen',
+      ],
+      en: [
+        'An entry can now hold up to ten photos, and you can pick several at once',
+        'History is now called “History and search”',
+        'Tap a chart to see the values at that spot',
+        'Line charts open large and sideways',
+      ],
+      es: [
+        'Una entrada puede tener ahora hasta diez fotos y puedes elegir varias a la vez',
+        'El historial ahora se llama «Historial y búsqueda»',
+        'Toca un gráfico para ver los valores en ese punto',
+        'Los gráficos de líneas se abren en grande y en horizontal',
+      ],
+      pt: [
+        'Um registro agora pode ter até dez fotos, e dá para escolher várias de uma vez',
+        'O histórico agora se chama “Histórico e busca”',
+        'Toque em um gráfico para ver os valores naquele ponto',
+        'Os gráficos de linha abrem em tamanho grande e na horizontal',
+      ],
+      fr: [
+        'Une entrée peut désormais contenir jusqu’à dix photos, à choisir plusieurs à la fois',
+        'L’historique s’appelle désormais « Historique et recherche »',
+        'Touchez un graphique pour voir les valeurs à cet endroit',
+        'Les graphiques en courbes s’ouvrent en grand et à l’horizontale',
+      ],
+      it: [
+        'Una voce ora può avere fino a dieci foto e puoi sceglierne diverse insieme',
+        'La cronologia ora si chiama «Cronologia e ricerca»',
+        'Tocca un grafico per vedere i valori in quel punto',
+        'I grafici a linee si aprono in grande e in orizzontale',
+      ],
+      nl: [
+        'Een registratie kan nu tot tien foto’s hebben en je kiest er meerdere tegelijk',
+        'Geschiedenis heet nu „Geschiedenis en zoeken”',
+        'Tik op een grafiek om de waarden op die plek te zien',
+        'Lijngrafieken openen groot en liggend',
+      ],
+      pl: [
+        'Wpis może mieć teraz do dziesięciu zdjęć, a kilka wybierzesz naraz',
+        'Historia nazywa się teraz „Historia i wyszukiwanie”',
+        'Dotknij wykresu, aby zobaczyć wartości w tym miejscu',
+        'Wykresy liniowe otwierają się w dużym widoku i poziomo',
+      ],
+      tr: [
+        'Bir kayıt artık on fotoğrafa kadar içerebilir, birkaçını aynı anda seçebilirsin',
+        'Geçmiş artık “Geçmiş ve arama” adını taşıyor',
+        'Bir grafiğe dokunarak o noktadaki değerleri gör',
+        'Çizgi grafikler büyük ve yatay açılır',
+      ],
+      id: [
+        'Satu entri kini bisa berisi hingga sepuluh foto, dan beberapa bisa dipilih sekaligus',
+        'Riwayat kini bernama “Riwayat dan pencarian”',
+        'Ketuk grafik untuk melihat nilai di titik itu',
+        'Grafik garis bisa dibuka besar dan mendatar',
+      ],
+    },
+  },
   {
     version: '1.1.0',
     date: '2026-11-28',
@@ -117,6 +468,7 @@ export const RELEASES: Release[] = [
   },
   {
     version: '1.0.41',
+    store: true,
     date: '2026-11-25',
     storePoints: 5,
     storeIntro: {

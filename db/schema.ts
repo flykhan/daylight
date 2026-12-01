@@ -208,6 +208,12 @@ export const settings = sqliteTable('settings', {
   design_seasons: integer('design_seasons', { mode: 'boolean' }).notNull().default(true),
   /** "Designs zu Festen": festivals win over the season. Only with `design_seasons`; part of the backup like it. */
   design_festivals: integer('design_festivals', { mode: 'boolean' }).notNull().default(true),
+  /**
+   * "Serien und Auszeichnungen": the streak on "Heute" with its cards and celebrations, the achievements
+   * tab and its star messages, and the streak in the reminder texts. Off hides them, nothing is deleted;
+   * stars and records still move on quietly, so turning it back on announces nothing old. Part of the backup.
+   */
+  streaks_enabled: integer('streaks_enabled', { mode: 'boolean' }).notNull().default(true),
   /** Opt-in: a morning notification on a day the hint for a good next day pointed at. Only with `outlook_enabled`; part of the backup. */
   outlook_notify_enabled: integer('outlook_notify_enabled', { mode: 'boolean' }).notNull().default(false),
   /** "HH:mm" of that notification. Part of the backup. */
@@ -226,6 +232,18 @@ export const settings = sqliteTable('settings', {
   auto_backup_hash: text('auto_backup_hash'),
   /** Day the card on "Heute" asking for a backup was last put away ("YYYY-MM-DD"). Device-local, never exported. */
   backup_hint_dismissed_on: text('backup_hint_dismissed_on'),
+  /** Version whose changes the "Neu in dieser Version" sheet last showed or skipped (`lib/changelog/whatsNew.ts`). Device-local, never exported. */
+  changelog_seen: text('changelog_seen'),
+  /**
+   * "Zusammenfassungen": a summary after every month and year, its card on "Heute" and its row under "Mehr".
+   * Off hides them; the hidden days stay. Part of the backup.
+   */
+  summaries_enabled: integer('summaries_enabled', { mode: 'boolean' }).notNull().default(true),
+  /**
+   * Key of the summary last opened or put away on "Heute" ("2026-11" or "2026", `lib/summary/period.ts`).
+   * One value is enough, the card only offers the latest period. Device-local, never exported.
+   */
+  summary_seen: text('summary_seen'),
   ...timestamps,
 });
 
@@ -306,6 +324,16 @@ export const tomorrowHints = sqliteTable('tomorrow_hints', {
   hint: text('hint'),
 });
 
+/**
+ * Days taken out of every summary, month and year alike ("Nicht in Zusammenfassungen zeigen", E6 in
+ * `docs/plans/zusammenfassungen.md`). A day stays here when its entries go; that does no harm.
+ * Part of the JSON backup (`summary_hidden_days`, optional).
+ */
+export const summaryHiddenDays = sqliteTable('summary_hidden_days', {
+  date: text('date').primaryKey(),
+  created_at: timestamps.created_at,
+});
+
 export type Mood = typeof moods.$inferSelect;
 export type NewMood = typeof moods.$inferInsert;
 export type ActivityGroup = typeof activityGroups.$inferSelect;
@@ -320,6 +348,7 @@ export type PlannedActivity = typeof plannedActivities.$inferSelect;
 export type Settings = typeof settings.$inferSelect;
 export type HealthDay = typeof healthDays.$inferSelect;
 export type TurningPoint = typeof turningPoints.$inferSelect;
+export type SummaryHiddenDay = typeof summaryHiddenDays.$inferSelect;
 export type Experiment = typeof experiments.$inferSelect;
 export type ExperimentDay = typeof experimentDays.$inferSelect;
 export type EntrySource = (typeof ENTRY_SOURCES)[number];

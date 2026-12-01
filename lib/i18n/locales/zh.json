@@ -86,7 +86,11 @@
     "designFestivalsHint": "复活节、万圣节、圣诞节、除夕和农历新年会有专属设计。关闭：仅显示季节。",
     "diarySection": "日记",
     "history": "历史",
-    "turningPoints": "转折点"
+    "turningPoints": "转折点",
+    "streaks": "连续记录与星章",
+    "streaksHint": "连续记录、星章、庆祝和星星。关闭后全部隐藏，提醒里也不显示。什么都不会删除。",
+    "summaries": "回顾",
+    "summariesHint": "每个月结束后和年末各来一次回顾，并在“今天”上留一条提示。关闭后不再提示，“更多”里也不显示入口。什么都不会删除。"
   },
   "import": {
     "title": "导入",
@@ -134,7 +138,11 @@
   },
   "changelog": {
     "title": "更新历史",
-    "version": "版本 {{version}}"
+    "version": "版本 {{version}}",
+    "includesRange": "汇总 {{from}} 到 {{to}} 的版本",
+    "includesOne": "还包括版本 {{version}}",
+    "showIncluded": "显示单个版本",
+    "hideIncluded": "隐藏单个版本"
   },
   "dev": {
     "title": "开发",
@@ -181,7 +189,9 @@
     "turningMoveConfirm": "移动并删除",
     "draftTitle": "继续未完成的记录？",
     "draftBody": "有一条记录未保存，例如因为应用在后台被关闭。你可以从上次中断的地方继续。",
-    "draftContinue": "继续"
+    "draftContinue": "继续",
+    "archiveActivity": "归档“{{name}}”？",
+    "archiveActivityRestore": "可以到“{{more}}”里的“{{activities}}”恢复。"
   },
   "photo": {
     "title": "照片",
@@ -189,7 +199,8 @@
     "remove": "移除照片",
     "open": "查看原图",
     "label": "记录的照片",
-    "failed": "无法添加照片"
+    "failed": "无法添加照片",
+    "position": "第 {{index}} 张，共 {{count}} 张"
   },
   "history": {
     "title": "历史",
@@ -375,7 +386,13 @@
       },
       "runDetail": "从 {{from}} 到 {{to}} 的每周平均",
       "shiftDetail": "过去 4 周 {{recent}}，前一个季度 {{before}}",
-      "turning": "大约从“{{title}}”开始"
+      "turning": "大约从“{{title}}”开始",
+      "usualDetail": "高于常态区间：{{aboveRecent}}，之前 {{aboveBefore}}；低于：{{belowRecent}}，之前 {{belowBefore}}",
+      "usualShift": {
+        "more": "{{name}}：平均持平，但更常落在常态区间之外",
+        "less": "{{name}}：平均持平，但较少落在常态区间之外",
+        "mixed": "{{name}}：平均持平，但分布不一样"
+      }
     },
     "swings": {
       "title": "波动",
@@ -788,6 +805,15 @@
       "mood": "在有“{{word}}”的日子里，平均{{with}}，而非{{without}}",
       "noDays": "这个词不在任何笔记中",
       "open": "打开这个词的页面"
+    },
+    "chart": {
+      "expand": "放大查看",
+      "hour_other": "{{from}}:00 到 {{to}}:00：{{count}} 条记录"
+    },
+    "usual": {
+      "above": "高于你的常态区间",
+      "below": "低于你的常态区间",
+      "share": "{{days}}（{{percent}}）"
     }
   },
   "outlook": {
@@ -1243,7 +1269,15 @@
     "health": "健康",
     "healthShift": "{{before}} → {{after}}",
     "nameLabel": "给这一天起个名字",
-    "setTitle": "转折点已设置"
+    "setTitle": "转折点已设置",
+    "noise": {
+      "unjudgeable": "转折点之前的时间太短，没法跟你平时的起伏比较。"
+    },
+    "interim": "进行中：后半段还在累积。到 {{date}} 才填满所选跨度，之后 Daylight 才会告诉你差异是否超出你平时的起伏。",
+    "allNoVerdict": "选“全部”时无法对你的平时起伏下结论，因为“之前”更早的地方已经没有日子可比。想看结论，选一个更短的跨度。",
+    "regression": "之前那段时间低于你的平均值，差异里可能有一部分只是回到常态。",
+    "noCauseShort": "这是对你记录内容的描述，不代表原因。",
+    "scales": "数值"
   },
   "report": {
     "screenTitle": "导出为 PDF",
@@ -1309,7 +1343,9 @@
     "activitiesColumn": "活动",
     "dayListNote": "未记录的日子不会列出。",
     "notesLeftOut": "未包含备注（有备注的天数：{{days}}）。",
-    "daysCount_other": "{{count}} 天"
+    "daysCount_other": "{{count}} 天",
+    "usualColumn": "高于 / 低于",
+    "usualNote": "高于 / 低于：高于和低于常态区间的天数，大约一半的日子会落在这个范围里。"
   },
   "experiments": {
     "title": "自我实验",
@@ -1349,7 +1385,10 @@
       "baselineNeeded_other": "Daylight 会将自我实验与之前的时间进行比较，需要大约{{count}}天有记录。",
       "baselineLater": "改为在{{date}}开始",
       "baselineLaterHint": "如果你每天添加记录直到那时，就会有足够的数据进行比较。你也可以按原样创建。",
-      "createAnyway": "仍然创建"
+      "createAnyway": "仍然创建",
+      "repeatTitle": "再来一次",
+      "repeatHint": "上次进行到 {{date}} 结束。每次进行都单独和它之前的那段时间比较。",
+      "beforeIsRun": "“之前”那段落进了更早的一次进行，那样会拿那次来比，而不是你的平常日子。"
     },
     "problem": {
       "title": "给自我实验起个名字（最多60个字符）。",
@@ -1358,7 +1397,8 @@
       "startTooLate": "开始日期最多可以提前60天。",
       "endBeforeToday": "按此时长，结束日期会早于今天。要提前停止，请使用“立即结束”。",
       "over": "这个自我实验已经结束，开始日期和时长保持不变。",
-      "duplicate": "已经有一个同名且同开始日期的自我实验。"
+      "duplicate": "已经有一个同名且同开始日期的自我实验。",
+      "runOverlap": "已经有一次同名的进行落在这段时间里，换一个更晚的开始日期。"
     },
     "planned": "它将于{{date}}开始。从第一天起，你之前和期间的记录会在这里并排显示。",
     "tooShort_other": "自我实验只运行了{{count}}天。比较至少需要{{min}}天。",
@@ -1441,6 +1481,166 @@
       "a11y": "自我实验 {{title}}，第 {{day}} 天，共 {{total}} 天，查看中期结果",
       "start": "开始自我实验",
       "startHint": "坚持几周做某件事，并排查看之前和期间的记录"
+    },
+    "repeat": "再来一次",
+    "afterwards": {
+      "title": "之后",
+      "waiting": "从 {{date}} 起，这里显示结束之后的情况，天数与自我实验持续的天数相同。",
+      "few": "结束之后有记录的日子太少：{{days}} 天，至少需要 {{min}} 天。",
+      "sentence_other": "结束后的 {{count}} 天里，你的心情平均是 {{after}}。",
+      "closer": {
+        "before": "这更接近之前那段（{{before}}），而不是自我实验期间（{{during}}）。",
+        "during": "这更接近自我实验期间（{{during}}），而不是之前那段（{{before}}）。",
+        "between": "正好在之前那段（{{before}}）和自我实验期间（{{during}}）之间。"
+      },
+      "window": "之后：{{from}} 到 {{to}}。",
+      "legend": "下面的数值：之前 → 自我实验期间 → 之后。",
+      "three": "{{before}} → {{during}} → {{after}}",
+      "activityShift": "之前 {{before}} 天，自我实验期间 {{during}}，之后 {{after}}",
+      "overlap": "在之后这段时间里进行的：{{titles}}。",
+      "fixed": "上面的结果停留在结束那一刻，之后只描述后来怎么走，不说明原因。"
+    },
+    "runs": {
+      "title": "其它几次",
+      "hint": "每次进行都各自跟它之前的那段时间比较，Daylight 不会把它们加总。",
+      "none": "没有可比较的：有记录的日子太少。",
+      "mood": "之前心情 {{before}}，自我实验期间 {{during}}",
+      "usual": "高于和低于常态区间的天数：之前 {{beforeAbove}} / {{beforeBelow}}，自我实验期间 {{duringAbove}} / {{duringBelow}}"
+    }
+  },
+  "whatsNew": {
+    "title": "版本 {{version}} 的新变化",
+    "all": "全部变化",
+    "ok": "好"
+  },
+  "summary": {
+    "eyebrow": "回顾",
+    "monthTitle": "你的 {{month}}",
+    "yearTitle": "你的 {{year}}",
+    "yearTitleSoFar": "你到目前为止的 {{year}}",
+    "missing": "这份回顾还不存在。需要有足够多有记录的日子，而且要等这段时间结束后才会出现。",
+    "overview": {
+      "mean": "平均",
+      "above": "高于",
+      "below": "低于",
+      "usualHint": "高于和低于：落在常态区间之外的天数",
+      "entries_other": "{{count}} 条记录",
+      "photos_other": "{{count}} 张照片",
+      "moods": "各心情的天数"
+    },
+    "shaped": {
+      "month": "什么塑造了这个月",
+      "year": "什么塑造了这一年",
+      "words": "你备注里的词"
+    },
+    "timeline": {
+      "title": "突出的日子",
+      "hint": "点一天可以打开它。"
+    },
+    "day": {
+      "recovered": "之后回到了常态区间",
+      "turning": "转折点：{{title}}",
+      "experimentStarted": "自我实验开始：{{title}}",
+      "experimentEnded": "自我实验结束：{{title}}",
+      "more": "+{{more}}",
+      "menu": "{{date}} 的选项",
+      "hide": "不在回顾里显示",
+      "hideText": "这一天不再出现在任何回顾里，月度和年度都没有。可以到“更多 › 回顾”里恢复。"
+    },
+    "comparison": {
+      "similar": "平均和 {{month}} 差不多",
+      "slightlyHigher": "平均比 {{month}} 略高",
+      "slightlyLower": "平均比 {{month}} 略低",
+      "higher": "平均比 {{month}} 高",
+      "lower": "平均比 {{month}} 低",
+      "detail": "心情平均 {{mean}}，{{month}} 是 {{previous}}",
+      "year": {
+        "similar": "平均和 {{year}} 差不多",
+        "slightlyHigher": "平均比 {{year}} 略高",
+        "slightlyLower": "平均比 {{year}} 略低",
+        "higher": "平均比 {{year}} 高",
+        "lower": "平均比 {{year}} 低",
+        "detail": "心情平均 {{mean}}，{{year}} 是 {{previous}}"
+      }
+    },
+    "activities": {
+      "title": "活动",
+      "top_other": "最常出现，{{count}} 天",
+      "good": "更常出现在好日子：好日子里 {{good}}，其它日子里 {{other}}",
+      "days_other": "{{count}} 天"
+    },
+    "photos": {
+      "title": "这个月的照片"
+    },
+    "milestones": {
+      "title": "转折点和自我实验"
+    },
+    "chapter": "{{days}}，平均 {{mood}}",
+    "usual": {
+      "title": "常态区间之外",
+      "detailPrevious": "高于 {{days}} 天，低于 {{below}} 天；{{month}} 是 {{previousAbove}} 和 {{previousBelow}}",
+      "detailPreviousYear": "高于 {{days}} 天，低于 {{below}} 天；{{year}} 是 {{previousAbove}} 和 {{previousBelow}}",
+      "detailPreviousShare": "高于占 {{above}}，低于占 {{below}}；{{month}} 是 {{previousAbove}} 和 {{previousBelow}}",
+      "detailPreviousYearShare": "高于占 {{above}}，低于占 {{below}}；{{year}} 是 {{previousAbove}} 和 {{previousBelow}}"
+    },
+    "phases": {
+      "title": "阶段与月份",
+      "streak": "最长的好日子连续",
+      "phase": "最长的一段好时光",
+      "phaseDetail": "{{days}}，{{range}}",
+      "bestMonth": "最高的月度平均",
+      "bestMonthDetail": "{{month}}，平均 {{mean}}",
+      "mostAbove": "高于常态区间天数最多",
+      "mostBelow": "低于常态区间天数最多",
+      "usualDetail": "{{month}}，{{days}}"
+    },
+    "links": {
+      "title": "和好日子一起出现的",
+      "hint": "来自近两年的记录。它显示的是同时发生，不是谁导致谁。"
+    },
+    "health": {
+      "title": "健康",
+      "mean": "平均 {{value}}",
+      "range": "最多在 {{most}}，最少在 {{least}}"
+    },
+    "closing": {
+      "monthTitle": "这就是你的 {{month}}",
+      "yearTitle": "这就是你的 {{year}}",
+      "yearTitleSoFar": "这就是你到今天的 {{year}}",
+      "days_other": "{{count}} 天有记录"
+    },
+    "card": {
+      "month": "你的 {{month}} 回顾好了",
+      "year": "你的 {{year}} 年度回顾好了",
+      "body": "回看一下这些日子，按你自己的节奏慢慢翻。",
+      "open": "查看",
+      "dismiss": "隐藏",
+      "dismissHint": "这张卡片不会为这份回顾再出现，之后可以在“更多”里找到。"
+    },
+    "list": {
+      "years": "年份",
+      "months": "月份",
+      "yearSoFar": "{{year}} 至今",
+      "empty": "每个月只要有至少 {{days}} 天有记录，这里就会出现一份回顾。",
+      "hidden": "隐藏的日子",
+      "hiddenHint": "回顾里不会显示这些日子。",
+      "show": "重新显示",
+      "showLabel": "重新显示 {{date}}"
+    },
+    "share": {
+      "button": "分享成卡片",
+      "title": "分享卡片",
+      "pickDay": "卡片上的日子",
+      "preview": "卡片预览",
+      "showNote": "显示备注",
+      "showWords": "显示词语",
+      "showTitles": "显示标题",
+      "showPhoto": "显示照片",
+      "showPhotos": "显示照片",
+      "showActivities": "显示活动",
+      "privacy": "日记里的文字、活动和照片，只有你在这里打开，才会出现在卡片上。",
+      "turningPoint": "转折点",
+      "experiment": "自我实验"
     }
   }
 }

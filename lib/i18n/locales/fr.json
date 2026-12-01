@@ -44,7 +44,7 @@
     "exportCsv": "Exporter en CSV (pour d'autres applis de journal)",
     "report": "Rapport en PDF",
     "deleteAll": "Supprimer toutes les données",
-    "backupHint": "Seule la sauvegarde restaure tout. Avec des photos, c'est un fichier ZIP. Le CSV ne contient ni groupes, ni icônes, ni activités prévues, ni tournants, ni photos.",
+    "backupHint": "Seule la sauvegarde restaure tout, en ZIP avec les photos. Il manque au CSV les groupes, activités prévues, photos, etc.",
     "backupNever": "Jamais",
     "backupToday": "Aujourd'hui",
     "backupAgo_one": "Il y a {{count}} jour",
@@ -87,11 +87,15 @@
     "colorSchemeLight": "Clair",
     "colorSchemeDark": "Sombre",
     "designSeasons": "Design de saison",
-    "designSeasonsHint": "Les couleurs et les motifs de l'app et l'icône de l'écran d'accueil suivent le printemps, l'été, l'automne et l'hiver. L'icône change dès que l'app passe en arrière-plan.",
+    "designSeasonsHint": "Couleurs, motifs et icône suivent les saisons. L'icône change dès que l'app passe en arrière-plan.",
     "designFestivals": "Designs des fêtes",
-    "designFestivalsHint": "Pâques, Halloween, Noël, la Saint-Sylvestre et le Nouvel An chinois ont un design à part. Désactivé : seulement la saison.",
+    "designFestivalsHint": "Un design à part pour Pâques, Halloween, Noël, la Saint-Sylvestre et le Nouvel An chinois.",
+    "streaks": "Série et succès",
+    "streaksHint": "Série, Succès, célébrations et étoiles. Désactivé : tout est masqué, même dans les rappels. Rien n'est supprimé.",
+    "summaries": "Bilans",
+    "summariesHint": "Un retour en arrière après chaque mois et en fin d'année, avec un message sur « Aujourd'hui ». Désactivé : ni message ni ligne dans « Plus ». Rien n'est supprimé.",
     "diarySection": "Journal",
-    "history": "Historique",
+    "history": "Historique et recherche",
     "turningPoints": "Tournants"
   },
   "import": {
@@ -160,7 +164,16 @@
   },
   "changelog": {
     "title": "Historique des mises à jour",
-    "version": "Version {{version}}"
+    "version": "Version {{version}}",
+    "includesRange": "Résume les versions {{from}} à {{to}}",
+    "includesOne": "Inclut aussi la version {{version}}",
+    "showIncluded": "Afficher les versions intermédiaires",
+    "hideIncluded": "Masquer les versions intermédiaires"
+  },
+  "whatsNew": {
+    "title": "Nouveautés de la version {{version}}",
+    "all": "Toutes les nouveautés",
+    "ok": "OK"
   },
   "dev": {
     "title": "Développement",
@@ -195,6 +208,8 @@
     "selected_many": "{{count}} choisies",
     "noActivities": "Pas encore d'activités",
     "addActivity": "Nouvelle activité dans {{group}}",
+    "archiveActivity": "Archiver « {{name}} » ?",
+    "archiveActivityRestore": "Vous pouvez la récupérer dans « {{more}} », « {{activities}} ».",
     "note": "Note",
     "date": "Jour",
     "time": "Heure",
@@ -212,19 +227,20 @@
     "turningMoveTitle": "Le tournant sera perdu",
     "turningMoveConfirm": "Déplacer et supprimer",
     "draftTitle": "Reprendre l’entrée commencée ?",
-    "draftBody": "Une entrée n’a pas été enregistrée, par exemple parce que l’app a été fermée en arrière-plan. Tu peux reprendre là où tu t’étais arrêté.",
+    "draftBody": "Une entrée n’a pas été enregistrée. Tu peux reprendre là où tu t’étais arrêté.",
     "draftContinue": "Reprendre"
   },
   "photo": {
-    "title": "Photo",
+    "title": "Photos",
     "add": "Ajouter une photo",
     "remove": "Retirer la photo",
     "open": "Voir la photo en grand",
     "label": "Photo de l'entrée",
+    "position": "Photo {{index}} sur {{count}}",
     "failed": "Impossible d'ajouter la photo"
   },
   "history": {
-    "title": "Historique",
+    "title": "Historique et recherche",
     "search": "Rechercher dans les entrées",
     "placeholder": "Rechercher",
     "clear": "Effacer la recherche",
@@ -288,8 +304,8 @@
     "archiveGroupHint": "Le groupe et ses activités ne sont plus proposés.",
     "archiveScaleHint": "N'apparaît plus dans l'entrée, les anciennes valeurs restent.",
     "describesMood": "Décrit l’humeur",
-    "describesMoodGroupHint": "Pour les groupes comme « Émotions », dont les activités disent comment la journée a été vécue et non ce qui s’est passé. Les aperçus les présentent à part dans les liens.",
-    "describesMoodScaleHint": "Pour les échelles qui évaluent l’humeur elle-même, comme la satisfaction ou la tension. Les aperçus les présentent à part dans les liens.",
+    "describesMoodGroupHint": "Pour les groupes comme « Émotions », qui décrivent comment la journée a été vécue. Les aperçus les présentent à part.",
+    "describesMoodScaleHint": "Pour les échelles qui évaluent l’humeur elle-même, comme la satisfaction. Les aperçus les présentent à part.",
     "usage_one": "{{count}} entrée",
     "usage_other": "{{count}} entrées",
     "usage_many": "{{count}} entrées",
@@ -330,8 +346,8 @@
   "common": {
     "error": "Un problème est survenu",
     "shareUnavailable": "Le partage n’est pas disponible sur cet appareil.",
-    "folderPickerFailed": "Le sélecteur de dossier n'a pas pu s'ouvrir. Réessaie. Si cela ne suffit pas, ferme complètement Daylight puis rouvre-le.",
-    "folderWriteFailed": "Le fichier n'a pas pu être enregistré dans le dossier choisi. Choisis un autre dossier, par exemple « Téléchargements ».",
+    "folderPickerFailed": "Le sélecteur de dossier n'a pas pu s'ouvrir. Réessaie ou redémarre Daylight.",
+    "folderWriteFailed": "Impossible d'enregistrer dans le dossier choisi. Choisis-en un autre, par exemple « Téléchargements ».",
     "retry": "Réessayer",
     "back": "Retour",
     "close": "Fermer",
@@ -377,6 +393,12 @@
       "a11y": "Humeur du {{from}} au {{to}}, {{count}} jours, moyenne {{mean}}, dernière moyenne sur 7 jours {{last}}",
       "a11yNoMean": "Humeur du {{from}} au {{to}}, {{count}} jours, dernière moyenne sur 7 jours {{last}}"
     },
+    "chart": {
+      "expand": "Agrandir",
+      "hour_one": "De {{from}} h à {{to}} h : {{count}} entrée",
+      "hour_other": "De {{from}} h à {{to}} h : {{count}} entrées",
+      "hour_many": "De {{from}} h à {{to}} h : {{count}} entrées"
+    },
     "distribution": {
       "title": "Répartition",
       "before": "avant {{share}}",
@@ -404,12 +426,17 @@
       "a11y": "{{day}} : {{mean}}, {{count}} jours, {{diff}} par rapport à la moyenne",
       "none": "{{day}} : aucune entrée"
     },
+    "usual": {
+      "above": "Au-dessus de ta plage habituelle",
+      "below": "En dessous de ta plage habituelle",
+      "share": "{{days}} ({{percent}})"
+    },
     "months": {
       "title": "Mois",
       "empty": "Pas encore de mois",
       "usual": "Ta plage habituelle : {{range}}",
       "usualSpan": "de {{from}} à {{to}}",
-      "usualHint": "Environ la moitié de tes journées, ou plus, se situent dans cette plage. Les barres montrent combien de jours de chaque mois étaient en dessous et au-dessus.",
+      "usualHint": "Environ la moitié de tes jours se trouve ici. Les barres montrent par mois les jours en dessous et au-dessus.",
       "usualFew": "À partir de {{days}} jours avec entrée, ta plage habituelle s’affiche ici.",
       "mean": "Moyenne {{value}}",
       "counts": "{{above}} au-dessus, {{below}} en dessous",
@@ -433,6 +460,12 @@
       },
       "runDetail": "Moyenne hebdomadaire de {{from}} à {{to}}",
       "shiftDetail": "4 dernières semaines {{recent}}, trimestre précédent {{before}}",
+      "usualDetail": "Au-dessus de ta plage habituelle {{aboveRecent}} contre {{aboveBefore}}, en dessous {{belowRecent}} contre {{belowBefore}}",
+      "usualShift": {
+        "more": "{{name}} : pareil en moyenne, mais plus souvent hors de ta plage habituelle",
+        "less": "{{name}} : pareil en moyenne, mais moins souvent hors de ta plage habituelle",
+        "mixed": "{{name}} : pareil en moyenne, mais réparti autrement"
+      },
       "turning": "A commencé autour de « {{title}} »"
     },
     "swings": {
@@ -465,13 +498,13 @@
     "links": {
       "title": "Liens stables",
       "window": "Sur les deux dernières années, quelle que soit la période",
-      "explain": "Stable signifie que le lien tient même une fois pris en compte le jour de la semaine, l’évolution des semaines voisines et les éléments étroitement liés. Un indice est moins sûr et peut relever du hasard. Les deux montrent ce qui va ensemble, pas ce qui en est la cause.",
+      "explain": "Stable : le lien tient même sans le jour de la semaine ni la tendance. Un indice peut être un hasard. Aucun ne montre une cause.",
       "sameDay": "Le même jour",
       "nextDay": "Le lendemain",
       "stable": "Lien stable",
       "hint": "Indice",
       "describing": "Décrit l’humeur",
-      "describingHint": "Ces éléments disent comment la journée a été vécue. Il est normal qu’ils suivent l’humeur, c’est pourquoi ils sont à part.",
+      "describingHint": "Elles décrivent la journée, il est donc normal qu’elles suivent ton humeur.",
       "activity": {
         "up0": "Va de pair avec de meilleurs jours",
         "down0": "Va de pair avec des jours moins bons",
@@ -574,9 +607,9 @@
       },
       "a11y": "{{band}} : moyenne {{mean}}, {{count}} jours",
       "a11yFew": "{{band}} : {{count}} jours, trop peu pour une moyenne",
-      "hint_one": "Sur {{count}} jour avec entrée et données de Health Connect. Cela décrit ton journal, pas un lien de cause à effet.",
-      "hint_other": "Sur {{count}} jours avec entrée et données de Health Connect. Cela décrit ton journal, pas un lien de cause à effet.",
-      "hint_many": "Sur {{count}} jours avec entrée et données de Health Connect. Cela décrit ton journal, pas un lien de cause à effet.",
+      "hint_one": "Sur {{count}} jour avec entrée et données Health Connect. Ne montre pas de cause.",
+      "hint_other": "Sur {{count}} jours avec entrée et données Health Connect. Ne montre pas de cause.",
+      "hint_many": "Sur {{count}} jours avec entrée et données Health Connect. Ne montre pas de cause.",
       "restingHr": "Pouls au repos"
     },
     "healthStats": {
@@ -706,7 +739,7 @@
           "strong": "net"
         },
         "detail": "r = {{r}}, {{count}} jours",
-        "hint": "Corrélation de -1 à 1 : à quel point les deux montent ou baissent ensemble. Elle décrit ton journal, pas un lien de cause à effet."
+        "hint": "De -1 à 1 : à quel point les deux montent ou baissent ensemble. Ne montre pas de cause."
       },
       "activities": {
         "title": "Activités et {{name}}",
@@ -834,13 +867,13 @@
       "progress_one": "{{days}} sur {{count}} jour",
       "progress_many": "{{days}} sur {{count}} jours",
       "progress_other": "{{days}} sur {{count}} jours",
-      "body": "Après une semaine d’entrées, les Aperçus montrent ton évolution, tes humeurs et l’année en pixels. Les jours de la semaine et les mois suivent dès qu’il y a assez de jours pour eux.",
+      "body": "Après une semaine d’entrées, tu verras ici ta courbe, tes humeurs et l’année en pixels.",
       "rangeDays_one": "S’affiche dès que cette période compte {{count}} jour avec une entrée.",
       "rangeDays_many": "S’affiche dès que cette période compte {{count}} jours avec une entrée.",
       "rangeDays_other": "S’affiche dès que cette période compte {{count}} jours avec une entrée.",
-      "weekdays_one": "S’affiche dès que cette période compte {{count}} jour avec une entrée, sur au moins {{weekdays}} jours de la semaine différents.",
-      "weekdays_many": "S’affiche dès que cette période compte {{count}} jours avec une entrée, sur au moins {{weekdays}} jours de la semaine différents.",
-      "weekdays_other": "S’affiche dès que cette période compte {{count}} jours avec une entrée, sur au moins {{weekdays}} jours de la semaine différents.",
+      "weekdays_one": "S’affiche dès {{count}} jour avec entrée sur la période, sur au moins {{weekdays}} jours de semaine.",
+      "weekdays_many": "S’affiche dès {{count}} jours avec entrée sur la période, sur au moins {{weekdays}} jours de semaine.",
+      "weekdays_other": "S’affiche dès {{count}} jours avec entrée sur la période, sur au moins {{weekdays}} jours de semaine.",
       "months_one": "S’affiche dès que {{count}} mois de cette période a des entrées.",
       "months_many": "S’affiche dès que {{count}} mois de cette période ont des entrées.",
       "months_other": "S’affiche dès que {{count}} mois de cette période ont des entrées."
@@ -879,7 +912,7 @@
     "showHint": "Dans Aujourd'hui et le calendrier",
     "notify": {
       "label": "Notification le matin",
-      "hint": "Une notification le matin quand il y a une indication d’une bonne journée. L’écran verrouillé dit seulement que la prévision est là, pas ce qu’elle dit.",
+      "hint": "Une notification le matin en cas d’indication d’une bonne journée, sans détails sur l’écran verrouillé.",
       "time": "Heure du matin",
       "permissionDenied": "Sans l’autorisation du système, aucune notification n’arrive. Tu peux l’autoriser dans les réglages d’Android."
     },
@@ -901,7 +934,7 @@
     "reasonSkippedUp": "Sans {{name}} cette fois, sinon plutôt moins bien",
     "reasonSkippedDown": "Sans {{name}} cette fois, sinon plutôt mieux",
     "accuracy": "Fiabilité jusqu'ici",
-    "accuracyHint": "Pour chaque jour passé à partir de la 30e entrée : la prévision avec les seules données disponibles alors, comparée à ce qui s'est passé. Écart moyen en niveaux, plus il est petit, mieux c'est.",
+    "accuracyHint": "Vérifié sur chaque jour dès la 30e entrée, avec les seules données antérieures. Écart en niveaux : plus petit, c'est mieux.",
     "accuracyEmpty": "Il faut 30 jours avec une entrée.",
     "horizon_one": "Dans {{count}} jour",
     "horizon_other": "Dans {{count}} jours",
@@ -912,13 +945,13 @@
     "shown": "affichée",
     "notShown": "non affichée",
     "cases": "{{count}} comparaisons par écart",
-    "about": "La prévision décrit ce qui revenait souvent dans tes entrées jusqu'ici. Elle ne sait rien de toi qui ne soit pas dans tes entrées.",
+    "about": "La prévision décrit ce qui revenait souvent dans tes entrées. Elle ne sait rien d’autre de toi.",
     "tomorrow": {
       "title": "Demain pourrait être une bonne journée",
-      "bodyLikely": "Après des jours comme aujourd’hui, ton lendemain a été {{mood}} ou mieux dans {{hit}} des cas, sinon dans {{usual}} en moyenne ({{count}} cas).",
-      "bodyBetter": "La chance d’un jour à partir de {{mood}} est meilleure que d’habitude : après des jours comme aujourd’hui {{hit}}, sinon {{usual}} en moyenne ({{count}} cas).",
-      "bodyOpen": "Aujourd’hui fait partie des jours après lesquels un jour à partir de {{mood}} est le plus probable pour toi. Plus d’entrées montreront à quel point cela se vérifie.",
-      "bodyAbove": "Tes chances d’un jour à partir de {{mood}} sont un peu meilleures que d’habitude aujourd’hui. Plus d’entrées montreront à quel point cela se vérifie.",
+      "bodyLikely": "Après des jours comme aujourd’hui, le lendemain a été {{mood}} ou mieux dans {{hit}} des cas, sinon dans {{usual}} en moyenne ({{count}} cas).",
+      "bodyBetter": "Après des jours comme aujourd’hui, le lendemain a été {{mood}} ou mieux plus souvent que d’habitude : {{hit}} au lieu de {{usual}} ({{count}} cas).",
+      "bodyOpen": "Des jours comme aujourd’hui ont été particulièrement souvent suivis d’un jour à partir de {{mood}}. Plus d’entrées diront si c’est fiable.",
+      "bodyAbove": "Des jours comme aujourd’hui ont été un peu plus souvent que d’habitude suivis d’un jour à partir de {{mood}}. Plus d’entrées diront si c’est fiable.",
       "reasons": "Raisons : {{names}}",
       "strip": "pourrait être une bonne journée",
       "reasonMood": "ton humeur aujourd’hui",
@@ -927,19 +960,19 @@
       "reasonSteps": "hier {{value}} pas",
       "morning": {
         "title": "De belles perspectives pour aujourd’hui",
-        "bodyLikely": "Après des jours comme hier, ton lendemain a été {{mood}} ou mieux dans {{hit}} des cas, sinon dans {{usual}} en moyenne ({{count}} cas).",
-        "bodyBetter": "Après des jours comme hier, ton lendemain a été {{mood}} ou mieux plus souvent que d’habitude : dans {{hit}} des cas au lieu de {{usual}} ({{count}} cas).",
-        "bodyOpen": "Chez toi, des jours comme hier ont été particulièrement souvent suivis d’un jour à partir de {{mood}}. Plus d’entrées montreront à quel point c’est fiable.",
-        "bodyAbove": "Chez toi, des jours comme hier ont été un peu plus souvent que d’habitude suivis d’un jour à partir de {{mood}}. Plus d’entrées montreront à quel point c’est fiable.",
+        "bodyLikely": "Après des jours comme hier, le lendemain a été {{mood}} ou mieux dans {{hit}} des cas, sinon dans {{usual}} en moyenne ({{count}} cas).",
+        "bodyBetter": "Après des jours comme hier, le lendemain a été {{mood}} ou mieux plus souvent que d’habitude : {{hit}} au lieu de {{usual}} ({{count}} cas).",
+        "bodyOpen": "Des jours comme hier ont été particulièrement souvent suivis d’un jour à partir de {{mood}}. Plus d’entrées diront si c’est fiable.",
+        "bodyAbove": "Des jours comme hier ont été un peu plus souvent que d’habitude suivis d’un jour à partir de {{mood}}. Plus d’entrées diront si c’est fiable.",
         "reasonMood": "ton humeur d’hier",
         "reasonWeekday": "aujourd’hui, c’est {{weekday}}",
         "reasonSteps": "avant-hier {{value}} pas"
       },
       "status": {
         "title": "Indice de bonnes journées",
-        "hint": "Après ton entrée, « Aujourd’hui » affiche un indice quand le lendemain a plus de chances que d’habitude d’être au moins aussi bon que ta moyenne. Une à quatre fois en deux semaines environ, jamais comme alerte d’une mauvaise journée.",
+        "hint": "Un indice sur « Aujourd’hui » quand un jour au moins dans ta moyenne est plus probable que d’habitude. Une à quatre fois en deux semaines, jamais comme alerte.",
         "tooFew": "Il faut au moins {{count}} jours avec une entrée suivis d’un autre, pour l’instant {{have}}.",
-        "proof": "Après de tels jours, le suivant a été {{mood}} ou mieux dans {{hit}} des cas jusqu’ici, sinon dans {{usual}} ({{count}} cas).",
+        "proof": "Après de tels jours, le suivant a été {{mood}} ou mieux dans {{hit}} des cas, sinon dans {{usual}} ({{count}} cas).",
         "noProof": "Pour toi, une bonne journée, c’est {{mood}} ou mieux. Plus d’entrées montreront à quel point l’indice se vérifie.",
         "shown_one": "{{count}} indice ces 14 derniers jours.",
         "shown_other": "{{count}} indices ces 14 derniers jours.",
@@ -968,7 +1001,7 @@
   },
   "backup": {
     "title": "C'est l'heure d'une sauvegarde",
-    "bodyNever": "Tes entrées sont uniquement sur cet appareil. Une sauvegarde en fichier les protège en cas de perte ou de changement d'appareil.",
+    "bodyNever": "Tes entrées sont uniquement sur cet appareil. Une sauvegarde les protège en cas de perte ou de changement d'appareil.",
     "bodyAgo_one": "La dernière sauvegarde remonte à {{count}} jour.",
     "bodyAgo_other": "La dernière sauvegarde remonte à {{count}} jours.",
     "bodyAgo_many": "La dernière sauvegarde remonte à {{count}} jours.",
@@ -998,10 +1031,10 @@
     "errorOther": "Dernière tentative échouée : {{message}}",
     "done": "Sauvegardé",
     "failed": "Échec de la sauvegarde",
-    "howItWorks": "Daylight dépose une sauvegarde dans ce dossier à l'ouverture et après des modifications, seulement si quelque chose a changé. Il y a un fichier par jour ; les modifications suivantes du même jour le remplacent. Les {{keep}} plus récentes restent, Daylight supprime les plus anciennes. Les autres fichiers du dossier ne sont pas touchés. Si le dossier appartient à une app de synchronisation, la sauvegarde part de là.",
-    "restore": "Pour restaurer : dans « Plus » › « Importer », choisis le fichier le plus récent. Comme la sauvegarde manuelle, il n'est pas chiffré.",
+    "howItWorks": "Daylight sauvegarde ici à l'ouverture et après des modifications, un fichier par jour, et garde les {{keep}} plus récentes. Les autres fichiers ne sont pas touchés. Si le dossier appartient à une app de synchronisation, la sauvegarde part de là.",
+    "restore": "Pour restaurer : « Plus » › « Importer », choisis le fichier le plus récent. Non chiffré, comme la sauvegarde manuelle.",
     "existingTitle": "Ce dossier contient déjà des sauvegardes",
-    "existingBody": "Ce dossier contient déjà des sauvegardes automatiques de Daylight, peut-être de ton ancien téléphone. Si tu veux récupérer ton journal à partir d'elles, annule et importe d'abord la plus récente dans « Plus » › « Importer ».",
+    "existingBody": "Ce dossier contient déjà des sauvegardes Daylight, peut-être de ton ancien téléphone. Pour les récupérer, annule et importe la plus récente dans « Plus » › « Importer ».",
     "existingUse": "Utiliser quand même ce dossier"
   },
   "reminders": {
@@ -1021,9 +1054,9 @@
     "duplicateTime": "Cette heure est déjà dans la liste.",
     "yesterdayTime": "Heure du rappel du matin",
     "permissionDenied": "Sans autorisation du système, l'app ne programme aucun rappel. Tu peux l'autoriser dans les réglages Android.",
-    "unavailable": "Dans Expo Go, Android ne programme pas de rappels. Le réglage est enregistré et s'appliquera dans l'app installée.",
-    "discreet": "Le texte indique au plus depuis combien de temps dure ta série, ou qu'il manque encore l'entrée d'hier, jamais le contenu du journal.",
-    "moodButtons": "Déplie le rappel pour toucher directement une humeur. Cela ouvre une nouvelle entrée avec cette humeur.",
+    "unavailable": "Pas de rappels dans Expo Go. Le réglage s'appliquera dans l'app installée.",
+    "discreet": "Le texte mentionne au plus ta série ou l'entrée manquante d'hier, jamais le contenu du journal.",
+    "moodButtons": "Déplie le rappel et touche une humeur pour ouvrir directement une entrée avec elle.",
     "yesterday": "Rappel le lendemain matin",
     "yesterdayHint": "Seulement s'il manque encore hier. Uniquement avec le rappel quotidien"
   },
@@ -1042,7 +1075,7 @@
   },
   "reminderPrompt": {
     "title": "Un petit rappel le soir ?",
-    "body": "Un rappel le soir t'aide à garder ta série. Son texte est discret, et tout reste sur cet appareil.",
+    "body": "Un rappel le soir t'aide à garder ta série. Discret, et tout reste sur cet appareil.",
     "time": "Heure du soir",
     "morning": "S'il manque un jour, je te le rappelle le lendemain matin.",
     "remind": "Me rappeler",
@@ -1109,16 +1142,16 @@
     "reread": "Tout relire",
     "manage": "Gérer dans Health Connect",
     "disconnect": "Déconnecter et supprimer les données",
-    "disconnectBody": "Daylight rend son accès à Health Connect et supprime de cet appareil les données de santé récupérées. Dans Health Connect, tout reste tel quel.",
+    "disconnectBody": "Daylight rend son accès et supprime de cet appareil les données de santé récupérées. Health Connect reste tel quel.",
     "disconnectConfirm": "Déconnecter",
-    "denied": "Sans autorisation dans Health Connect, Daylight ne peut rien récupérer. Tu peux l'accorder à tout moment via « Gérer dans Health Connect ».",
-    "missing": "Health Connect n'est pas installé sur cet appareil. Il est intégré à partir d'Android 14, avant il existe l'app Health Connect dans le Play Store.",
+    "denied": "Sans autorisation, Daylight ne peut rien récupérer. Accorde-la via « Gérer dans Health Connect ».",
+    "missing": "Health Connect n'est pas installé. Il est intégré dès Android 14, avant, l'app est dans le Play Store.",
     "needsUpdate": "Health Connect doit d'abord être mis à jour.",
     "unsupported": "Les données de santé ne sont disponibles que dans l'app installée sur Android, pas dans Expo Go.",
-    "historyHint": "Pour les jours de plus de 30 jours, autorise aussi l'accès aux données passées dans la fenêtre de Health Connect. Si tu ne l'as autorisé que plus tard, « Tout relire » récupère les jours plus anciens. Seul ce que Samsung Health a transmis à Health Connect est récupéré.",
-    "readOnly": "Daylight lit uniquement et n'écrit jamais rien dans Health Connect. La synchronisation a lieu à l'ouverture de l'app, au plus toutes les 15 minutes. Les données de santé n'entrent dans la sauvegarde que si tu l'actives ci-dessus. Sinon, après une réinstallation, une nouvelle synchronisation récupère ce que Health Connect a encore.",
+    "historyHint": "Pour les jours de plus de 30 jours, autorise aussi les données passées dans la fenêtre. Autorisé plus tard ? Alors « Tout relire ». Seul ce que Samsung Health transmet à Health Connect est récupéré.",
+    "readOnly": "Daylight lit uniquement et n'écrit jamais dans Health Connect. Synchronisation à l'ouverture, au plus toutes les 15 minutes. Les données ne sont sauvegardées que si tu l'actives ci-dessus. Sinon, après une réinstallation, une nouvelle synchronisation récupère ce que Health Connect a encore.",
     "inBackup": "Inclure dans la sauvegarde",
-    "inBackupHint": "Les jours de santé vont aussi dans la sauvegarde. Ainsi, sommeil et pas reviennent après une réinstallation, même si Health Connect n'a plus les anciens jours.",
+    "inBackupHint": "Les jours de santé vont aussi dans la sauvegarde et reviennent après une réinstallation.",
     "syncing": "Synchronisation des données de santé",
     "syncingMonth": "Synchronisation des données de santé, {{month}}",
     "day": {
@@ -1340,7 +1373,7 @@
     "room_other": "{{count}} sur {{max}} encore libres en {{year}}",
     "room_many": "{{count}} sur {{max}} encore libres en {{year}}",
     "full": "Les {{max}} de {{year}} sont marqués",
-    "fullHint": "Les {{max}} tournants de {{year}} sont déjà marqués. Si ce jour compte davantage, supprimes-en d'abord un autre.",
+    "fullHint": "Les {{max}} tournants de {{year}} sont déjà marqués. Supprimes-en d'abord un autre.",
     "already": "Ce jour est déjà un tournant.",
     "titleLabel": "Nom du tournant",
     "titlePlaceholder": "ex. : Déménagement à Lyon",
@@ -1373,16 +1406,16 @@
       "all": "Tous"
     },
     "tooSoon": "Il n'y a pas encore de jours après celui-ci à comparer. L'après se remplit à chaque entrée.",
-    "few": "Encore trop peu de jours pour comparer : {{before}} avant, {{after}} après avec une entrée. Il en faut au moins {{min}} de chaque côté.",
+    "few": "Encore trop peu de jours avec entrée : {{before}} avant, {{after}} après. Il en faut au moins {{min}} de chaque côté.",
     "daysWithEntries_one": "{{count}} jour avec une entrée",
     "daysWithEntries_other": "{{count}} jours avec une entrée",
     "daysWithEntries_many": "{{count}} jours avec une entrée",
     "sentence_one": "Le lendemain, ton humeur était à {{after}}, la veille à {{before}}.",
-    "sentence_other": "Sur les {{count}} jours d'après, ton humeur était en moyenne à {{after}}, sur les {{count}} jours d'avant à {{before}}.",
-    "sentence_many": "Sur les {{count}} jours d'après, ton humeur était en moyenne à {{after}}, sur les {{count}} jours d'avant à {{before}}.",
+    "sentence_other": "Sur les {{count}} jours d'après, ton humeur était en moyenne à {{after}}, avant à {{before}}.",
+    "sentence_many": "Sur les {{count}} jours d'après, ton humeur était en moyenne à {{after}}, avant à {{before}}.",
     "windows": "Avant : du {{beforeFrom}} au {{beforeTo}}. Après : du {{afterFrom}} au {{afterTo}}.",
     "seasons": "Les deux périodes tombent à des saisons différentes. Une partie de la différence peut aussi venir de là.",
-    "noCause": "Cela décrit tes entrées, sans en montrer la cause. Les tournants arrivent souvent après une période difficile, l'après paraît donc meilleur rien que pour cette raison.",
+    "noCause": "Ne montre pas de cause. Les tournants suivent souvent une période difficile, l'après paraît donc meilleur rien que pour ça.",
     "trend": "Évolution autour du tournant",
     "levels": "Humeurs",
     "activities": "Ce qui a changé dans les activités",
@@ -1391,11 +1424,19 @@
     "health": "Santé",
     "healthShift": "{{before}} → {{after}}",
     "nameLabel": "Donne un nom à ce jour",
-    "setTitle": "Tournant marqué"
+    "setTitle": "Tournant marqué",
+    "noise": {
+      "unjudgeable": "La période avant le tournant ne suffit pas pour comparer avec tes variations habituelles."
+    },
+    "interim": "Point d'étape : l'après grandit encore. À partir du {{date}}, il remplit la durée choisie, et Daylight montre alors si l'écart dépasse tes variations habituelles.",
+    "allNoVerdict": "Avec « Tous », il n'y a pas d'avis sur tes variations habituelles, car aucun jour ne précède la période d'avant pour comparer. Choisis une durée plus courte pour en avoir un.",
+    "regression": "La période d'avant était sous ta moyenne, une partie de l'écart peut être le retour à l'habituel.",
+    "noCauseShort": "Cela décrit tes entrées, sans en montrer la cause.",
+    "scales": "Échelles"
   },
   "report": {
     "screenTitle": "Rapport en PDF",
-    "intro": "Pour votre médecin ou thérapeute : un aperçu de vos entrées en quelques pages. Il montre seulement ce que vous avez noté et ne juge rien. Le PDF est créé sur cet appareil.",
+    "intro": "Pour votre médecin ou thérapeute : vos entrées en quelques pages, sans jugement. Le PDF est créé sur cet appareil.",
     "period": "Période",
     "periods": {
       "28": "4 semaines",
@@ -1435,14 +1476,16 @@
     "sleep": "Sommeil",
     "measured": "mesuré",
     "scaleRange": "{{min}} à {{max}}",
-    "chartNote": "Point = humeur du jour, trait vertical = entrée la plus basse à la plus haute du jour, cercle avec numéro = tournant personnel. Vide = pas de donnée.",
+    "chartNote": "Point = humeur du jour, trait = entrée la plus basse à la plus haute, cercle numéroté = tournant, vide = pas de donnée.",
     "distribution": "Répartition des humeurs",
     "months": "Par mois",
     "month": "Mois",
     "meanMood": "Humeur moy.",
+    "usualColumn": "Dessus / dessous",
     "meanSleep": "Sommeil moy.",
     "tooFew": "trop peu",
     "monthsNote": "Valeurs mensuelles du sommeil et des échelles à partir de {{min}} valeurs.",
+    "usualNote": "Dessus / dessous : jours hors de la plage habituelle, qui contient environ la moitié des jours.",
     "turningPoints": "Tournants personnels",
     "activities": "Activités et humeur",
     "activity": "Activité",
@@ -1450,7 +1493,7 @@
     "withMean": "Moy. avec",
     "withoutMean": "Moy. sans",
     "spread": "Humeur les jours avec",
-    "activitiesNote": "Descriptif : humeur moyenne du jour avec et sans l’activité. Gris = moins de {{min}} jours, peu parlant. Une corrélation n’est pas une cause.",
+    "activitiesNote": "Humeur moyenne du jour avec et sans l’activité. Gris = moins de {{min}} jours. Ne montre pas de cause.",
     "dayList": "Jour par jour",
     "date": "Date",
     "mood": "Humeur",
@@ -1465,7 +1508,7 @@
     "title": "Auto-expériences",
     "one": "Auto-expérience",
     "new": "Nouvelle auto-expérience",
-    "empty": "Dans une auto-expérience, tu te fixes quelque chose pour quelques semaines. Daylight place alors tes entrées d'avant à côté de celles de pendant.",
+    "empty": "Fixe-toi quelque chose pour quelques semaines. Daylight place côte à côte tes entrées d'avant et de pendant.",
     "gone": "Cette auto-expérience n'existe plus",
     "section": {
       "running": "En cours",
@@ -1508,8 +1551,11 @@
       "baselineNeeded_many": "Daylight compare l’auto-expérience avec la période d’avant et a besoin pour cela d’environ {{count}} jours avec une entrée.",
       "baselineNeeded_other": "Daylight compare l’auto-expérience avec la période d’avant et a besoin pour cela d’environ {{count}} jours avec une entrée.",
       "baselineLater": "Commencer le {{date}}",
-      "baselineLaterHint": "Si tu fais une entrée chaque jour d’ici là, il y aura assez de quoi comparer. Tu peux aussi la créer telle quelle.",
-      "createAnyway": "Créer quand même"
+      "baselineLaterHint": "Avec une entrée par jour d’ici là, il y aura de quoi comparer. Tu peux aussi la créer telle quelle.",
+      "createAnyway": "Créer quand même",
+      "repeatTitle": "Refaire",
+      "repeatHint": "Le dernier essai s'est terminé le {{date}}. Chaque essai est comparé séparément avec la période d'avant.",
+      "beforeIsRun": "La période d'avant tombe dans un essai précédent. Tu compares alors avec lui plutôt qu'avec tes jours habituels."
     },
     "problem": {
       "title": "Donne un nom à l'auto-expérience (60 caractères au plus).",
@@ -1518,14 +1564,15 @@
       "startTooLate": "Le début peut se situer au plus dans 60 jours.",
       "endBeforeToday": "Avec cette durée, la fin tomberait avant aujourd'hui. Pour arrêter plus tôt, utilise « Terminer maintenant ».",
       "over": "Cette auto-expérience est déjà terminée, le début et la durée restent tels quels.",
-      "duplicate": "Une auto-expérience avec ce nom et ce début existe déjà."
+      "duplicate": "Une auto-expérience avec ce nom et ce début existe déjà.",
+      "runOverlap": "Un essai portant ce nom tombe déjà à cette période. Choisis un début plus tard."
     },
     "planned": "Elle commence le {{date}}. Dès le premier jour, tes entrées d'avant et de pendant apparaissent ici côte à côte.",
     "tooShort_one": "L'auto-expérience n'a duré que {{count}} jour. Une comparaison demande au moins {{min}} jours.",
     "tooShort_many": "L'auto-expérience n'a duré que {{count}} jours. Une comparaison demande au moins {{min}} jours.",
     "tooShort_other": "L'auto-expérience n'a duré que {{count}} jours. Une comparaison demande au moins {{min}} jours.",
-    "few": "Encore trop peu de jours pour comparer. Jours avec une entrée : avant {{before}}, pendant l'auto-expérience {{during}}. Il en faut au moins {{min}} de chaque côté.",
-    "fewOver": "Trop peu de jours pour comparer. Jours avec une entrée : avant {{before}}, pendant l'auto-expérience {{during}}. Il en faut au moins {{min}} de chaque côté.",
+    "few": "Encore trop peu de jours avec entrée : avant {{before}}, pendant {{during}}. Il en faut au moins {{min}} de chaque côté.",
+    "fewOver": "Trop peu de jours avec entrée : avant {{before}}, pendant {{during}}. Il en faut au moins {{min}} de chaque côté.",
     "noBefore": "Il n'y a pas d'entrées avant le début pour comparer l'auto-expérience.",
     "before": "Avant",
     "during": "Pendant l'auto-expérience",
@@ -1535,12 +1582,12 @@
     "sentence_one": "Pendant l'auto-expérience, ton humeur était en moyenne à {{during}}, le jour d'avant à {{before}}.",
     "sentence_many": "Pendant l'auto-expérience, ton humeur était en moyenne à {{during}}, pendant les {{count}} jours d'avant à {{before}}.",
     "sentence_other": "Pendant l'auto-expérience, ton humeur était en moyenne à {{during}}, pendant les {{count}} jours d'avant à {{before}}.",
-    "sentenceRunning": "Point d'étape après {{elapsed}} jours sur {{total}} : pendant l'auto-expérience, ton humeur était en moyenne à {{during}}, les jours d'avant à {{before}}.",
+    "sentenceRunning": "Après {{elapsed}} jours sur {{total}}, ton humeur était en moyenne à {{during}}, avant à {{before}}.",
     "interim": "Point d'étape. Daylight montre à la fin si l'écart dépasse tes variations habituelles.",
     "noise": {
       "unjudgeable": "La période avant l'auto-expérience ne suffit pas pour comparer avec tes variations habituelles.",
-      "larger": "Dans ton historique, deux périodes consécutives comme celles-ci n'ont présenté un écart aussi grand que dans {{share}} des cas.",
-      "usual": "Dans ton historique, deux périodes consécutives comme celles-ci ont présenté un écart aussi grand dans {{share}} des cas. Il reste dans tes variations habituelles.",
+      "larger": "Dans ton historique, deux périodes comme celles-ci n'ont autant différé que dans {{share}} des cas.",
+      "usual": "Dans ton historique, deux périodes comme celles-ci ont autant différé dans {{share}} des cas. C'est dans tes variations habituelles.",
       "preliminary": "Provisoire : ton historique est encore assez court pour cela.",
       "many": "Plus on compare de valeurs, plus l'une d'elles risque de ressortir par hasard."
     },
@@ -1569,7 +1616,7 @@
     "end": "Terminer maintenant",
     "endTitle": "Terminer l'auto-expérience maintenant ?",
     "endText": "« {{title}} » se termine alors le {{date}}. La comparaison ne prend que les jours jusque-là.",
-    "endTextAnswers": "« {{title}} » se termine alors le {{date}}. La comparaison ne prend que les jours jusque-là, et les réponses après ce jour sont supprimées.",
+    "endTextAnswers": "« {{title}} » se termine alors le {{date}}. Les réponses après ce jour sont supprimées.",
     "endConfirm": "Terminer",
     "datesAnswersTitle": "Supprimer des réponses ?",
     "datesAnswersText": "« {{title}} » va alors du {{start}} au {{end}}. Les réponses en dehors de ces jours sont supprimées à l'enregistrement.",
@@ -1594,7 +1641,7 @@
       "yes": "Oui",
       "no": "Non",
       "noTitle": "Terminer l'auto-expérience ?",
-      "noText": "« {{title}} » se termine alors le {{date}}. Ton non reste enregistré, les réponses suivantes sont retirées. Cela se fait quand tu enregistres l'entrée.",
+      "noText": "« {{title}} » se termine alors le {{date}}. Ton non reste, les réponses suivantes sont retirées à l'enregistrement.",
       "noConfirm": "Terminer",
       "endsOnSave": "En enregistrant, l'auto-expérience se termine le {{date}}.",
       "count_one": "Tenu {{kept}} sur {{count}} jour avec une réponse.",
@@ -1613,6 +1660,173 @@
       "a11y": "Auto-expérience {{title}}, jour {{day}} sur {{total}}, voir le point d'étape",
       "start": "Lancer une auto-expérience",
       "startHint": "Fixe-toi quelque chose pour quelques semaines et vois tes entrées d'avant et de pendant côte à côte"
+    },
+    "repeat": "Refaire",
+    "afterwards": {
+      "title": "Après",
+      "waiting": "À partir du {{date}}, tu verras ici comment ça s'est passé après la fin, sur autant de jours que l'auto-expérience a duré.",
+      "few": "Après la fin, il y a eu trop peu de jours avec une entrée : {{days}}, il en faut au moins {{min}}.",
+      "sentence_one": "Le jour après la fin, ton humeur était à {{after}}.",
+      "sentence_many": "Dans les {{count}} jours après la fin, ton humeur était en moyenne à {{after}}.",
+      "sentence_other": "Dans les {{count}} jours après la fin, ton humeur était en moyenne à {{after}}.",
+      "closer": {
+        "before": "C'est plus proche de la période d'avant ({{before}}) que de l'auto-expérience ({{during}}).",
+        "during": "C'est plus proche de l'auto-expérience ({{during}}) que de la période d'avant ({{before}}).",
+        "between": "C'est pile entre la période d'avant ({{before}}) et l'auto-expérience ({{during}})."
+      },
+      "window": "Après : du {{from}} au {{to}}.",
+      "legend": "Valeurs ci-dessous : avant → pendant l'auto-expérience → après.",
+      "three": "{{before}} → {{during}} → {{after}}",
+      "activityShift": "avant {{before}} des jours, pendant l'auto-expérience {{during}}, après {{after}}",
+      "overlap": "En cours pendant la période d'après : {{titles}}.",
+      "fixed": "Le résultat ci-dessus reste tel qu'il était à la fin. L'après décrit seulement la suite et ne montre pas de cause."
+    },
+    "runs": {
+      "title": "Autres essais",
+      "hint": "Chaque essai est comparé séparément avec la période d'avant. Daylight ne les additionne pas.",
+      "none": "Pas de comparaison : trop peu de jours avec une entrée.",
+      "mood": "Humeur avant {{before}}, pendant l'auto-expérience {{during}}",
+      "usual": "Jours au-dessus et au-dessous de ta plage habituelle : avant {{beforeAbove}} et {{beforeBelow}}, pendant l'auto-expérience {{duringAbove}} et {{duringBelow}}"
+    }
+  },
+  "summary": {
+    "eyebrow": "Bilan",
+    "monthTitle": "Ton {{month}}",
+    "yearTitle": "Ton année {{year}}",
+    "yearTitleSoFar": "Ton année {{year}} jusqu'ici",
+    "missing": "Ce bilan n'existe pas. Il faut assez de jours avec une entrée, et il n'arrive qu'à la fin de la période.",
+    "overview": {
+      "mean": "Moyenne",
+      "above": "Au-dessus",
+      "below": "En dessous",
+      "usualHint": "Au-dessus et en dessous : jours en dehors de ta plage habituelle",
+      "entries_one": "{{count}} entrée",
+      "entries_other": "{{count}} entrées",
+      "entries_many": "{{count}} entrées",
+      "photos_one": "{{count}} photo",
+      "photos_other": "{{count}} photos",
+      "photos_many": "{{count}} photos",
+      "moods": "Jours par humeur"
+    },
+    "shaped": {
+      "month": "Ce qui a marqué ton mois",
+      "year": "Ce qui a marqué ton année",
+      "words": "Mots de tes notes"
+    },
+    "timeline": {
+      "title": "Les jours qui ressortent",
+      "hint": "Touche un jour pour l'ouvrir."
+    },
+    "day": {
+      "recovered": "Ensuite, de retour dans ta plage habituelle",
+      "turning": "Tournant : {{title}}",
+      "experimentStarted": "Début de l'auto-expérience : {{title}}",
+      "experimentEnded": "Fin de l'auto-expérience : {{title}}",
+      "more": "+{{more}}",
+      "menu": "Options pour le {{date}}",
+      "hide": "Ne pas montrer dans les bilans",
+      "hideText": "Ce jour n'apparaît plus dans aucun bilan, ni du mois ni de l'année. Tu peux le faire revenir dans Plus › Bilans."
+    },
+    "comparison": {
+      "similar": "En moyenne, semblable à {{month}}",
+      "slightlyHigher": "En moyenne, un peu plus haut qu'en {{month}}",
+      "slightlyLower": "En moyenne, un peu plus bas qu'en {{month}}",
+      "higher": "En moyenne, plus haut qu'en {{month}}",
+      "lower": "En moyenne, plus bas qu'en {{month}}",
+      "detail": "Humeur moyenne {{mean}}, en {{month}} {{previous}}",
+      "year": {
+        "similar": "En moyenne, semblable à {{year}}",
+        "slightlyHigher": "En moyenne, un peu plus haut qu'en {{year}}",
+        "slightlyLower": "En moyenne, un peu plus bas qu'en {{year}}",
+        "higher": "En moyenne, plus haut qu'en {{year}}",
+        "lower": "En moyenne, plus bas qu'en {{year}}",
+        "detail": "Humeur moyenne {{mean}}, en {{year}} {{previous}}"
+      }
+    },
+    "activities": {
+      "title": "Activités",
+      "top_one": "La plus fréquente, {{count}} jour",
+      "top_many": "La plus fréquente, {{count}} jours",
+      "top_other": "La plus fréquente, {{count}} jours",
+      "good": "Plus souvent les bons jours : {{good}} des bons jours, {{other}} des autres",
+      "days_one": "{{count}} jour",
+      "days_many": "{{count}} jours",
+      "days_other": "{{count}} jours"
+    },
+    "photos": {
+      "title": "Photos du mois"
+    },
+    "milestones": {
+      "title": "Tournants et auto-expériences"
+    },
+    "chapter": "{{days}}, en moyenne {{mood}}",
+    "usual": {
+      "title": "En dehors de ta plage habituelle",
+      "detailPrevious": "{{days}} au-dessus, {{below}} en dessous, en {{month}} {{previousAbove}} et {{previousBelow}}",
+      "detailPreviousYear": "{{days}} au-dessus, {{below}} en dessous, en {{year}} {{previousAbove}} et {{previousBelow}}",
+      "detailPreviousShare": "{{above}} des jours au-dessus, {{below}} en dessous, en {{month}} {{previousAbove}} et {{previousBelow}}",
+      "detailPreviousYearShare": "{{above}} des jours au-dessus, {{below}} en dessous, en {{year}} {{previousAbove}} et {{previousBelow}}"
+    },
+    "phases": {
+      "title": "Phases et mois",
+      "streak": "Plus longue série de bons jours",
+      "phase": "Plus longue bonne période",
+      "phaseDetail": "{{days}}, {{range}}",
+      "bestMonth": "Moyenne mensuelle la plus haute",
+      "bestMonthDetail": "{{month}}, en moyenne {{mean}}",
+      "mostAbove": "Le plus de jours au-dessus de ta plage habituelle",
+      "mostBelow": "Le plus de jours en dessous de ta plage habituelle",
+      "usualDetail": "{{month}}, {{days}}"
+    },
+    "links": {
+      "title": "Ce qui accompagne les bons jours",
+      "hint": "D'après tes entrées des deux dernières années. Cela montre ce qui va ensemble, pas ce qui en est la cause."
+    },
+    "health": {
+      "title": "Santé",
+      "mean": "En moyenne {{value}}",
+      "range": "Le plus en {{most}}, le moins en {{least}}"
+    },
+    "closing": {
+      "monthTitle": "C'était ton {{month}}",
+      "yearTitle": "C'était ton année {{year}}",
+      "yearTitleSoFar": "C'était ton année {{year}} jusqu'à aujourd'hui",
+      "days_one": "{{count}} jour avec une entrée",
+      "days_many": "{{count}} jours avec une entrée",
+      "days_other": "{{count}} jours avec une entrée"
+    },
+    "card": {
+      "month": "Ton bilan mensuel est prêt : {{month}}",
+      "year": "Ton bilan de l'année {{year}} est prêt",
+      "body": "Un regard sur tes jours, à parcourir tranquillement.",
+      "open": "Voir",
+      "dismiss": "Masquer",
+      "dismissHint": "La carte ne reviendra pas pour ce bilan. Tu le trouveras dans Plus."
+    },
+    "list": {
+      "years": "Années",
+      "months": "Mois",
+      "yearSoFar": "{{year}} jusqu'ici",
+      "empty": "Après chaque mois avec au moins {{days}} jours avec une entrée, tu trouveras ici un bilan.",
+      "hidden": "Jours masqués",
+      "hiddenHint": "Les bilans ne montrent pas ces jours.",
+      "show": "Montrer à nouveau",
+      "showLabel": "Montrer à nouveau le {{date}}"
+    },
+    "share": {
+      "button": "Partager en carte",
+      "title": "Partager la carte",
+      "pickDay": "Jour sur la carte",
+      "preview": "Aperçu de la carte",
+      "showNote": "Afficher la note",
+      "showWords": "Afficher les mots",
+      "showTitles": "Afficher les titres",
+      "showPhoto": "Afficher la photo",
+      "showPhotos": "Afficher les photos",
+      "showActivities": "Afficher les activités",
+      "privacy": "Les textes, les activités et les photos de ton journal n'apparaissent sur la carte que si tu les actives ici.",
+      "turningPoint": "Tournant",
+      "experiment": "Auto-expérience"
     }
   }
 }
