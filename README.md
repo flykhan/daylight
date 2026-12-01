@@ -46,7 +46,7 @@ To keep the APK up to date automatically, get it straight from the releases with
 Every APK is signed with the same key. To check it, compare the SHA-256 fingerprint of the certificate (`apksigner verify --print-certs daylight-X.Y.Z.apk`):
 
 ```
-9D:5E:FF:54:19:70:F6:09:85:7F:B6:F8:43:1C:E8:62:74:B4:6E:FB:2E:1B:56:A5:9B:63:CC:87:04:1F:C9:8A
+2D:44:A0:F8:89:85:36:BF:57:1E:1B:36:FB:0A:8F:7D:DB:6F:9F:BA:38:3B:B7:F1:54:E7:4E:B5:6D:80:41:39
 ```
 
 Daylight is not a medical device and does not replace advice or treatment. If you have been feeling low for a while, please reach out to someone you trust or a local support line; [findahelpline.com](https://findahelpline.com/) lists free helplines by country.

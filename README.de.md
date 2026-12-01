@@ -46,7 +46,7 @@ Wer die APK automatisch aktuell halten will, holt sie über [Obtainium](https://
 Jede APK ist mit demselben Schlüssel signiert. Wer das prüfen will, vergleicht den SHA-256-Fingerabdruck des Zertifikats (`apksigner verify --print-certs daylight-X.Y.Z.apk`):
 
 ```
-9D:5E:FF:54:19:70:F6:09:85:7F:B6:F8:43:1C:E8:62:74:B4:6E:FB:2E:1B:56:A5:9B:63:CC:87:04:1F:C9:8A
+2D:44:A0:F8:89:85:36:BF:57:1E:1B:36:FB:0A:8F:7D:DB:6F:9F:BA:38:3B:B7:F1:54:E7:4E:B5:6D:80:41:39
 ```
 
 Daylight ist kein Medizinprodukt und ersetzt keine Beratung oder Behandlung. Wem es länger schlecht geht: Die [Telefonseelsorge](https://www.telefonseelsorge.de/) ist unter 0800 111 0 111 rund um die Uhr erreichbar.

@@ -145,4 +145,4 @@ console.log(release.changes.de.map((change) => `- ${change}`).join('\n'));
 console.log('\n**English**\n');
 console.log(release.changes.en.map((change) => `- ${change}`).join('\n'));
 console.log(`\nversionCode ${app.expo.android.versionCode}, erschienen am ${release.date}.`);
-console.log('Signiert mit dem Daylight-Schlüssel, SHA-256 des Zertifikats: 9D:5E:FF:54:19:70:F6:09:85:7F:B6:F8:43:1C:E8:62:74:B4:6E:FB:2E:1B:56:A5:9B:63:CC:87:04:1F:C9:8A');
+console.log('Signiert mit dem Daylight-Schlüssel, SHA-256 des Zertifikats: 2D:44:A0:F8:89:85:36:BF:57:1E:1B:36:FB:0A:8F:7D:DB:6F:9F:BA:38:3B:B7:F1:54:E7:4E:B5:6D:80:41:39');
